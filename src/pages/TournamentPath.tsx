@@ -10,10 +10,16 @@ import { profile as dict } from "../i18n/profile";
  * line with the events above and below it in turn, oldest on the left, scrolled to the newest on the right.
  * Phones: a vertical list, newest first. The list itself is always newest first, for screen readers too.
  */
+/** About this many events fit in the phone list before "Show more". */
+const PHONE_FIRST = 8;
+
 export default function TournamentPath({ profile }: { profile: ProfileRecord }) {
   const t = useT(dict);
   const { lang } = useLang();
   const [open, setOpen] = useState(false);
+  // Phones show the path as one long list: the newest part first, the rest behind "Show more" (CSS hides the button
+  // on wider screens, where the path scrolls sideways instead).
+  const [more, setMore] = useState(false);
   const id = useId();
   const events = tournamentPath(profile);
   if (events.length === 0) return null;
@@ -75,7 +81,7 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
   closeYear(events[events.length - 1].year);
 
   return (
-    <div className="tpath">
+    <div className={`tpath${!more && events.length > PHONE_FIRST ? " is-short" : ""}`}>
       <button
         type="button"
         className="page__btn tpath__toggle"
@@ -94,6 +100,11 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
         <div className="tpath__scroller" role="region" aria-label={t.path.title} tabIndex={0}>
           <ol className="tpath__track">{items}</ol>
         </div>
+        {!more && events.length > PHONE_FIRST && (
+          <button type="button" className="page__btn tpath__more" onClick={() => setMore(true)}>
+            {t.path.more}
+          </button>
+        )}
       </div>
     </div>
   );

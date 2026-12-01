@@ -877,3 +877,22 @@
     font-size: 12px;
   }
 }
+
+/* "Show more" under the tournament path: phones only (wider screens scroll the path sideways). */
+.tpath__more {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .tpath.is-short .tpath__scroller {
+    max-height: 820px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+
+  .tpath.is-short .tpath__more {
+    display: inline-flex;
+    margin-top: var(--space-3);
+  }
+}
