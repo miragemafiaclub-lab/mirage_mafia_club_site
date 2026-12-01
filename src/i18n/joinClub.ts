@@ -4,20 +4,6 @@ type Step = { title: string; text: string };
 /** A club status in the line under the steps: the abbreviation, its expansion for <abbr title>, and when. */
 type Status = { abbr: string; full: string; text: string };
 
-/**
- * One line of the drawn bot chat in the phone. Only a stand-in until the real screenshot
- * (src/assets/join/bot-chat.*) is added; delete `chat` together with ChatFallback in JoinClub.tsx then.
- */
-export type ChatItem =
-  | { kind: "bot" | "me"; text: string }
-  | { kind: "divider"; text: string }
-  | {
-      kind: "poll";
-      label: string;
-      question: string;
-      options: { text: string; votes: number; mine?: boolean }[];
-    };
-
 /** "How to join the club": the steps next to a phone with the bot chat, on the home page and the first-time page. */
 export const joinClub: Translations<{
   eyebrow: string;
@@ -37,10 +23,6 @@ export const joinClub: Translations<{
   channel: string;
   channelLabel: string;
   more: string;
-  chatName: string;
-  chatSub: string;
-  chatInput: string;
-  chat: (zl: number) => ChatItem[];
 }> = {
   ru: {
     eyebrow: "Новичкам",
@@ -76,34 +58,6 @@ export const joinClub: Translations<{
     channel: "Анонсы в канале",
     channelLabel: "Канал клуба @mirage_mafia_club в Telegram (откроется в новой вкладке)",
     more: "Подробнее для новичков",
-    chatName: "Mirage Mafia Club",
-    chatSub: "бот",
-    chatInput: "Сообщение",
-    chat: (zl) => [
-      {
-        kind: "bot",
-        text: "Привет! Это бот Mirage Mafia Club. Как вас записать? Напишите игровой ник.",
-      },
-      { kind: "me", text: "Шерлок" },
-      {
-        kind: "bot",
-        text: "Готово, Шерлок, вы в базе клуба. Теперь можно голосовать в опросах группы, а вечера оплачивать здесь.",
-      },
-      { kind: "divider", text: "Группа клуба" },
-      {
-        kind: "poll",
-        label: "Опрос",
-        question: "Вечер во вторник, 18:30",
-        options: [
-          { text: "Иду", votes: 14, mine: true },
-          { text: "Не смогу", votes: 3 },
-        ],
-      },
-      {
-        kind: "bot",
-        text: `Вы записаны на вторник. Первый раз? День новичка, ${zl}\u00a0zł. Ludna 2, 5 этаж.`,
-      },
-    ],
   },
   en: {
     eyebrow: "New here",
@@ -139,33 +93,5 @@ export const joinClub: Translations<{
     channel: "News in the channel",
     channelLabel: "The club channel @mirage_mafia_club on Telegram (opens in a new tab)",
     more: "More for newcomers",
-    chatName: "Mirage Mafia Club",
-    chatSub: "bot",
-    chatInput: "Message",
-    chat: (zl) => [
-      {
-        kind: "bot",
-        text: "Hi! This is the Mirage Mafia Club bot. What should we call you? Send your nickname.",
-      },
-      { kind: "me", text: "Sherlock" },
-      {
-        kind: "bot",
-        text: "Done, Sherlock, you're in the club list. You can now vote in the group's polls and pay for nights here.",
-      },
-      { kind: "divider", text: "Club group" },
-      {
-        kind: "poll",
-        label: "Poll",
-        question: "Tuesday night, 18:30",
-        options: [
-          { text: "I'm in", votes: 14, mine: true },
-          { text: "Can't make it", votes: 3 },
-        ],
-      },
-      {
-        kind: "bot",
-        text: `You're signed up for Tuesday. First time? Newcomers' day, ${zl}\u00a0zł. Ludna 2, 5th floor.`,
-      },
-    ],
   },
 };

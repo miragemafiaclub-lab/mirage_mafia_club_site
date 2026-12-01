@@ -1,102 +1,15 @@
 import { Link } from "react-router";
 import { GROUP_URL, SIGNUP_URL, TELEGRAM_URL } from "../data/schedule";
 import { PRICES_ZL } from "../data/visit";
-import { joinClub, type ChatItem } from "../i18n/joinClub";
+import { joinClub } from "../i18n/joinClub";
 import { useLang, useT } from "../i18n/lang";
 import { STATIC_PAGES, localize } from "../routes";
 import TelegramIcon from "./TelegramIcon";
+import botChat from "../assets/join/bot-chat.webp";
 import "./JoinClub.css";
 
-/**
- * A real screenshot of the bot chat for the phone: drop it in as src/assets/join/bot-chat.webp (or .png/.jpg) and it
- * replaces the drawn chat below. The glob finds nothing while the file is missing, so the build never breaks.
- */
-const SCREENSHOT = Object.values(
-  import.meta.glob<string>("../assets/join/bot-chat.{webp,png,jpg,jpeg,avif}", {
-    eager: true,
-    import: "default",
-  }),
-)[0] as string | undefined;
-
+/** The real bot chat (a screenshot from the club's Telegram bot; the user's name replaced with a sample one). */
 const CHANNEL_HANDLE = `@${TELEGRAM_URL.split("/").pop()}`;
-
-/** The drawn stand-in for the screenshot, from joinClub.chat. Delete it (and `chat`) once the screenshot is in. */
-function ChatFallback() {
-  const t = useT(joinClub);
-  const bubble = (item: ChatItem, i: number) => {
-    switch (item.kind) {
-      case "bot":
-      case "me":
-        return (
-          <p className={`join-chat__msg join-chat__msg--${item.kind}`} key={i}>
-            {item.text}
-          </p>
-        );
-      case "divider":
-        return (
-          <p className="join-chat__divider" key={i}>
-            {item.text}
-          </p>
-        );
-      case "poll": {
-        const total = item.options.reduce((sum, option) => sum + option.votes, 0);
-        return (
-          <div className="join-chat__msg join-chat__msg--bot join-chat__poll" key={i}>
-            <p className="join-chat__poll-label">{item.label}</p>
-            <p className="join-chat__poll-question">{item.question}</p>
-            {item.options.map((option) => (
-              <div className={`join-chat__option${option.mine ? " is-mine" : ""}`} key={option.text}>
-                <span className="join-chat__check" />
-                <span className="join-chat__option-text">{option.text}</span>
-                <span className="join-chat__votes">{option.votes}</span>
-                {option.mine && (
-                  <span className="join-chat__bar">
-                    <span
-                      style={{
-                        width: `${Math.round((option.votes / total) * 100)}%`,
-                      }}
-                    />
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        );
-      }
-    }
-  };
-
-  return (
-    <div className="join-chat">
-      <div className="join-chat__top">
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-        <span className="join-chat__avatar">M</span>
-        <span>
-          <span className="join-chat__name">{t.chatName}</span>
-          <span className="join-chat__sub">{t.chatSub}</span>
-        </span>
-      </div>
-      <div className="join-chat__body">{t.chat(PRICES_ZL.newcomers).map(bubble)}</div>
-      <div className="join-chat__input">
-        <span>{t.chatInput}</span>
-        <span className="join-chat__send">
-          <TelegramIcon size={18} />
-        </span>
-      </div>
-    </div>
-  );
-}
 
 /**
  * "How to join the club": three steps and the two Telegram buttons, next to a phone with the bot chat (under the steps
@@ -187,7 +100,7 @@ export default function JoinClub({ id, band = false, more = false }: { id: strin
         {/* Decorative: the steps carry the meaning, so the chat is hidden from screen readers. */}
         <div className="join__phone" aria-hidden="true">
           <div className="join__screen">
-            {SCREENSHOT ? <img src={SCREENSHOT} alt="" loading="lazy" decoding="async" /> : <ChatFallback />}
+            <img src={botChat} alt="" width={700} height={1426} loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
