@@ -53,6 +53,7 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
               <p>
                 <span className="pcard__ovr" aria-hidden="true">
                   {Math.round(profile.winRate)}
+                  <span className="pcard__pct">%</span>
                 </span>
                 <span className="pcard__ovr-label" aria-hidden="true">
                   {t.playerCard.winRateShort} · {formatNumber(profile.winRate)}%
@@ -85,7 +86,10 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
               return (
                 <li key={role} className="pcard__role">
                   <span aria-hidden="true">
-                    <b>{pct}</b>
+                    <b>
+                      {pct}
+                      <span className="pcard__pct">%</span>
+                    </b>
                     <span className="pcard__role-name">{t.roles[role]}</span>
                     <span className="pcard__role-line">{t.roleLine(r.wins, r.games)}</span>
                   </span>
