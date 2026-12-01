@@ -1,5 +1,5 @@
 // Refreshes src/data/podium.json: how the club's ЧК and КЧК placed at tournaments that ended
-// in the last finished two-week period, taken from imafia.org and mafgame.org.
+// in the last two weeks (up to yesterday), taken from imafia.org and mafgame.org.
 import { rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
@@ -24,23 +24,15 @@ function isPlace(place) {
   return Number.isInteger(place) && place > 0 && place < 65535;
 }
 
-// Periods are two weeks long, Monday to Sunday, counted from this Monday:
-// 26.10 – 08.11, 09.11 – 22.11 and so on.
-const FIRST_PERIOD_START = new Date(2026, 9, 26);
+// The podium covers the last two weeks up to yesterday, so a tournament that ended yesterday shows
+// up the next morning. (It used to wait for a fixed two-week period to close.)
 const PERIOD_DAYS = 14;
-const DAY_MS = 86_400_000;
 
-// The latest period that is already over, so the podium changes every second Monday.
 function lastPeriod(now) {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  // Rounding absorbs the hour a clock change adds or removes.
-  const daysIn = Math.round((today - FIRST_PERIOD_START) / DAY_MS);
-  const finished = Math.floor(daysIn / PERIOD_DAYS) - 1;
-  const start = new Date(FIRST_PERIOD_START);
-  start.setDate(start.getDate() + finished * PERIOD_DAYS);
-  const end = new Date(start);
-  end.setDate(start.getDate() + PERIOD_DAYS - 1);
-  return { start: isoDate(start), end: isoDate(end) };
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const start = new Date(yesterday);
+  start.setDate(yesterday.getDate() - (PERIOD_DAYS - 1));
+  return { start: isoDate(start), end: isoDate(yesterday) };
 }
 
 async function readRoster() {

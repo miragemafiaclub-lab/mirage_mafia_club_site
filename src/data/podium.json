@@ -1,9 +1,253 @@
 {
   "period": {
-    "start": "2026-11-09",
-    "end": "2026-11-22"
+    "start": "2026-11-17",
+    "end": "2026-11-30"
   },
   "tournaments": [
+    {
+      "source": "MafGame",
+      "title": "Four Seasons: Dutch Open 2026",
+      "url": "https://mafgame.org/tournaments/801/view",
+      "start": "2026-11-28",
+      "end": "2026-11-29",
+      "location": "Amsterdam",
+      "format": "single",
+      "players": 33,
+      "results": [
+        {
+          "nick": "Сью⚡️",
+          "group": "ЧК",
+          "place": 1,
+          "team": null,
+          "profileUrl": null
+        },
+        {
+          "nick": "aptah",
+          "group": "ЧК",
+          "place": 9,
+          "team": null,
+          "profileUrl": null
+        }
+      ]
+    },
+    {
+      "source": "iMafia",
+      "title": "IMafia Pro League EU 2026",
+      "url": "https://imafia.org/tournament/1457",
+      "start": "2026-11-28",
+      "end": "2026-11-29",
+      "location": "Краков",
+      "format": "series",
+      "players": 30,
+      "results": [
+        {
+          "nick": "Мёд",
+          "group": "ЧК",
+          "place": 1,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/911"
+        },
+        {
+          "nick": "Кукла",
+          "group": "ЧК",
+          "place": 4,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1407"
+        },
+        {
+          "nick": "Sashko",
+          "group": "ЧК",
+          "place": 6,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/124"
+        },
+        {
+          "nick": "Mixxx",
+          "group": "ЧК",
+          "place": 12,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/2500"
+        },
+        {
+          "nick": "Космічна",
+          "group": "ЧК",
+          "place": 14,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1233"
+        },
+        {
+          "nick": "Комар",
+          "group": "ЧК",
+          "place": 27,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/90"
+        }
+      ]
+    },
+    {
+      "source": "iMafia",
+      "title": "Закрытый стол Метро в честь 500го дня КЧК",
+      "url": "https://imafia.org/tournament/2017",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "location": "Mirage Mafia Club, Ludna 2",
+      "format": "single",
+      "players": 10,
+      "results": [
+        {
+          "nick": "Metro",
+          "group": "КЧК",
+          "place": 1,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/2768"
+        },
+        {
+          "nick": "Calypso",
+          "group": "КЧК",
+          "place": 2,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/3273"
+        },
+        {
+          "nick": "Kanen",
+          "group": "КЧК",
+          "place": 3,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/4987"
+        },
+        {
+          "nick": "Milkins",
+          "group": "КЧК",
+          "place": 4,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1413"
+        },
+        {
+          "nick": "Immortal",
+          "group": "КЧК",
+          "place": 5,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/5068"
+        },
+        {
+          "nick": "Снафкін",
+          "group": "КЧК",
+          "place": 6,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1426"
+        },
+        {
+          "nick": "Прозевал",
+          "group": "КЧК",
+          "place": 7,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/4756"
+        },
+        {
+          "nick": "Musk💫",
+          "group": "КЧК",
+          "place": 8,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/5010"
+        },
+        {
+          "nick": "Scooby",
+          "group": "КЧК",
+          "place": 9,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/4757"
+        },
+        {
+          "nick": "Светлый",
+          "group": "КЧК",
+          "place": 10,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/2907"
+        }
+      ]
+    },
+    {
+      "source": "iMafia",
+      "title": "The Draft Online USA",
+      "url": "https://imafia.org/tournament/1779",
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "location": "Online",
+      "format": "team",
+      "players": 20,
+      "results": [
+        {
+          "nick": "Мэр города",
+          "group": "КЧК",
+          "place": 3,
+          "team": {
+            "name": "Слабоумие и отвага",
+            "place": 1
+          },
+          "profileUrl": "https://imafia.org/u/3702"
+        },
+        {
+          "nick": "sladkiy",
+          "group": "ЧК",
+          "place": 5,
+          "team": {
+            "name": "Горбатая гора",
+            "place": 5
+          },
+          "profileUrl": "https://imafia.org/u/3251"
+        },
+        {
+          "nick": "filister",
+          "group": "ЧК",
+          "place": 7,
+          "team": {
+            "name": "Кэрю Назара",
+            "place": 6
+          },
+          "profileUrl": "https://imafia.org/u/2330"
+        }
+      ]
+    },
+    {
+      "source": "iMafia",
+      "title": "LEVIATHAN",
+      "url": "https://imafia.org/tournament/1960",
+      "start": "2026-11-23",
+      "end": "2026-11-24",
+      "location": "Swipeal",
+      "format": "series",
+      "players": 50,
+      "results": [
+        {
+          "nick": "Kamille",
+          "group": "ЧК",
+          "place": 6,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/908"
+        },
+        {
+          "nick": "MaYak",
+          "group": "КЧК",
+          "place": 7,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/3795"
+        },
+        {
+          "nick": "Мэр города",
+          "group": "КЧК",
+          "place": 9,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/3702"
+        },
+        {
+          "nick": "Milkins",
+          "group": "КЧК",
+          "place": 23,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1413"
+        }
+      ]
+    },
     {
       "source": "iMafia",
       "title": "High Level Games 2026",
@@ -65,212 +309,6 @@
           "place": 5,
           "team": null,
           "profileUrl": "https://imafia.org/u/908"
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "LEVIATHAN Серія 8",
-      "url": "https://imafia.org/tournament/2006",
-      "start": "2026-11-16",
-      "end": "2026-11-16",
-      "location": "Swipeal.com",
-      "format": "series",
-      "players": 14,
-      "results": [
-        {
-          "nick": "Kamille",
-          "group": "ЧК",
-          "place": 4,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/908"
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "The Draft EU 2026",
-      "url": "https://imafia.org/tournament/1732",
-      "start": "2026-11-14",
-      "end": "2026-11-15",
-      "location": "Krakow",
-      "format": "team",
-      "players": 60,
-      "results": [
-        {
-          "nick": "Кукла",
-          "group": "ЧК",
-          "place": 2,
-          "team": {
-            "name": "Venom",
-            "place": 1
-          },
-          "profileUrl": "https://imafia.org/u/1407"
-        },
-        {
-          "nick": "Марта",
-          "group": "ЧК",
-          "place": 5,
-          "team": {
-            "name": "Crimson",
-            "place": 6
-          },
-          "profileUrl": "https://imafia.org/u/1269"
-        },
-        {
-          "nick": "Sirius ✨",
-          "group": "ЧК",
-          "place": 8,
-          "team": {
-            "name": "Frost",
-            "place": 2
-          },
-          "profileUrl": "https://imafia.org/u/1142"
-        },
-        {
-          "nick": "Lюц",
-          "group": "ЧК",
-          "place": 9,
-          "team": {
-            "name": "Inferno",
-            "place": 9
-          },
-          "profileUrl": "https://imafia.org/u/2991"
-        },
-        {
-          "nick": "Простий",
-          "group": "КЧК",
-          "place": 10,
-          "team": {
-            "name": "Terra",
-            "place": 4
-          },
-          "profileUrl": "https://imafia.org/u/1430"
-        },
-        {
-          "nick": "Sashko",
-          "group": "ЧК",
-          "place": 19,
-          "team": {
-            "name": "Abyss",
-            "place": 5
-          },
-          "profileUrl": "https://imafia.org/u/124"
-        },
-        {
-          "nick": "Mixxx",
-          "group": "ЧК",
-          "place": 20,
-          "team": {
-            "name": "Terra",
-            "place": 4
-          },
-          "profileUrl": "https://imafia.org/u/2500"
-        },
-        {
-          "nick": "Космічна",
-          "group": "ЧК",
-          "place": 21,
-          "team": {
-            "name": "Tempest",
-            "place": 10
-          },
-          "profileUrl": "https://imafia.org/u/1233"
-        },
-        {
-          "nick": "Walle",
-          "group": "ЧК",
-          "place": 27,
-          "team": {
-            "name": "Solaris",
-            "place": 7
-          },
-          "profileUrl": "https://imafia.org/u/63"
-        },
-        {
-          "nick": "Phoenix",
-          "group": "ЧК",
-          "place": 29,
-          "team": {
-            "name": "Frost",
-            "place": 2
-          },
-          "profileUrl": "https://imafia.org/u/751"
-        },
-        {
-          "nick": "Комар",
-          "group": "ЧК",
-          "place": 38,
-          "team": {
-            "name": "Tempest",
-            "place": 10
-          },
-          "profileUrl": "https://imafia.org/u/90"
-        },
-        {
-          "nick": "Calypso",
-          "group": "КЧК",
-          "place": 40,
-          "team": {
-            "name": "Crimson",
-            "place": 6
-          },
-          "profileUrl": "https://imafia.org/u/3273"
-        },
-        {
-          "nick": "newkatenok",
-          "group": "ЧК",
-          "place": 46,
-          "team": {
-            "name": "Abyss",
-            "place": 5
-          },
-          "profileUrl": "https://imafia.org/u/179"
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "LEVIATHAN Серія 7",
-      "url": "https://imafia.org/tournament/1999",
-      "start": "2026-11-11",
-      "end": "2026-11-11",
-      "location": "Swipeal.com",
-      "format": "series",
-      "players": 12,
-      "results": [
-        {
-          "nick": "MaYak",
-          "group": "КЧК",
-          "place": 3,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/3795"
-        },
-        {
-          "nick": "Milkins",
-          "group": "КЧК",
-          "place": 4,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/1413"
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "LEVIATHAN Серія 5",
-      "url": "https://imafia.org/tournament/1996",
-      "start": "2026-11-09",
-      "end": "2026-11-09",
-      "location": "Swipeal.com",
-      "format": "series",
-      "players": 11,
-      "results": [
-        {
-          "nick": "Мэр города",
-          "group": "КЧК",
-          "place": 6,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/3702"
         }
       ]
     }
