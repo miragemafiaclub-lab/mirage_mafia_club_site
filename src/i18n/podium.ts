@@ -53,7 +53,7 @@ export const podiumText: Translations<{
     stats: { tournaments: "Турниров", medalists: "Призёров", places: "Призовых мест" },
     eyebrow: "Турниры",
     title: "Пьедестал победителей",
-    lead: "Игроки Mirage, которые заняли призовые места на турнирах за последние две недели. Результаты с iMafia и MafGame, обновляются раз в две недели.",
+    lead: "Игроки Mirage, которые заняли призовые места на турнирах за последние две недели. Результаты с iMafia и MafGame, обновляются каждый день.",
     empty: "За эти две недели без призовых мест. Ждём следующих турниров!",
   },
   en: {
@@ -85,7 +85,7 @@ export const podiumText: Translations<{
     stats: { tournaments: "Tournaments", medalists: "Medalists", places: "Prize places" },
     eyebrow: "Podium",
     title: "Winners' podium",
-    lead: "Mirage players who finished in the prizes at tournaments over the last two weeks. Results come from iMafia and MafGame and are updated every two weeks.",
+    lead: "Mirage players who finished in the prizes at tournaments over the last two weeks. Results come from iMafia and MafGame and are updated every day.",
     empty: "No prize places in these two weeks. On to the next tournaments!",
   },
 };
