@@ -680,10 +680,10 @@
   overflow: hidden;
 }
 
-/* A museum shelf: every row of cups stands on a lit wooden board (the ol's repeating background). */
+/* A dark stage: every row of cups stands on a glossy ledge lit by an orange glow (the ol's repeating background). */
 .trophies__shelves {
-  --cup-h: 132px;
-  --shelf: 12px;
+  --cup-h: 168px;
+  --shelf: 10px;
   --cap: 84px;
   --gap: 28px;
   --row: calc(var(--cup-h) + var(--shelf) + var(--cap));
@@ -695,18 +695,18 @@
   list-style: none;
   border: 1px solid var(--color-line);
   border-radius: 16px;
-  background-color: var(--color-surface);
+  background-color: #070707;
   background-image:
     linear-gradient(
       to bottom,
-      transparent var(--cup-h),
-      rgba(255, 255, 255, 0.16) var(--cup-h),
-      #3a2a1e calc(var(--cup-h) + 1px),
-      #1d150f calc(var(--cup-h) + var(--shelf)),
-      rgba(0, 0, 0, 0.55) calc(var(--cup-h) + var(--shelf)),
-      transparent calc(var(--cup-h) + var(--shelf) + 16px)
+      transparent calc(var(--cup-h) - 40px),
+      rgba(242, 96, 12, 0.14) calc(var(--cup-h) - 2px),
+      rgba(255, 170, 110, 0.5) var(--cup-h),
+      #120c09 calc(var(--cup-h) + 1px),
+      #060505 calc(var(--cup-h) + var(--shelf)),
+      transparent calc(var(--cup-h) + var(--shelf) + 1px)
     ),
-    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%);
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%);
   background-size:
     100% calc(var(--row) + var(--gap)),
     100% 100%;
@@ -755,28 +755,13 @@
 .trophy__cup {
   position: relative;
   width: auto;
-  height: 124px;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+  height: var(--cup-h);
   transition: transform var(--ease);
-}
-
-.trophy.is-top-2 .trophy__cup {
-  height: 114px;
-}
-
-.trophy.is-top-3 .trophy__cup {
-  height: 106px;
 }
 
 .trophy:hover .trophy__cup,
 .trophy:focus-within .trophy__cup {
   transform: translateY(-3px);
-}
-
-.trophy__plate-num {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 14px;
 }
 
 .trophy__name {
@@ -812,7 +797,7 @@
 
 @media (max-width: 760px) {
   .trophies__shelves {
-    --cup-h: 112px;
+    --cup-h: 140px;
     --cap: 86px;
     --gap: 22px;
     grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
@@ -821,18 +806,6 @@
 
   .trophy {
     padding: 0 4px;
-  }
-
-  .trophy__cup {
-    height: 106px;
-  }
-
-  .trophy.is-top-2 .trophy__cup {
-    height: 98px;
-  }
-
-  .trophy.is-top-3 .trophy__cup {
-    height: 92px;
   }
 
   .trophy__name {
