@@ -9,10 +9,37 @@ export const profile: Translations<{
   wins: string;
   winRate: string;
   mvp: string;
-  rolesTitle: string;
   rolesNote: string;
   roles: { don: string; mafia: string; civilian: string; sheriff: string };
   roleLine: (wins: number, games: number) => string;
+  playerCard: {
+    label: (nick: string) => string;
+    winRate: (value: string) => string;
+    winRateShort: string;
+    rank: string;
+    role: (role: string, pct: number, wins: number, games: number) => string;
+    awards: string;
+    source: string;
+  };
+  allTime: string;
+  tournaments: string;
+  prizePlaces: string;
+  cups: string;
+  totalGames: string;
+  clubSeason: (year: string) => string;
+  clubPlace: string;
+  winsOfGames: string;
+  avgPerGame: string;
+  extra: string;
+  donSheriff: string;
+  path: {
+    button: string;
+    title: string;
+    award: string;
+    team: string;
+    scrollHint: string;
+  };
+  trophiesTitle: string;
   chartTitle: string;
   chartTip: (month: string, points: string, place: number, counted: boolean) => string;
   placesTitle: string;
@@ -20,10 +47,8 @@ export const profile: Translations<{
   season: string;
   place: string;
   points: string;
-  prizesTitle: string;
   prizesNote: (tournaments: number) => string;
   prizesNone: string;
-  awardsTitle: string;
   firstBlood: string;
   noStats: string;
   loading: string;
@@ -76,10 +101,37 @@ export const profile: Translations<{
     wins: "Побед в году",
     winRate: "Винрейт на iMafia",
     mvp: "MVP месяца",
-    rolesTitle: "Роли за всю историю",
     rolesNote: "По всем играм игрока на iMafia, не только клубным.",
     roles: { don: "Дон", mafia: "Мафия", civilian: "Мирный", sheriff: "Шериф" },
     roleLine: (wins, games) => `${wins} из ${games}`,
+    playerCard: {
+      label: (nick) => `Карточка игрока ${nick}`,
+      winRate: (value) => `Винрейт на iMafia: ${value}%`,
+      winRateShort: "Винрейт",
+      rank: "Ранг iMafia",
+      role: (role, pct, wins, games) => `${role}: ${pct}% побед, ${wins} из ${games}`,
+      awards: "Награды iMafia",
+      source: "iMafia · все игры игрока",
+    },
+    allTime: "На iMafia за всё время",
+    tournaments: "Турниров",
+    prizePlaces: "Призовых мест",
+    cups: "Кубков и медалей",
+    totalGames: "Игр всего",
+    clubSeason: (year) => `Сезон ${year} в клубе`,
+    clubPlace: "место",
+    winsOfGames: "побед / игр",
+    avgPerGame: "баллов за игру",
+    extra: "доп. баллы",
+    donSheriff: "побед Доном · Шерифом",
+    path: {
+      button: "Путь по турнирам",
+      title: "Путь по турнирам: титулы и призовые места",
+      award: "Награда iMafia",
+      team: "командный",
+      scrollHint: "Листайте вбок — слева более ранние",
+    },
+    trophiesTitle: "Витрина кубков",
     chartTitle: "Баллы в рейтинге месяца",
     chartTip: (month, points, place, counted) => `${month}: ${points} б., ${place} место${counted ? "" : " (вне зачёта)"}`,
     placesTitle: "Все рейтинги клуба",
@@ -87,10 +139,8 @@ export const profile: Translations<{
     season: "Сезон",
     place: "Место",
     points: "Баллы",
-    prizesTitle: "Призовые места на турнирах",
     prizesNote: (n) => `Всего турниров на iMafia: ${n}.`,
     prizesNone: "Призовых мест на турнирах iMafia пока нет.",
-    awardsTitle: "Награды iMafia",
     firstBlood: "Первый убитый",
     noStats: "Подробная статистика появится в ближайшие дни.",
     loading: "Загружаем статистику…",
@@ -149,10 +199,37 @@ export const profile: Translations<{
     wins: "Wins this year",
     winRate: "iMafia win rate",
     mvp: "MVP of the month",
-    rolesTitle: "Roles, all-time",
     rolesNote: "All the player's games on iMafia, not only the club's.",
     roles: { don: "Don", mafia: "Mafia", civilian: "Civilian", sheriff: "Sheriff" },
     roleLine: (wins, games) => `${wins} of ${games}`,
+    playerCard: {
+      label: (nick) => `${nick}'s player card`,
+      winRate: (value) => `iMafia win rate: ${value}%`,
+      winRateShort: "Win rate",
+      rank: "iMafia rank",
+      role: (role, pct, wins, games) => `${role}: ${pct}% won, ${wins} of ${games}`,
+      awards: "iMafia awards",
+      source: "iMafia · all the player's games",
+    },
+    allTime: "On iMafia, all-time",
+    tournaments: "Tournaments",
+    prizePlaces: "Prize places",
+    cups: "Cups and medals",
+    totalGames: "Games in total",
+    clubSeason: (year) => `Season ${year} in the club`,
+    clubPlace: "place",
+    winsOfGames: "wins / games",
+    avgPerGame: "points per game",
+    extra: "extra points",
+    donSheriff: "wins as Don · Sheriff",
+    path: {
+      button: "Tournament path",
+      title: "Tournament path: titles and prize places",
+      award: "iMafia award",
+      team: "team",
+      scrollHint: "Scroll sideways — earlier ones are on the left",
+    },
+    trophiesTitle: "Trophy cabinet",
     chartTitle: "Points in the monthly rating",
     chartTip: (month, points, place, counted) => `${month}: ${points} pts, place ${place}${counted ? "" : " (not counted)"}`,
     placesTitle: "All club ratings",
@@ -160,10 +237,8 @@ export const profile: Translations<{
     season: "Season",
     place: "Place",
     points: "Points",
-    prizesTitle: "Tournament prize places",
     prizesNote: (n) => `Tournaments on iMafia: ${n}.`,
     prizesNone: "No iMafia tournament prize places yet.",
-    awardsTitle: "iMafia awards",
     firstBlood: "First killed",
     noStats: "Detailed stats will appear in the next few days.",
     loading: "Loading stats…",

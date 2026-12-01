@@ -1,0 +1,121 @@
+import { useEffect } from "react";
+import NoPhoto from "../components/NoPhoto";
+import type { ClubPlayer } from "../data/playerDirectory";
+import type { ProfileRecord } from "../data/playerStats";
+import { formatNumber } from "../data/ratingView";
+import { awardName } from "../i18n/awards";
+import { useLang, useT } from "../i18n/lang";
+import { pages } from "../i18n/pages";
+import { profile as dict } from "../i18n/profile";
+import { players as playersDict } from "../i18n/players";
+import { textLang } from "../i18n/translit";
+
+const ROLE_ORDER = ["don", "mafia", "civilian", "sheriff"] as const;
+
+/**
+ * The profile's trading card: photo, the iMafia win rate as the "overall" number, the iMafia rank,
+ * the four roles as attributes and the iMafia awards. Without a profile (or before the stats arrive)
+ * it is the photo, the nick and the club group.
+ */
+export default function PlayerCard({ player, profile }: { player: ClubPlayer; profile: ProfileRecord | null | undefined }) {
+  const t = useT(dict);
+  const page = useT(pages).player;
+  const groups = useT(playersDict).groups;
+  const { lang } = useLang();
+  const hasRoles = !!profile && ROLE_ORDER.some((role) => profile.roles[role].games > 0);
+  const awards = profile ? [...profile.awards].sort((a, b) => b.year - a.year) : [];
+  const hasOverall = !!profile && (profile.winRate != null || !!profile.rank);
+  const group = player.group === "guest" ? page.guest : groups[player.group].shortTitle;
+
+  // Arriving from a rating row (…/players/<slug>#roles): the stats may come after the page, so the browser's own jump misses.
+  useEffect(() => {
+    if (hasRoles && window.location.hash === "#roles") document.getElementById("roles")?.scrollIntoView({ block: "start" });
+  }, [hasRoles]);
+
+  return (
+    <section className="pcard" aria-label={t.playerCard.label(player.nick)}>
+      <svg className="pcard__lines" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 420 L380 120 M-20 460 L380 160 M-20 500 L380 200" />
+      </svg>
+
+      <div className={`pcard__top${hasOverall ? "" : " is-plain"}`}>
+        <div className={`pcard__photo${player.photo ? "" : " is-empty"}`}>
+          {player.photo ? (
+            <img src={player.photo} alt={page.photoAlt(player.nick)} width={480} height={640} />
+          ) : (
+            <NoPhoto />
+          )}
+        </div>
+
+        {profile && hasOverall && (
+          <div className="pcard__overall">
+            {profile.winRate != null && (
+              <p>
+                <span className="pcard__ovr" aria-hidden="true">
+                  {Math.round(profile.winRate)}
+                </span>
+                <span className="pcard__ovr-label" aria-hidden="true">
+                  {t.playerCard.winRateShort} · {formatNumber(profile.winRate)}%
+                </span>
+                <span className="visually-hidden">{t.playerCard.winRate(formatNumber(profile.winRate))}</span>
+              </p>
+            )}
+            {profile.rank && (
+              <p className="pcard__rank" title={t.playerCard.rank}>
+                <span className="visually-hidden">{t.playerCard.rank}: </span>
+                {profile.rank}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <p className="pcard__nick" lang={textLang(player.nick)}>
+        {player.nick}
+      </p>
+      <p className="pcard__group">{group} · Mirage Mafia Club</p>
+
+      {profile && hasRoles && (
+        <>
+          <hr className="pcard__rule" />
+          <ul className="pcard__roles" id="roles">
+            {ROLE_ORDER.map((role) => {
+              const r = profile.roles[role];
+              const pct = r.games ? Math.round((r.wins / r.games) * 100) : 0;
+              return (
+                <li key={role} className="pcard__role">
+                  <span aria-hidden="true">
+                    <b>{pct}</b>
+                    <span className="pcard__role-name">{t.roles[role]}</span>
+                    <span className="pcard__role-line">{t.roleLine(r.wins, r.games)}</span>
+                  </span>
+                  <span className="visually-hidden">{t.playerCard.role(t.roles[role], pct, r.wins, r.games)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
+      {awards.length > 0 && (
+        <>
+          <hr className="pcard__rule" />
+          <ul className="pcard__awards" aria-label={t.playerCard.awards}>
+            {awards.map((award) => {
+              const name = awardName(award.name, lang);
+              const champion = award.name.trim() === "Чемпіон iMafia";
+              return (
+                <li key={`${award.year}-${award.name}`} className={champion ? "is-gold" : undefined}>
+                  <span className="pcard__award-year">{award.year}</span>
+                  <span lang={name.lang}>{name.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
+      {profile && <p className="pcard__source">{t.playerCard.source}</p>}
+    </section>
+  );
+}

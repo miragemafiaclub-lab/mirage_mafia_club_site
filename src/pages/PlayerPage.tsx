@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import StoryCardButton from "../components/StoryCardButton";
-import logo from "../assets/logo.jpeg";
 import type { ClubPlayer } from "../data/playerDirectory";
 import type { PlayerStats } from "../data/playerStats";
 import { PLACEHOLDER_BIO, playerTitle } from "../data/players";
@@ -14,10 +13,12 @@ import { usePageData } from "../pageDataCache";
 import { pageDataUrl } from "../pageDataUrl";
 import { useRoute, useSectionHref } from "../RouteContext";
 import { localize } from "../routes";
+import PlayerCard from "./PlayerCard";
 import PlayerStatsView from "./PlayerStatsView";
+import "./player-card.css";
 import "./player-stats.css";
 
-/** A player's own page. Rating places and stats come in slice 3. */
+/** A player's own page: the player card (photo, win rate, roles, awards) beside the nick, the facts and every number. */
 export default function PlayerPage({ player }: { player: ClubPlayer }) {
   const t = useT(pages).player;
   const groups = useT(playersDict).groups;
@@ -39,12 +40,8 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
       </Link>
 
       <div className="player-page__layout">
-        <div className="player-page__photo">
-          {player.photo ? (
-            <img src={player.photo} alt={t.photoAlt(player.nick)} width={480} height={640} />
-          ) : (
-            <img className="player-page__logo" src={logo} alt="" width={640} height={640} />
-          )}
+        <div className="player-page__card">
+          <PlayerCard player={player} profile={stats?.profile} />
         </div>
 
         <div className="player-page__info">

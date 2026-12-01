@@ -131,29 +131,6 @@
   align-items: start;
 }
 
-.player-page__photo {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.player-page__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.player-page__photo .player-page__logo {
-  width: 50%;
-  height: auto;
-  margin: 50% auto 0;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  opacity: 0.6;
-}
-
 .player-page__nick {
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
@@ -229,8 +206,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .player-page__photo {
-    max-width: 360px;
+  .player-page__card {
+    max-width: 400px;
   }
 }
 
