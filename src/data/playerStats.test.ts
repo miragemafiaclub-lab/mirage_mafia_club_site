@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlayerStats, uniqueAwards, type ProfileRecord } from "./playerStats";
+import { buildPlayerStats, totalGames, tournamentPath, trophies, uniqueAwards, type ProfileRecord } from "./playerStats";
 import profiles from "./profiles.json";
 import type { StoredRating } from "./rating";
 
@@ -75,5 +75,57 @@ describe("buildPlayerStats", () => {
       const shaped = uniqueAwards(profile.awards).map((a) => `${a.year}|${a.name}`);
       expect(new Set(shaped).size).toBe(shaped.length);
     }
+  });
+});
+
+const prize = (date: string, id: string, place: number) => ({ date, id, name: `T${id}`, type: "single", level: "", place, players: 10 });
+
+describe("tournamentPath", () => {
+  const path = tournamentPath({
+    prizes: [prize("2026-01-16", "3", 1), prize("2025-12-23", "2", 2), prize("2025-03-01", "1", 4), prize("2024-05-05", "0", 3)],
+    awards: [
+      { year: 2025, name: "Чемпіон iMafia" },
+      { year: 2024, name: "Легенда iMafia" },
+      { year: 2025, name: "Чемпіон iMafia" },
+    ],
+  });
+
+  it("puts titles and prize places newest first, each award at the end of its year, once", () => {
+    expect(path.map((e) => (e.kind === "award" ? `${e.year} ${e.name}` : `${e.date} #${e.prize.place}`))).toEqual([
+      "2026-01-16 #1",
+      "2025 Чемпіон iMafia",
+      "2025-12-23 #2",
+      "2024 Легенда iMafia",
+      "2024-05-05 #3",
+    ]);
+  });
+
+  it("gives every event a unique key and its year", () => {
+    expect(new Set(path.map((e) => e.key)).size).toBe(path.length);
+    expect(path.map((e) => e.year)).toEqual([2026, 2025, 2025, 2024, 2024]);
+  });
+
+  it("handles a player with neither", () => {
+    expect(tournamentPath({ prizes: [], awards: [] })).toEqual([]);
+  });
+});
+
+describe("trophies", () => {
+  it("keeps places 1–3 only, newest first", () => {
+    const list = trophies({ prizes: [prize("2024-05-05", "0", 3), prize("2026-01-16", "3", 1), prize("2025-03-01", "1", 5)] });
+    expect(list.map((p) => p.id)).toEqual(["3", "0"]);
+  });
+
+  it("gives every real profile's prize places a trophy", () => {
+    for (const profile of Object.values(profiles as unknown as Record<string, ProfileRecord>)) {
+      expect(trophies(profile).length).toBe(profile.prizes.filter((p) => p.place <= 3).length);
+    }
+  });
+});
+
+describe("totalGames", () => {
+  it("adds the four roles up", () => {
+    const roles = { don: { wins: 1, games: 2 }, mafia: { wins: 1, games: 3 }, civilian: { wins: 1, games: 4 }, sheriff: { wins: 0, games: 1 } };
+    expect(totalGames({ roles })).toBe(10);
   });
 });

@@ -1,0 +1,879 @@
+/* Player profile: the trading card, the iMafia tiles, the club season strip, the tournament path and the trophy cabinet. */
+
+/* ---------- The player card ---------- */
+
+.player-page__card {
+  container-type: inline-size;
+}
+
+.pcard {
+  --pcard-pad: clamp(20px, 7.5cqi, 28px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 var(--pcard-pad) 22px;
+  border: 1px solid rgba(242, 96, 12, 0.55);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 60% at 90% 0%, rgba(242, 96, 12, 0.14), transparent 60%),
+    #15110e;
+  box-shadow:
+    0 0 0 6px rgba(242, 96, 12, 0.08),
+    0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.pcard__lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 1;
+  opacity: 0.08;
+}
+
+/* Photo at the top right, fading into the card; the win rate and the rank over its faded left edge. */
+.pcard__top {
+  position: relative;
+  min-height: clamp(220px, 70cqi, 270px);
+  margin-inline: calc(-1 * var(--pcard-pad));
+}
+
+.pcard__photo {
+  position: absolute;
+  inset: 0 0 0 30%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%), linear-gradient(to bottom, #000 60%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 40%), linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.pcard__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.pcard__photo.is-empty {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 55% 45%, #2e1e11 0%, transparent 68%);
+  --no-photo-size: 58%;
+}
+
+/* No profile numbers: the photo takes the whole width. */
+.pcard__top.is-plain .pcard__photo {
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+.pcard__overall {
+  position: relative;
+  width: 48%;
+  padding: 26px 0 0 var(--pcard-pad);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+
+.pcard__ovr {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(68px, 26cqi, 96px);
+  line-height: 0.9;
+  color: var(--color-orange);
+}
+
+.pcard__ovr-label {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.pcard__rank {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(21, 17, 14, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(242, 96, 12, 0.45);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-orange-hover);
+  text-shadow: none;
+}
+
+.pcard__nick {
+  position: relative;
+  margin-top: -6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(38px, 14cqi, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pcard__group {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.pcard__rule {
+  height: 1px;
+  margin: 20px 0;
+  border: 0;
+  background: var(--color-line);
+}
+
+/* The four roles as card attributes: share of games won, the role, wins of games. */
+.pcard__roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  list-style: none;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.pcard__role > span[aria-hidden] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.pcard__role b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.pcard__role-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.pcard__role-line {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pcard__awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.pcard__awards li {
+  display: grid;
+  flex: 1 1 calc(50% - 5px);
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(242, 96, 12, 0.4);
+  border-radius: 12px;
+  background: var(--color-orange-soft);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pcard__award-year {
+  font-size: 12px;
+  color: var(--color-orange-hover);
+}
+
+.pcard__awards li.is-gold {
+  border-color: rgba(227, 179, 65, 0.4);
+  background: rgba(227, 179, 65, 0.12);
+}
+
+.pcard__awards li.is-gold .pcard__award-year {
+  color: #e3b341;
+}
+
+.pcard__source {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ---------- iMafia tiles ---------- */
+
+.player-stats__block--first {
+  margin-top: 0;
+}
+
+.player-stats__eyebrow {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-orange-hover);
+}
+
+.player-stats__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.player-stats__tile {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 18px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.player-stats__tile dt {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.player-stats__tile dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1;
+  color: var(--color-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.player-stats__tile dd.is-orange,
+.player-stats__tile dd a {
+  color: var(--color-orange);
+}
+
+.player-stats__tile dd.is-gold {
+  color: #e3b341;
+}
+
+.player-stats__tile dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color var(--ease);
+}
+
+.player-stats__tile dd a:hover {
+  color: var(--color-orange-hover);
+}
+
+.player-stats__tile dd span {
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+@container (max-width: 560px) {
+  .player-stats__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .player-stats__tile {
+    padding: 14px 16px;
+  }
+}
+
+/* ---------- This season in the club ---------- */
+
+.player-stats__season {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: var(--space-4);
+  padding: 18px 22px;
+  border: 1px solid rgba(242, 96, 12, 0.25);
+  border-radius: 16px;
+  background: #15110e;
+}
+
+.player-stats__season-title {
+  width: 110px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-orange-hover);
+}
+
+.player-stats__season-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.player-stats__season-list > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.player-stats__season-list dt {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.player-stats__season-list dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.player-stats__season-list dd span {
+  font-size: 16px;
+  color: var(--text-3);
+}
+
+.player-stats__season-list dd a {
+  color: var(--color-orange);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.player-stats__season-list dd a:hover {
+  color: var(--color-orange-hover);
+}
+
+@container (max-width: 560px) {
+  .player-stats__season {
+    padding: 16px;
+  }
+
+  .player-stats__season-title {
+    width: auto;
+  }
+
+  .player-stats__season-list {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+}
+
+/* ---------- Tournament path ---------- */
+
+.tpath {
+  margin-top: var(--space-5);
+}
+
+.tpath__toggle {
+  gap: 10px;
+  border-color: rgba(242, 96, 12, 0.6);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+}
+
+.tpath__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange-soft);
+  color: var(--color-orange-hover);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* The button fills orange on hover (motion.css): the count turns dark with it. */
+.tpath__toggle:is(:hover, :focus-visible) .tpath__count {
+  background: rgba(10, 10, 10, 0.16);
+  color: var(--ink-1);
+}
+
+.tpath__chevron {
+  transition: rotate var(--ease);
+}
+
+.tpath__toggle[aria-expanded="true"] .tpath__chevron {
+  rotate: 180deg;
+}
+
+.tpath__panel {
+  margin-top: var(--space-4);
+}
+
+.tpath__hint {
+  margin-bottom: var(--space-2);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* The scroller runs right to left, so it opens at its right end: the newest events. */
+.tpath__scroller {
+  display: flex;
+  flex-direction: row-reverse;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  scrollbar-color: rgba(242, 96, 12, 0.5) transparent;
+}
+
+.tpath__scroller:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.tpath__track {
+  --h: 340px;
+  --mid: 170px;
+  display: flex;
+  flex: none;
+  flex-direction: row-reverse;
+  padding: 0 110px 0 24px;
+  list-style: none;
+}
+
+.tpath__event,
+.tpath__year {
+  position: relative;
+  flex: none;
+  height: var(--h);
+}
+
+.tpath__event {
+  --dot: var(--color-orange);
+  width: 112px;
+}
+
+.tpath__event.is-top-1 {
+  --dot: var(--medal-1);
+  --medal: var(--medal-1);
+}
+
+.tpath__event.is-top-2 {
+  --dot: var(--medal-2);
+  --medal: var(--medal-2);
+}
+
+.tpath__event.is-top-3 {
+  --dot: var(--medal-3);
+  --medal: var(--medal-3);
+}
+
+/* The line: one segment per item, so it runs the whole scroll width. */
+.tpath__event::before,
+.tpath__year::before {
+  content: "";
+  position: absolute;
+  top: var(--mid);
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(242, 96, 12, 0.55);
+}
+
+.tpath__dot {
+  position: absolute;
+  top: var(--mid);
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 3px solid var(--dot);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.tpath__event--award .tpath__dot {
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 0;
+  background: var(--color-orange);
+  box-shadow: 0 0 0 6px rgba(242, 96, 12, 0.2);
+}
+
+.tpath__event--award.is-gold .tpath__dot {
+  background: #e3b341;
+  box-shadow: 0 0 0 6px rgba(227, 179, 65, 0.2);
+}
+
+/* Each event's text with a stem down (or up) to its dot. */
+.tpath__body {
+  position: absolute;
+  left: 19px;
+  width: 200px;
+  border-left: 2px solid rgba(242, 96, 12, 0.45);
+  padding-left: 12px;
+}
+
+.is-up .tpath__body {
+  bottom: calc(var(--h) - var(--mid) + 10px);
+  padding-bottom: 16px;
+}
+
+.is-down .tpath__body {
+  top: calc(var(--mid) + 10px);
+  padding-top: 16px;
+}
+
+.tpath__date {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+.tpath__prize {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.tpath__medal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--medal);
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tpath__prize a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-white);
+  overflow-wrap: anywhere;
+  transition: color var(--ease);
+}
+
+.tpath__prize a:hover {
+  color: var(--color-orange-hover);
+}
+
+.tpath__title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-orange-hover);
+}
+
+.is-gold .tpath__title {
+  color: #e3b341;
+}
+
+.tpath__meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.tpath__year {
+  width: 72px;
+}
+
+.tpath__year span {
+  position: absolute;
+  top: var(--mid);
+  left: 50%;
+  padding: 3px 10px;
+  border: 1px solid rgba(242, 96, 12, 0.55);
+  border-radius: var(--radius-pill);
+  background: #15110e;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-orange-hover);
+  transform: translate(-50%, -50%);
+}
+
+/* Phones: a vertical list, newest first, the year above its events. */
+@media (max-width: 760px) {
+  .tpath__hint {
+    display: none;
+  }
+
+  .tpath__scroller {
+    display: block;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .tpath__track {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .tpath__event,
+  .tpath__year {
+    order: var(--order);
+    width: auto;
+    height: auto;
+  }
+
+  .tpath__event {
+    padding: 0 0 20px 36px;
+  }
+
+  .tpath__event::before,
+  .tpath__year::before {
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 2px;
+    height: auto;
+    margin: 0;
+  }
+
+  .tpath__dot,
+  .tpath__event--award .tpath__dot {
+    top: 2px;
+    left: 4px;
+    margin-top: 0;
+  }
+
+  .tpath__event--award .tpath__dot {
+    left: 2px;
+  }
+
+  .tpath__body,
+  .is-up .tpath__body,
+  .is-down .tpath__body {
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .tpath__year {
+    padding: 4px 0 16px;
+  }
+
+  .tpath__year span {
+    position: relative;
+    top: auto;
+    left: 0;
+    display: inline-block;
+    transform: none;
+  }
+}
+
+/* ---------- Trophy cabinet ---------- */
+
+.trophies__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* A museum shelf: every row of cups stands on a lit wooden board (the ol's repeating background). */
+.trophies__shelves {
+  --cup-h: 132px;
+  --shelf: 12px;
+  --cap: 84px;
+  --gap: 28px;
+  --row: calc(var(--cup-h) + var(--shelf) + var(--cap));
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  grid-auto-rows: var(--row);
+  gap: var(--gap) 0;
+  padding: 24px 12px 12px;
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent var(--cup-h),
+      rgba(255, 255, 255, 0.16) var(--cup-h),
+      #3a2a1e calc(var(--cup-h) + 1px),
+      #1d150f calc(var(--cup-h) + var(--shelf)),
+      rgba(0, 0, 0, 0.55) calc(var(--cup-h) + var(--shelf)),
+      transparent calc(var(--cup-h) + var(--shelf) + 16px)
+    ),
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%);
+  background-size:
+    100% calc(var(--row) + var(--gap)),
+    100% 100%;
+  background-repeat: repeat-y, no-repeat;
+  background-origin: content-box, border-box;
+}
+
+.trophy {
+  --medal: var(--medal-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.trophy.is-top-2 {
+  --medal: var(--medal-2);
+}
+
+.trophy.is-top-3 {
+  --medal: var(--medal-3);
+}
+
+.trophy__stand {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: var(--cup-h);
+  margin-bottom: var(--shelf);
+}
+
+/* A soft light from above on each cup, in its own metal. */
+.trophy__stand::before {
+  content: "";
+  position: absolute;
+  inset: 0 4%;
+  background: radial-gradient(ellipse 50% 60% at 50% 70%, color-mix(in srgb, var(--medal) 16%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.trophy__cup {
+  position: relative;
+  width: auto;
+  height: 124px;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+  transition: transform var(--ease);
+}
+
+.trophy.is-top-2 .trophy__cup {
+  height: 114px;
+}
+
+.trophy.is-top-3 .trophy__cup {
+  height: 106px;
+}
+
+.trophy:hover .trophy__cup,
+.trophy:focus-within .trophy__cup {
+  transform: translateY(-3px);
+}
+
+.trophy__plate-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.trophy__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-white);
+  overflow-wrap: anywhere;
+  transition: color var(--ease);
+}
+
+.trophy__name:hover {
+  color: var(--color-orange-hover);
+}
+
+.trophy__meta {
+  display: grid;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-3);
+}
+
+.trophy__place {
+  font-weight: 700;
+  color: var(--medal);
+}
+
+@media (max-width: 760px) {
+  .trophies__shelves {
+    --cup-h: 112px;
+    --cap: 86px;
+    --gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    padding: 18px 4px 8px;
+  }
+
+  .trophy {
+    padding: 0 4px;
+  }
+
+  .trophy__cup {
+    height: 106px;
+  }
+
+  .trophy.is-top-2 .trophy__cup {
+    height: 98px;
+  }
+
+  .trophy.is-top-3 .trophy__cup {
+    height: 92px;
+  }
+
+  .trophy__name {
+    font-size: 12px;
+  }
+}

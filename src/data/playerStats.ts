@@ -116,3 +116,48 @@ export function uniqueAwards(awards: ProfileRecord["awards"]): ProfileRecord["aw
     return true;
   });
 }
+
+export type Prize = ProfileRecord["prizes"][number];
+
+/** One step on the "tournament path": a prize place (exact date) or an iMafia award (a year only). */
+export type PathEvent =
+  | { kind: "prize"; key: string; date: string; year: number; prize: Prize }
+  | { kind: "award"; key: string; date: string; year: number; name: string };
+
+const isPodium = (prize: Prize) => prize.place >= 1 && prize.place <= 3;
+const byDateDesc = <T extends { date: string }>(a: T, b: T) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+
+/**
+ * Titles and prize places, newest first. An award has only a year, and iMafia hands awards out once the
+ * season is over, so it stands at the end of that year (after the year's last tournament).
+ */
+export function tournamentPath(profile: Pick<ProfileRecord, "prizes" | "awards">): PathEvent[] {
+  const awards: PathEvent[] = uniqueAwards(profile.awards).map((award) => ({
+    kind: "award",
+    key: `award-${award.year}-${award.name.trim()}`,
+    // "~" sorts after any day of December: the award comes after that year's tournaments.
+    date: `${award.year}-12-31~`,
+    year: award.year,
+    name: award.name,
+  }));
+  const prizes: PathEvent[] = profile.prizes.filter(isPodium).map((prize, index) => ({
+    kind: "prize",
+    key: `prize-${prize.id}-${prize.place}-${index}`,
+    date: prize.date,
+    year: Number(prize.date.slice(0, 4)),
+    prize,
+  }));
+  // Stable sort: on the same date iMafia's own order stays.
+  return [...awards, ...prizes].sort(byDateDesc);
+}
+
+/** Every prize place 1–3 as a trophy for the cabinet, newest first. Other places (if iMafia ever sends any) are left out. */
+export function trophies(profile: Pick<ProfileRecord, "prizes">): Prize[] {
+  return profile.prizes.filter(isPodium).sort(byDateDesc);
+}
+
+/** All the player's games on iMafia: the four roles added up. */
+export function totalGames(profile: Pick<ProfileRecord, "roles">): number {
+  const { don, mafia, civilian, sheriff } = profile.roles;
+  return don.games + mafia.games + civilian.games + sheriff.games;
+}
