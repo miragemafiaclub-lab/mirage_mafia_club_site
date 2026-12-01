@@ -831,3 +831,10 @@
     margin-top: var(--space-3);
   }
 }
+
+/* The % after the card's big win-rate numbers: smaller, so the number still leads. */
+.pcard__pct {
+  margin-left: 0.04em;
+  font-size: 0.5em;
+  vertical-align: 0.6em;
+}
