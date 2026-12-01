@@ -276,17 +276,13 @@
   color: var(--text-2);
 }
 
-/* The medals sit at the bottom of the card, under a rule. */
+/* The medals follow the facts under a rule; on an equal-height card any spare room falls below them. */
 .podium-event__rows {
   display: grid;
   gap: var(--space-3);
-  margin-top: auto;
+  margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-line);
-}
-
-.podium-event__facts {
-  margin-bottom: var(--space-5);
 }
 
 /* ---------- One medallist ---------- */
@@ -455,5 +451,12 @@
 
   .podium-event {
     padding: 20px;
+  }
+}
+
+/* Phones: each card is as tall as its own content, so a single medal leaves no hole. */
+@media (max-width: 600px) {
+  .podium__track {
+    align-items: start;
   }
 }
