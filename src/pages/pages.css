@@ -221,3 +221,16 @@
 .player-page__link:hover {
   color: var(--color-orange-hover);
 }
+
+/* Phones: the player card above already shows the nick in large type, so the heading is kept for screen readers only. */
+@media (max-width: 760px) {
+  .player-page__nick {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

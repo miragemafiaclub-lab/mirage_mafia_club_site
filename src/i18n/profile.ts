@@ -38,6 +38,7 @@ export const profile: Translations<{
     award: string;
     team: string;
     scrollHint: string;
+    more: string;
   };
   trophiesTitle: string;
   chartTitle: string;
@@ -130,6 +131,7 @@ export const profile: Translations<{
       award: "Награда iMafia",
       team: "командный",
       scrollHint: "Листайте вбок — слева более ранние",
+      more: "Показать ещё",
     },
     trophiesTitle: "Витрина кубков",
     chartTitle: "Баллы в рейтинге месяца",
@@ -228,6 +230,7 @@ export const profile: Translations<{
       award: "iMafia award",
       team: "team",
       scrollHint: "Scroll sideways — earlier ones are on the left",
+      more: "Show more",
     },
     trophiesTitle: "Trophy cabinet",
     chartTitle: "Points in the monthly rating",
