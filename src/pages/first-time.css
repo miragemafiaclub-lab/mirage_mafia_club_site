@@ -280,30 +280,70 @@
 
 .first-time__rules {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 0 var(--space-7);
-  margin-top: var(--space-5);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
   list-style: none;
 }
 
-.first-time__rules li {
-  position: relative;
-  padding: var(--space-4) 0 var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-line);
+.first-time__rule {
+  padding: var(--space-5) 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  transition:
+    border-color var(--ease),
+    transform var(--ease);
+}
+
+.first-time__rule:hover {
+  border-color: rgba(242, 96, 12, 0.6);
+  transform: translateY(-2px);
+}
+
+.first-time__rule-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background: var(--color-orange-soft);
+  color: var(--color-orange);
+}
+
+.first-time__rule h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.first-time__rule p {
+  margin-top: var(--space-3);
   font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  line-height: 1.5;
   color: var(--text-2);
 }
 
-.first-time__rules li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--space-4) + 0.6em);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-orange);
+@media (max-width: 1100px) {
+  .first-time__rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .first-time__rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-time__rule:hover {
+    transform: none;
+  }
 }
 
 .first-time__prep-title {
@@ -405,4 +445,9 @@
   .first-time__cta {
     padding: var(--space-6) var(--space-5);
   }
+}
+
+/* Inside the first-time page the block is one section among others: its title matches theirs. */
+.first-time .join__title {
+  font-size: var(--fs-h2);
 }

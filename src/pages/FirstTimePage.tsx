@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { GROUP_URL, SIGNUP_URL } from "../data/schedule";
+import JoinClub from "../components/JoinClub";
+import { SIGNUP_URL } from "../data/schedule";
 import {
   EVENING_ORDER,
   MAFIA_SCHOOL_URL,
@@ -17,6 +18,7 @@ import { useSectionHref } from "../RouteContext";
 import { STATIC_PAGES, localize } from "../routes";
 import groupPhoto from "../assets/web/about-main-640.webp";
 import { HERO_IMAGE as tableSrc } from "../components/heroImage";
+import RuleIcon from "./RuleIcon";
 import "./first-time.css";
 
 function SignupLink({ className }: { className: string }) {
@@ -99,6 +101,10 @@ export default function FirstTimePage() {
         </div>
       </header>
 
+      <div className="first-time__section">
+        <JoinClub id="ft-join" />
+      </div>
+
       <section className="first-time__section" aria-labelledby="ft-evening">
         <h2 className="first-time__h2" id="ft-evening">
           {t.eveningTitle}
@@ -111,11 +117,6 @@ export default function FirstTimePage() {
               </span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-              {i === 1 && (
-                <a className="first-time__link" href={GROUP_URL} target="_blank" rel="noopener noreferrer" aria-label={t.groupLabel}>
-                  {t.groupLink} <span aria-hidden="true">↗</span>
-                </a>
-              )}
               {i === t.steps.length - 1 && (
                 <Link className="first-time__link" to={localize(STATIC_PAGES.rating, lang)}>
                   {t.ratingLink} <span aria-hidden="true">→</span>
@@ -173,7 +174,13 @@ export default function FirstTimePage() {
         <p className="first-time__lead">{t.rulesLead}</p>
         <ul className="first-time__rules">
           {t.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
+            <li className="first-time__rule" key={rule.title}>
+              <span className="first-time__rule-icon">
+                <RuleIcon id={rule.icon} />
+              </span>
+              <h3>{rule.title}</h3>
+              <p>{rule.text}</p>
+            </li>
           ))}
         </ul>
         <h3 className="first-time__prep-title">{t.prepTitle}</h3>
