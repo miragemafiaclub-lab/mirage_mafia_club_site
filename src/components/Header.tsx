@@ -95,9 +95,9 @@ function SocialLinks({ className }: { className: string }) {
       <a className={className} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.telegram}>
         <TelegramIcon />
       </a>
-      {/* While a stream is on air the icon links straight to it, with a red dot. */}
+      {/* While a stream is on air the icon links straight to it (the header also shows the "Live" badge). */}
       <a
-        className={`${className}${live ? " is-live" : ""}`}
+        className={className}
         href={live ? videoUrl(live.id) : YOUTUBE_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -106,6 +106,19 @@ function SocialLinks({ className }: { className: string }) {
         <YoutubeIcon />
       </a>
     </>
+  );
+}
+
+/** While a stream is on air: a pulsing orange "Live" badge in the header, on every page and screen size. */
+function LiveBadge() {
+  const v = useT(videos);
+  const live = useYoutube()?.live ?? null;
+  if (!live) return null;
+  return (
+    <a className="header__live" href={videoUrl(live.id)} target="_blank" rel="noopener noreferrer" aria-label={v.liveBadge}>
+      <span className="header__live-dot" aria-hidden="true" />
+      <span className="header__live-text" aria-hidden="true">{v.liveShort}</span>
+    </a>
   );
 }
 
@@ -298,6 +311,7 @@ export default function Header() {
       </nav>
 
       <div className="header__actions">
+        <LiveBadge />
         <SocialLinks className="header__social" />
         <LangSwitch className="header__lang" />
         <SectionLink className="header__cta" section="schedule" onClick={closeMenu}>

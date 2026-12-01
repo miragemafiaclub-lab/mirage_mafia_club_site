@@ -141,21 +141,63 @@
   color: var(--color-orange);
 }
 
-/* A stream is on air: a pulsing red dot on the YouTube icon. */
-.header__social.is-live {
-  position: relative;
+/* A stream is on air: an orange "Live" badge with a pulsing dot (Header.tsx, LiveBadge). */
+.header__live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-orange);
+  border-radius: 999px;
+  background: var(--color-orange-soft);
+  color: var(--color-orange-hover);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: header-live-glow 1.6s ease-in-out infinite;
+  transition: background-color var(--ease), color var(--ease);
 }
 
-.header__social.is-live::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  right: 2px;
+.header__live:hover {
+  background: var(--color-orange);
+  color: var(--btn-primary-fg);
+}
+
+.header__live-dot {
   width: 10px;
   height: 10px;
-  border: 2px solid var(--color-bg);
   border-radius: 50%;
-  background: #e5322d;
+  background: currentColor;
+  animation: header-live-blink 1.2s ease-in-out infinite;
+}
+
+/* Where the header is full (next to the desktop menu, and on phones) only the pulsing dot is left, in a circle. */
+@media (min-width: 1361px) and (max-width: 1679px), (max-width: 520px) {
+  .header__live {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .header__live-text {
+    display: none;
+  }
+}
+
+@keyframes header-live-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes header-live-glow {
+  50% {
+    box-shadow: 0 0 18px rgba(242, 96, 12, 0.45);
+  }
 }
 
 .lang-switch {
@@ -416,6 +458,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header__live,
+  .header__live-dot {
+    animation: none;
+  }
+
   .header__menu,
   .is-menu-open .header__menu {
     transform: none;

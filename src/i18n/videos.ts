@@ -31,6 +31,8 @@ export const videos: Translations<{
   watchLabel: (title: string) => string;
   /** Header badge on the YouTube icon. */
   liveBadge: string;
+  /** The badge's visible text. */
+  liveShort: string;
 }> = {
   ru: {
     eyebrow: "YouTube",
@@ -50,6 +52,7 @@ export const videos: Translations<{
     },
     watchLabel: (title) => `${title} — смотреть на YouTube (откроется в новой вкладке)`,
     liveBadge: "Сейчас в эфире на YouTube (откроется в новой вкладке)",
+    liveShort: "В эфире",
   },
   en: {
     eyebrow: "YouTube",
@@ -69,5 +72,6 @@ export const videos: Translations<{
     },
     watchLabel: (title) => `${title} — watch on YouTube (opens in a new tab)`,
     liveBadge: "Live now on YouTube (opens in a new tab)",
+    liveShort: "Live",
   },
 };
