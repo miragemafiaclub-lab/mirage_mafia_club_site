@@ -1,7 +1,10 @@
 import type { EveningKind } from "../data/visit";
+import type { RuleIconId } from "../pages/RuleIcon";
 import type { Translations } from "./lang";
 
 type Step = { title: string; text: string };
+/** A club rule card: a short headline over the rule itself. */
+type Rule = { icon: RuleIconId; title: string; text: string };
 /** `school`: the answer ends with a link to the mafia school. */
 type Question = { q: string; a: string; school?: boolean };
 
@@ -15,11 +18,10 @@ export const firstTime: Translations<{
   photoAlt: { table: string; group: string };
   facts: { price: (zl: number) => string; priceSub: string; place: string; placeSub: string };
 
+  /** What happens at the table: role, play, result (getting there is in joinClub). */
   eveningTitle: string;
   steps: Step[];
   ratingLink: string;
-  groupLink: string;
-  groupLabel: string;
 
   pricesTitle: string;
   pricesLead: string;
@@ -42,7 +44,7 @@ export const firstTime: Translations<{
 
   rulesTitle: string;
   rulesLead: string;
-  rules: string[];
+  rules: Rule[];
   /** Links to the mafia school (learnmafia.com, in Russian) under the rules. */
   prepTitle: string;
   prep: { rules: string; terms: string; gestures: string };
@@ -77,18 +79,6 @@ export const firstTime: Translations<{
     eveningTitle: "Как проходит вечер",
     steps: [
       {
-        title: "Зарегистрируйтесь в боте",
-        text: "Напишите боту клуба @mirage_mafia_club_bot в Telegram и укажите свой ник. Без этого записаться на игру нельзя. Если есть вопросы до первого визита, можно написать и в Instagram.",
-      },
-      {
-        title: "Запишитесь на вечер",
-        text: "Запись идёт через опрос в группе клуба в Telegram: голосовать могут только те, кто зарегистрирован в боте. Оплата в боте.",
-      },
-      {
-        title: "Приходите",
-        text: "Ludna 2, 5 этаж. Вечера начинаются в 18:30, День новичка обычно тоже. Точное время всегда в Telegram.",
-      },
-      {
         title: "Получите роль",
         text: "За столом 10 игроков: 7 мирных, среди них шериф, и 3 мафии, среди них дон. Свою роль знаете только вы.",
       },
@@ -102,8 +92,6 @@ export const firstTime: Translations<{
       },
     ],
     ratingLink: "Рейтинг клуба",
-    groupLink: "Группа клуба",
-    groupLabel: "Группа клуба в Telegram (откроется в новой вкладке)",
 
     pricesTitle: "Какой вечер выбрать",
     pricesLead: "Для первого раза лучше всего День новичка. Потом можно на любой вечер.",
@@ -140,14 +128,14 @@ export const firstTime: Translations<{
     rulesTitle: "Правила клуба коротко",
     rulesLead: "Главное из регламента клуба и правил площадки. Остальное подскажет судья.",
     rules: [
-      "Телефоны на время игры убираем: на столе их тоже быть не должно.",
-      "Вышли из игры? Можно остаться в зале, но без подсказок: жесты и мимика тоже считаются.",
-      "Рейтинговые игры идут строго по правилам iMafia. Не согласны с решением, подайте апелляцию судье после игры.",
-      "За нечестную игру, сговоры и подставы бан без апелляции.",
-      "В нетрезвом виде за рейтинговый стол не садимся.",
-      "Вейп только с согласия всех за столом.",
-      "Не курим, еда только на кухне.",
-      "На стульях не качаемся.",
+      { icon: "phone", title: "Телефоны убираем", text: "Телефоны на время игры убираем: на столе их тоже быть не должно." },
+      { icon: "hand", title: "Без подсказок", text: "Вышли из игры? Можно остаться в зале, но без подсказок: жесты и мимика тоже считаются." },
+      { icon: "gavel", title: "Правила iMafia", text: "Рейтинговые игры идут строго по правилам iMafia. Не согласны с решением, подайте апелляцию судье после игры." },
+      { icon: "ban", title: "Сговор: бан", text: "За нечестную игру, сговоры и подставы бан без апелляции." },
+      { icon: "glass", title: "Только трезвыми", text: "В нетрезвом виде за рейтинговый стол не садимся." },
+      { icon: "vape", title: "Вейп по согласию", text: "Вейп только с согласия всех за столом." },
+      { icon: "smoke", title: "Не курим, едим на кухне", text: "Не курим, еда только на кухне." },
+      { icon: "chair", title: "Не качаемся", text: "На стульях не качаемся." },
     ],
     prepTitle: "Подготовиться к первой игре",
     prep: { rules: "Правила игры", terms: "Словарь терминов", gestures: "Жесты за столом" },
@@ -200,18 +188,6 @@ export const firstTime: Translations<{
     eveningTitle: "How a game night goes",
     steps: [
       {
-        title: "Register in the bot",
-        text: "Message the club bot @mirage_mafia_club_bot on Telegram and give your nickname. You can't sign up for a game without it. Questions before your first visit? Instagram works too.",
-      },
-      {
-        title: "Sign up for a night",
-        text: "Sign-up runs through polls in the club's Telegram group, and only people registered in the bot can vote. You pay in the bot.",
-      },
-      {
-        title: "Come over",
-        text: "Ludna 2, 5th floor. Evenings start at 18:30, and Newcomers' day usually does too. The exact time is always on Telegram.",
-      },
-      {
         title: "Get a role",
         text: "Ten players at the table: 7 town players, including the sheriff, and 3 mafia, including the don. Only you know your role.",
       },
@@ -225,8 +201,6 @@ export const firstTime: Translations<{
       },
     ],
     ratingLink: "Club rating",
-    groupLink: "Club group",
-    groupLabel: "The club group on Telegram (opens in a new tab)",
 
     pricesTitle: "Which night to pick",
     pricesLead: "Newcomers' day is the best start. After that, any night is open to you.",
@@ -263,14 +237,14 @@ export const firstTime: Translations<{
     rulesTitle: "Club rules in brief",
     rulesLead: "The essentials from the club regulation and the venue rules. The judge will help with the rest.",
     rules: [
-      "Phones away during the game, and not on the table either.",
-      "Out of the game? You can stay in the room, but no hints: gestures and faces count too.",
-      "Rating games follow the iMafia rules strictly. Disagree with a call? Appeal to the judge after the game.",
-      "Cheating, collusion and set-ups mean a ban with no appeal.",
-      "No playing rating games while drunk.",
-      "Vaping only if everyone at the table agrees.",
-      "No smoking, and food stays in the kitchen.",
-      "No rocking on the chairs.",
+      { icon: "phone", title: "Phones away", text: "Phones away during the game, and not on the table either." },
+      { icon: "hand", title: "No hints", text: "Out of the game? You can stay in the room, but no hints: gestures and faces count too." },
+      { icon: "gavel", title: "iMafia rules", text: "Rating games follow the iMafia rules strictly. Disagree with a call? Appeal to the judge after the game." },
+      { icon: "ban", title: "Collusion: ban", text: "Cheating, collusion and set-ups mean a ban with no appeal." },
+      { icon: "glass", title: "Sober only", text: "No playing rating games while drunk." },
+      { icon: "vape", title: "Vape by consent", text: "Vaping only if everyone at the table agrees." },
+      { icon: "smoke", title: "No smoking, food in the kitchen", text: "No smoking, and food stays in the kitchen." },
+      { icon: "chair", title: "No rocking chairs", text: "No rocking on the chairs." },
     ],
     prepTitle: "Get ready for your first game (in Russian)",
     prep: { rules: "Game rules", terms: "Glossary", gestures: "Table gestures" },
