@@ -8,17 +8,20 @@ export const podiumText: Translations<{
   // Month names as they read after a day number: "7 ноября", "7 November".
   monthsAfterDay: string[];
   formats: Record<TournamentFormat, string>;
-  place: Forms;
+  home: string;
   tournaments: Forms;
   players: Forms;
-  and: string;
-  team: string;
-  inTeam: string;
+  groups: Record<string, { short: string; full: string }>;
+  medals: [gold: string, silver: string, bronze: string];
   placeLabel: (place: number) => string;
-  heading: string;
-  collapse: string;
-  showAll: (tournaments: string) => string;
-  stats: { tournaments: string; medalists: string; places: string };
+  /** The team's prize next to a personal one: "команда «X» — 1-е место". */
+  teamAlso: (team: string, place: number) => string;
+  /** The medal is the team's: "командой «X»". */
+  teamOnly: (team: string) => string;
+  carousel: string;
+  prev: string;
+  next: string;
+  goTo: (title: string) => string;
   eyebrow: string;
   title: string;
   lead: string;
@@ -40,20 +43,24 @@ export const podiumText: Translations<{
       "декабря",
     ],
     formats: { single: "личный", team: "командный", series: "этап серии" },
-    place: ["место", "места", "мест"],
+    home: "дома",
     tournaments: ["турнир", "турнира", "турниров"],
     players: ["игрок", "игрока", "игроков"],
-    and: "и",
-    team: "команда",
-    inTeam: "в команде",
+    groups: {
+      ЧК: { short: "ЧК", full: "Член клуба" },
+      КЧК: { short: "КЧК", full: "Кандидат в члены клуба" },
+    },
+    medals: ["золото", "серебро", "бронза"],
     placeLabel: (place) => `${place} место`,
-    heading: "Турниры",
-    collapse: "Свернуть",
-    showAll: (tournaments) => `Показать все ${tournaments}`,
-    stats: { tournaments: "Турниров", medalists: "Призёров", places: "Призовых мест" },
+    teamAlso: (team, place) => `команда «${team}» — ${place}-е место`,
+    teamOnly: (team) => `в команде «${team}»`,
+    carousel: "Турниры с призовыми местами",
+    prev: "Предыдущие турниры",
+    next: "Следующие турниры",
+    goTo: (title) => `К турниру ${title}`,
     eyebrow: "Турниры",
-    title: "Пьедестал победителей",
-    lead: "Игроки Mirage, которые заняли призовые места на турнирах за последние две недели. Результаты с iMafia и MafGame, обновляются каждый день.",
+    title: "Пьедестал",
+    lead: "Призовые места игроков Mirage на турнирах за последние две недели. Результаты с iMafia и MafGame, обновляются каждый день.",
     empty: "За эти две недели без призовых мест. Ждём следующих турниров!",
   },
   en: {
@@ -72,20 +79,24 @@ export const podiumText: Translations<{
       "December",
     ],
     formats: { single: "individual", team: "team", series: "series stage" },
-    place: ["place", "places", "places"],
+    home: "at home",
     tournaments: ["tournament", "tournaments", "tournaments"],
     players: ["player", "players", "players"],
-    and: "&",
-    team: "team",
-    inTeam: "with team",
+    groups: {
+      ЧК: { short: "Member", full: "Club member" },
+      КЧК: { short: "Candidate", full: "Membership candidate" },
+    },
+    medals: ["gold", "silver", "bronze"],
     placeLabel: (place) => `Place ${place}`,
-    heading: "Tournaments",
-    collapse: "Show less",
-    showAll: (tournaments) => `Show all ${tournaments}`,
-    stats: { tournaments: "Tournaments", medalists: "Medalists", places: "Prize places" },
-    eyebrow: "Podium",
-    title: "Winners' podium",
-    lead: "Mirage players who finished in the prizes at tournaments over the last two weeks. Results come from iMafia and MafGame and are updated every day.",
+    teamAlso: (team, place) => `team ${team} — place ${place}`,
+    teamOnly: (team) => `with team ${team}`,
+    carousel: "Tournaments with prize places",
+    prev: "Previous tournaments",
+    next: "Next tournaments",
+    goTo: (title) => `Go to ${title}`,
+    eyebrow: "Tournaments",
+    title: "Podium",
+    lead: "Prize places won by Mirage players at tournaments over the last two weeks. Results come from iMafia and MafGame and are updated every day.",
     empty: "No prize places in these two weeks. On to the next tournaments!",
   },
 };

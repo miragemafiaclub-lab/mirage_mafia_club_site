@@ -25,14 +25,6 @@ export type PodiumTournament = {
   results: PodiumResult[];
 };
 
-export type PodiumFinish = {
-  place: number;
-  nick: string;
-  photo?: string;
-  tournament: PodiumTournament;
-  team: string | null;
-};
-
 // The two-week period the results cover.
 export const PODIUM_PERIOD: { start: string; end: string } = podiumData.period;
 export const PODIUM_TOURNAMENTS = podiumData.tournaments as PodiumTournament[];
@@ -54,21 +46,58 @@ export function playerPhoto(nick: string, profileUrl?: string | null) {
   return (profileUrl && fixedPhoto(profileUrl)) || PHOTOS.get(normalizeNick(nick));
 }
 
-function isPrizePlace(place: number) {
+export function isPrizePlace(place: number) {
   return place >= 1 && place <= 3;
 }
 
-// Top-three finishes: a personal place, or the team's place in a team tournament.
-export function podiumFinishes(): PodiumFinish[] {
-  const finishes: PodiumFinish[] = [];
-  for (const tournament of PODIUM_TOURNAMENTS) {
+/** A club player's line on a tournament card: the medal, and what it was for. */
+export type PodiumRow = {
+  nick: string;
+  group: string;
+  profileUrl: string | null;
+  /** The medal on the card: the personal place when it is a prize one, otherwise the team's. */
+  medal: number;
+  /** Personal prize place, or null when only the team made the top three. */
+  personal: number | null;
+  /** The team's prize place in a team tournament, or null. */
+  team: { name: string; place: number } | null;
+};
+
+export type PodiumCard = { tournament: PodiumTournament; rows: PodiumRow[] };
+
+/**
+ * Tournaments where a club player made the top three (personally, or with their team), latest first;
+ * on each card the medallists by medal. Places from 4 down are not shown.
+ */
+export function podiumCards(tournaments: PodiumTournament[]): PodiumCard[] {
+  const cards: PodiumCard[] = [];
+  for (const tournament of tournaments) {
+    const rows: PodiumRow[] = [];
     for (const result of tournament.results) {
-      const base = { nick: result.nick, photo: playerPhoto(result.nick, result.profileUrl), tournament };
-      if (isPrizePlace(result.place)) finishes.push({ ...base, place: result.place, team: null });
-      if (result.team && isPrizePlace(result.team.place)) {
-        finishes.push({ ...base, place: result.team.place, team: result.team.name });
-      }
+      const personal = isPrizePlace(result.place) ? result.place : null;
+      const team = result.team && isPrizePlace(result.team.place) ? result.team : null;
+      const medal = personal ?? team?.place;
+      if (medal === undefined) continue;
+      rows.push({ nick: result.nick, group: result.group, profileUrl: result.profileUrl, medal, personal, team });
     }
+    if (rows.length > 0) cards.push({ tournament, rows: rows.sort((a, b) => a.medal - b.medal) });
   }
-  return finishes.sort((a, b) => a.place - b.place);
+  // Latest finish first; on the same day the synced order stays.
+  return cards.sort((a, b) => b.tournament.end.localeCompare(a.tournament.end));
+}
+
+/** Header totals: tournaments with a prize, and one medal per card row. */
+export function podiumTotals(cards: PodiumCard[]) {
+  const totals = { tournaments: cards.length, gold: 0, silver: 0, bronze: 0 };
+  for (const row of cards.flatMap((card) => card.rows)) {
+    if (row.medal === 1) totals.gold += 1;
+    else if (row.medal === 2) totals.silver += 1;
+    else totals.bronze += 1;
+  }
+  return totals;
+}
+
+/** The iMafia id in a profile link: "https://imafia.org/u/911" gives "911". */
+export function imafiaIdFrom(profileUrl: string | null) {
+  return profileUrl?.match(/imafia\.org\/u\/(\d+)/)?.[1];
 }
