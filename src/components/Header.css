@@ -158,11 +158,13 @@
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  animation: header-live-glow 1.6s ease-in-out infinite;
+  /* The whole badge breathes: its fill and a soft glow rise and fall slowly, without a hard flash. */
+  animation: header-live-glow 2.4s ease-in-out infinite;
   transition: background-color var(--ease), color var(--ease);
 }
 
 .header__live:hover {
+  animation: none;
   background: var(--color-orange);
   color: var(--btn-primary-fg);
 }
@@ -172,7 +174,7 @@
   height: 10px;
   border-radius: 50%;
   background: currentColor;
-  animation: header-live-blink 1.2s ease-in-out infinite;
+  animation: header-live-blink 2.4s ease-in-out infinite;
 }
 
 /* Where the header is full (next to the desktop menu, and on phones) only the pulsing dot is left, in a circle. */
@@ -190,13 +192,20 @@
 
 @keyframes header-live-blink {
   50% {
-    opacity: 0.2;
+    opacity: 0.45;
   }
 }
 
 @keyframes header-live-glow {
+  0%,
+  100% {
+    background-color: rgba(242, 96, 12, 0.1);
+    box-shadow: 0 0 0 0 rgba(242, 96, 12, 0);
+  }
+
   50% {
-    box-shadow: 0 0 18px rgba(242, 96, 12, 0.45);
+    background-color: rgba(242, 96, 12, 0.32);
+    box-shadow: 0 0 0 5px rgba(242, 96, 12, 0.14), 0 0 22px rgba(242, 96, 12, 0.35);
   }
 }
 
