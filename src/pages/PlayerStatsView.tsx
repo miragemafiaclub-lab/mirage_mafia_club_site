@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import MonthlyChart, { type MonthBar } from "../components/MonthlyChart";
 import type { ClubPlayer } from "../data/playerDirectory";
 import { latestMonthPlace, totalGames, trophies, type PlayerPlace, type PlayerStats } from "../data/playerStats";
-import { DEFAULT_LEAGUE_NAME, formatDate, formatNumber, formatSigned } from "../data/ratingView";
+import { formatDate, formatNumber } from "../data/ratingView";
 import { useLang, useT, type Lang } from "../i18n/lang";
 import { profile as dict } from "../i18n/profile";
 import { rating as ratingDict } from "../i18n/rating";
@@ -38,8 +38,6 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
   const t = useT(dict);
   const { lang } = useLang();
   const months = ratingDict[lang].months;
-  const annual = stats.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName));
-  const annualYear = annual?.leagueName.match(/(\d{4})$/)?.[1];
   const lastMonth = stats.places.find((p) => p.month !== null);
   const profile = stats.profile;
   const games = profile ? totalGames(profile) : 0;
@@ -97,50 +95,6 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
             )}
           </dl>
           <p className="player-stats__note">{t.rolesNote}</p>
-        </section>
-      )}
-
-      {annual && (
-        <section className="player-stats__season" aria-labelledby="season-title">
-          <h2 className="player-stats__season-title" id="season-title">
-            {annualYear ? t.clubSeason(annualYear) : t.annualPlace}
-          </h2>
-          <dl className="player-stats__season-list">
-            <div>
-              <dt>{t.clubPlace}</dt>
-              <dd>
-                <Link to={ratingHref(annual, lang)}>{annual.place}</Link>
-                <span> / {annual.of}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>{t.winsOfGames}</dt>
-              <dd>
-                {annual.wins}
-                <span> / {annual.games}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>{t.avgPerGame}</dt>
-              <dd>{formatNumber(annual.avg)}</dd>
-            </div>
-            <div>
-              <dt>{t.extra}</dt>
-              <dd>{formatSigned(annual.extraSum, 1)}</dd>
-            </div>
-            <div>
-              <dt>{t.donSheriff}</dt>
-              <dd>
-                {annual.donWins} · {annual.sheriffWins}
-              </dd>
-            </div>
-            {stats.mvpMonths > 0 && (
-              <div>
-                <dt>{t.mvp}</dt>
-                <dd>×{stats.mvpMonths}</dd>
-              </div>
-            )}
-          </dl>
         </section>
       )}
 

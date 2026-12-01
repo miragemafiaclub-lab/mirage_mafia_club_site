@@ -23,6 +23,11 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
   const id = useId();
   const events = tournamentPath(profile);
   if (events.length === 0) return null;
+  const prizeCount = events.filter((e) => e.kind !== "award").length;
+  const awardCount = events.length - prizeCount;
+  const years = events.map((e) => e.year);
+  const firstYear = Math.min(...years);
+  const lastYear = Math.max(...years);
 
   // Each year's events, then the year's marker: the track runs right to left on desktop (row-reverse), so the
   // marker lands at the left, where the year begins. On phones `--order` lifts it above the year's events instead.
@@ -84,15 +89,28 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
     <div className={`tpath${!more && events.length > PHONE_FIRST ? " is-short" : ""}`}>
       <button
         type="button"
-        className="page__btn tpath__toggle"
+        className="tpath__toggle"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
       >
-        {t.path.button} <span className="tpath__count">{events.length}</span>
-        <svg className="tpath__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-          <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span className="tpath__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="6" cy="19" r="2.2" />
+            <path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7" />
+            <path d="M16 2.5v6" />
+            <path d="M16 2.5h4.5l-1.3 1.7 1.3 1.8H16" />
+          </svg>
+        </span>
+        <span className="tpath__label">
+          <span className="tpath__label-title">{t.path.button}</span>
+          <span className="tpath__label-sub">{t.path.summary(prizeCount, awardCount, firstYear, lastYear)}</span>
+        </span>
+        <span className="tpath__chevron" aria-hidden="true">
+          <svg viewBox="0 0 12 12" width="14" height="14">
+            <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </button>
       <div id={id} className="tpath__panel" hidden={!open}>
         <p className="tpath__hint">{t.path.scrollHint}</p>

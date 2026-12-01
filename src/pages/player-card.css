@@ -304,130 +304,92 @@
 
 /* ---------- This season in the club ---------- */
 
-.player-stats__season {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-  margin-top: var(--space-4);
-  padding: 18px 22px;
-  border: 1px solid rgba(242, 96, 12, 0.25);
-  border-radius: 16px;
-  background: #15110e;
-}
-
-.player-stats__season-title {
-  width: 110px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-orange-hover);
-}
-
-.player-stats__season-list {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: 14px 28px;
-}
-
-.player-stats__season-list > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-}
-
-.player-stats__season-list dt {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--text-2);
-}
-
-.player-stats__season-list dd {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.player-stats__season-list dd span {
-  font-size: 16px;
-  color: var(--text-3);
-}
-
-.player-stats__season-list dd a {
-  color: var(--color-orange);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.player-stats__season-list dd a:hover {
-  color: var(--color-orange-hover);
-}
-
-@container (max-width: 560px) {
-  .player-stats__season {
-    padding: 16px;
-  }
-
-  .player-stats__season-title {
-    width: auto;
-  }
-
-  .player-stats__season-list {
-    display: grid;
-    flex-basis: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 16px;
-  }
-}
-
 /* ---------- Tournament path ---------- */
 
 .tpath {
   margin-top: var(--space-5);
 }
 
+/* The path's button: a wide card-like control, the most prominent action under the stats. */
 .tpath__toggle {
-  gap: 10px;
-  border-color: rgba(242, 96, 12, 0.6);
-  background: transparent;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: 20px 24px;
+  border: 1px solid rgba(242, 96, 12, 0.55);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(100deg, rgba(242, 96, 12, 0.16), rgba(242, 96, 12, 0.04) 70%);
+  color: var(--color-white);
+  text-align: left;
   font: inherit;
-  font-size: var(--fs-ui);
-  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
 }
 
-.tpath__count {
-  display: inline-grid;
+.tpath__toggle:is(:hover, :focus-visible) {
+  border-color: var(--color-orange);
+  background-color: rgba(242, 96, 12, 0.1);
+  box-shadow: 0 10px 30px rgba(242, 96, 12, 0.18);
+}
+
+.tpath__icon {
+  display: grid;
+  flex: none;
   place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 7px;
-  border-radius: var(--radius-pill);
-  background: var(--color-orange-soft);
-  color: var(--color-orange-hover);
-  font-size: 12px;
-  letter-spacing: 0;
-}
-
-/* The button fills orange on hover (motion.css): the count turns dark with it. */
-.tpath__toggle:is(:hover, :focus-visible) .tpath__count {
-  background: rgba(10, 10, 10, 0.16);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-orange);
   color: var(--ink-1);
 }
 
+.tpath__label {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tpath__label-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.tpath__label-sub {
+  font-size: var(--fs-ui);
+  color: var(--text-2);
+}
+
 .tpath__chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(242, 96, 12, 0.55);
+  border-radius: 50%;
+  color: var(--color-orange-hover);
   transition: rotate var(--ease);
 }
 
 .tpath__toggle[aria-expanded="true"] .tpath__chevron {
   rotate: 180deg;
+}
+
+@media (max-width: 520px) {
+  .tpath__toggle {
+    gap: var(--space-3);
+    padding: 16px;
+  }
+
+  .tpath__icon {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .tpath__panel {

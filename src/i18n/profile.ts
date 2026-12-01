@@ -1,4 +1,5 @@
 import type { Translations } from "./lang";
+import { ruPlural } from "./plural";
 
 export const profile: Translations<{
   inClub: string;
@@ -26,12 +27,6 @@ export const profile: Translations<{
   prizePlaces: string;
   cups: string;
   totalGames: string;
-  clubSeason: (year: string) => string;
-  clubPlace: string;
-  winsOfGames: string;
-  avgPerGame: string;
-  extra: string;
-  donSheriff: string;
   path: {
     button: string;
     title: string;
@@ -39,6 +34,8 @@ export const profile: Translations<{
     team: string;
     scrollHint: string;
     more: string;
+    /** Under the button: how many prize places and awards, and over which years. */
+    summary: (prizes: number, awards: number, from: number, to: number) => string;
   };
   trophiesTitle: string;
   chartTitle: string;
@@ -119,12 +116,6 @@ export const profile: Translations<{
     prizePlaces: "Призовых мест",
     cups: "Кубков и медалей",
     totalGames: "Игр всего",
-    clubSeason: (year) => `Сезон ${year} в клубе`,
-    clubPlace: "место",
-    winsOfGames: "побед / игр",
-    avgPerGame: "баллов за игру",
-    extra: "доп. баллы",
-    donSheriff: "побед Доном · Шерифом",
     path: {
       button: "Путь по турнирам",
       title: "Путь по турнирам: титулы и призовые места",
@@ -132,6 +123,14 @@ export const profile: Translations<{
       team: "командный",
       scrollHint: "Листайте вбок — слева более ранние",
       more: "Показать ещё",
+      summary: (prizes, awards, from, to) =>
+        [
+          prizes ? `${prizes} ${ruPlural(prizes, ["призовое место", "призовых места", "призовых мест"])}` : "",
+          awards ? `${awards} ${ruPlural(awards, ["награда", "награды", "наград"])}` : "",
+          from === to ? `${from}` : `${from}–${to}`,
+        ]
+          .filter(Boolean)
+          .join(" · "),
     },
     trophiesTitle: "Витрина кубков",
     chartTitle: "Баллы в рейтинге месяца",
@@ -218,12 +217,6 @@ export const profile: Translations<{
     prizePlaces: "Prize places",
     cups: "Cups and medals",
     totalGames: "Games in total",
-    clubSeason: (year) => `Season ${year} in the club`,
-    clubPlace: "place",
-    winsOfGames: "wins / games",
-    avgPerGame: "points per game",
-    extra: "extra points",
-    donSheriff: "wins as Don · Sheriff",
     path: {
       button: "Tournament path",
       title: "Tournament path: titles and prize places",
@@ -231,6 +224,14 @@ export const profile: Translations<{
       team: "team",
       scrollHint: "Scroll sideways — earlier ones are on the left",
       more: "Show more",
+      summary: (prizes, awards, from, to) =>
+        [
+          prizes ? `${prizes} prize ${prizes === 1 ? "place" : "places"}` : "",
+          awards ? `${awards} ${awards === 1 ? "award" : "awards"}` : "",
+          from === to ? `${from}` : `${from}–${to}`,
+        ]
+          .filter(Boolean)
+          .join(" · "),
     },
     trophiesTitle: "Trophy cabinet",
     chartTitle: "Points in the monthly rating",
