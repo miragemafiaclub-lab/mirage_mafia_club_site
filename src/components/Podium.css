@@ -453,10 +453,3 @@
     padding: 20px;
   }
 }
-
-/* Phones: each card is as tall as its own content, so a single medal leaves no hole. */
-@media (max-width: 600px) {
-  .podium__track {
-    align-items: start;
-  }
-}
