@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "tournaments": [
     {
       "id": "imafia-1458",
@@ -53,11 +53,6 @@
       "country": "Czech Republic",
       "kind": "europe",
       "players": [
-        {
-          "nick": "Сью⚡️",
-          "imafiaId": "3620",
-          "status": "confirmed"
-        },
         {
           "nick": "aptah",
           "imafiaId": "3265",
