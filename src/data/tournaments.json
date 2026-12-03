@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "tournaments": [
     {
       "id": "imafia-1458",
@@ -61,6 +61,29 @@
         {
           "nick": "Lюц",
           "imafiaId": "2991",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "imafia-2011",
+      "source": "iMafia",
+      "title": "Капитанский стол - Newkatenok. Series 1 (4s)",
+      "url": "https://imafia.org/tournament/2011",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "city": "Mirage Mafia Club",
+      "country": "Poland",
+      "kind": "europe",
+      "players": [
+        {
+          "nick": "Arctica",
+          "imafiaId": "115",
+          "status": "confirmed"
+        },
+        {
+          "nick": "newkatenok",
+          "imafiaId": "179",
           "status": "confirmed"
         }
       ]
