@@ -94,9 +94,12 @@ export const CAREERS: CareerStats[] = withFinals(data.players, finalsData.finals
 
 const CAREER_BY_NICK = new Map(CAREERS.map((s) => [nickKey(s.nick), s]));
 
-/** A club member's career across federations (iMafia, MafGame and others), if the export has them. */
-export function careerStats(nick: string): CareerStats | undefined {
-  return CAREER_BY_NICK.get(nickKey(nick));
+/**
+ * A club member's career across federations (iMafia, MafGame and others), if the export has them.
+ * Guests never get one: a guest's iMafia account can share a member's nick (two «Гриб»).
+ */
+export function careerStats(player: Pick<ClubPlayer, "nick" | "group">): CareerStats | undefined {
+  return player.group === "guest" ? undefined : CAREER_BY_NICK.get(nickKey(player.nick));
 }
 
 /** Rank club members for a nomination. `share` ranks tournament awards per 30+ tournament instead of the total. */
@@ -108,9 +111,11 @@ export function rankNomination(nomination: Nomination, share = false, players: C
     .map((stats) => ({ stats, value: perTournament ? (stats[nomination.key] / stats.t30) * 100 : stats[nomination.key] }))
     .filter((row) => row.value > 0)
     .sort((a, b) => b.value - a.value || b.stats[nomination.side] - a.stats[nomination.side]);
+  // Ties as the page shows them: the share is printed as a whole percentage, so 6.7% and 7.1% share "7%".
+  const shown = (value: number) => (perTournament ? Math.round(value) : value);
   let place = 1;
   return rows.map((row, i) => {
-    if (i > 0 && row.value !== rows[i - 1].value) place = i + 1;
+    if (i > 0 && shown(row.value) !== shown(rows[i - 1].value)) place = i + 1;
     return { ...row, place, player: BY_NICK.get(nickKey(row.stats.nick)) };
   });
 }

@@ -44,6 +44,20 @@ describe("betterSide", () => {
   it("reads role win rates from the profile", () => {
     expect(row("don").value(stats(1, 1, 50))).toBe(50);
   });
+
+  it("counts prize places as the player page does: podiums of 30+ tournaments and big finals, no series", () => {
+    const prize = (name: string, place: number, players: number | null, type = "single") =>
+      ({ date: "2025-01-01", id: name, name, type, level: "", place, players });
+    const s = stats(1, 1, 50);
+    s.profile!.prizes = [
+      prize("Чемпионат Европы 2025", 1, 120),
+      prize("IMAFIA FINAL 2025", 2, 12),
+      prize("High Level Games 2025. Krakow. Series 7", 2, 10, "series"),
+      prize("Капитанский стол", 3, 40),
+      prize("Small Cup", 1, 16),
+    ];
+    expect(row("prizes").value(s)).toBe(2);
+  });
 });
 
 describe("suggestedPairs", () => {

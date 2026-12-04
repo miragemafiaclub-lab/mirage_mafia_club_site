@@ -1,5 +1,6 @@
+import { countsForCareer } from "./careerRules";
 import { playerByImafiaId } from "./playerDirectory";
-import { latestMonthPlace, MONTH_LEAGUE, type PlayerStats } from "./playerStats";
+import { latestMonthPlace, MONTH_LEAGUE, trophies, type PlayerStats } from "./playerStats";
 import type { League, Season } from "./rating";
 import { annualLeague, DEFAULT_LEAGUE_NAME } from "./ratingView";
 
@@ -23,7 +24,8 @@ export const COMPARE_ROWS: RowSpec[] = [
   { id: "wins", value: (s) => s.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName))?.wins ?? null },
   { id: "winRate", value: (s) => s.profile?.winRate ?? null, percent: true },
   { id: "mvp", value: (s) => s.mvpMonths },
-  { id: "prizes", value: (s) => (s.profile ? s.profile.prizes.length : null) },
+  // As on the player page: podiums of 30+ tournaments and big finals, never series or the Captain's Table.
+  { id: "prizes", value: (s) => (s.profile ? trophies({ prizes: s.profile.prizes.filter(countsForCareer) }).length : null) },
   { id: "cups", value: (s) => s.profile?.cups ?? null },
   { id: "don", value: rolePct("don"), percent: true },
   { id: "mafia", value: rolePct("mafia"), percent: true },

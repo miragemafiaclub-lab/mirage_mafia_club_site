@@ -33,6 +33,20 @@ describe("rankNomination", () => {
     ]);
   });
 
+  it("shares a place when the shown whole percentages are equal", () => {
+    const tied = rankNomination(nomination("mvp"), true, [
+      player("A", { mvp: 7, t30: 100 }),
+      player("B", { mvp: 2, t30: 30 }),
+      player("C", { mvp: 1, t30: 30 }),
+    ]);
+    // 7% and 6.67% are both shown as "7%": one shared place, the order kept.
+    expect(tied.map((r) => [r.stats.nick, Math.round(r.value), r.place])).toEqual([
+      ["A", 7, 1],
+      ["B", 7, 1],
+      ["C", 3, 3],
+    ]);
+  });
+
   it("keeps rates to players with enough games", () => {
     const rows = rankNomination(nomination("winrate"), false, [player("Lucky", { winrate: 70, games: 50 }), player("Steady", { winrate: 54 })]);
     expect(rows.map((r) => r.stats.nick)).toEqual(["Steady"]);
@@ -62,5 +76,19 @@ describe("withFinals", () => {
     ]);
     expect(walle).toMatchObject({ t30: 12, gold: 2, top3: 3, mvp: 1, mafia: 1 });
     expect(other).toEqual({ ...base, nick: "Other" });
+  });
+});
+
+describe("careerStats", () => {
+  it("gives the career to the club member, not to a guest who shares the nick", async () => {
+    const { careerStats } = await import("./hallOfFame");
+    const { findPlayer } = await import("./playerDirectory");
+    // Two iMafia accounts are called «Гриб»: the member (1954) and a guest (958) with a page of their own.
+    const member = findPlayer("grib")!;
+    const guest = findPlayer("grib-958")!;
+    expect(member.group).not.toBe("guest");
+    expect(guest.group).toBe("guest");
+    expect(careerStats(member)?.nick).toBe("Гриб");
+    expect(careerStats(guest)).toBeUndefined();
   });
 });

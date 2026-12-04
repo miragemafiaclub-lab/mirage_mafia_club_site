@@ -82,7 +82,7 @@ export function storyCardData(player: ClubPlayer, stats: PlayerStats | undefined
   const annual = stats?.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName));
   const annualYear = annual?.leagueName.match(/(\d{4})$/)?.[1] ?? "";
   const base = { nick: player.nick, photo: player.photo ?? logo, logo, footer: SITE_URL.replace(/^https?:\/\//, "") };
-  const career = careerStats(player.nick);
+  const career = careerStats(player);
   if (career) return { ...base, ...careerCard(career, player.nick, lang) };
 
   if (month) {
