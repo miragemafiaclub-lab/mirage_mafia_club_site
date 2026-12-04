@@ -35,9 +35,9 @@ export const profile: Translations<{
     games: string;
     winrate: string;
     elo: string;
-    peak: (elo: number) => string;
-    roles: string;
-    rolesLabel: { citizen: string; sheriff: string; mafia: string; don: string };
+    peakElo: string;
+    awardsTitle: string;
+    awardNames: { mvp: string; citizen: string; sheriff: string; mafia: string; don: string };
     note: string;
   };
   allTime: string;
@@ -90,6 +90,17 @@ export const profile: Translations<{
     asSheriff: string;
     extraPerGame: string;
     winRate: string;
+    career: string;
+    champion: (titles: string) => string;
+    careerWins: (n: number) => string;
+    careerTop3: (n: number) => string;
+    careerTournaments: (n: number) => string;
+    winsLabel: string;
+    top3Label: string;
+    finalsLabel: string;
+    tournamentsLabel: string;
+    peakEloLabel: string;
+    awardShort: Record<"mvp" | "citizen" | "sheriff" | "mafia" | "don", string>;
   };
   card: {
     title: string;
@@ -140,9 +151,9 @@ export const profile: Translations<{
       games: "Игр",
       winrate: "Винрейт",
       elo: "ELO",
-      peak: (elo) => `пик ${elo}`,
-      roles: "Лучший по ролям",
-      rolesLabel: { citizen: "лучший мирный", sheriff: "лучший шериф", mafia: "лучшая мафия", don: "лучший дон" },
+      peakElo: "Пик ELO",
+      awardsTitle: "Награды на турнирах",
+      awardNames: { mvp: "MVP", citizen: "Лучший мирный", sheriff: "Лучший шериф", mafia: "Лучшая мафия", don: "Лучший дон" },
       note: "iMafia, MafGame и другие федерации (markery.online) плюс финалы iMafia. Турниры от 30 человек и финалы, без серий и Капитанского стола.",
     },
     allTime: "На iMafia за всё время",
@@ -207,6 +218,17 @@ export const profile: Translations<{
       asSheriff: "шерифом",
       extraPerGame: "доп. за игру",
       winRate: "винрейт",
+      career: "Вся карьера",
+      champion: (titles) => `Чемпион финала ${titles}`,
+      careerWins: (n) => `${n} ${ruPlural(n, ["победа", "победы", "побед"])} на турнирах`,
+      careerTop3: (n) => `${n} ${ruPlural(n, ["раз", "раза", "раз"])} в топ-3 турниров`,
+      careerTournaments: (n) => `${n} ${ruPlural(n, ["турнир", "турнира", "турниров"])} 30+`,
+      winsLabel: "побед",
+      top3Label: "в топ-3",
+      finalsLabel: "финалов",
+      tournamentsLabel: "турниров 30+",
+      peakEloLabel: "пик ELO",
+      awardShort: { mvp: "MVP", citizen: "мирный", sheriff: "шериф", mafia: "мафия", don: "дон" },
     },
     card: {
       title: "Карточка месяца",
@@ -257,9 +279,9 @@ export const profile: Translations<{
       games: "Games",
       winrate: "Win rate",
       elo: "ELO",
-      peak: (elo) => `peak ${elo}`,
-      roles: "Best by role",
-      rolesLabel: { citizen: "best citizen", sheriff: "best sheriff", mafia: "best mafia", don: "best don" },
+      peakElo: "Peak ELO",
+      awardsTitle: "Tournament awards",
+      awardNames: { mvp: "MVP", citizen: "Best citizen", sheriff: "Best sheriff", mafia: "Best mafia", don: "Best don" },
       note: "iMafia, MafGame and other federations (markery.online) plus the iMafia finals. Tournaments of 30+ players and finals, without series or the Captain's Table.",
     },
     allTime: "On iMafia, all-time",
@@ -318,6 +340,17 @@ export const profile: Translations<{
       asSheriff: "as Sheriff",
       extraPerGame: "extra per game",
       winRate: "win rate",
+      career: "Career",
+      champion: (titles) => `${titles} champion`,
+      careerWins: (n) => `${n} tournament ${n === 1 ? "win" : "wins"}`,
+      careerTop3: (n) => `${n} ${n === 1 ? "time" : "times"} in a tournament top 3`,
+      careerTournaments: (n) => `${n} ${n === 1 ? "tournament" : "tournaments"} of 30+`,
+      winsLabel: "wins",
+      top3Label: "top 3",
+      finalsLabel: "finals",
+      tournamentsLabel: "tournaments 30+",
+      peakEloLabel: "peak ELO",
+      awardShort: { mvp: "MVP", citizen: "citizen", sheriff: "sheriff", mafia: "mafia", don: "don" },
     },
     card: {
       title: "Card of the month",

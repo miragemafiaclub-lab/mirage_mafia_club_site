@@ -3,7 +3,9 @@ import type { ClubPlayer } from "../data/playerDirectory";
 import type { PlayerPlace, PlayerStats } from "../data/playerStats";
 import { storyCardData } from "./storyCardData";
 
-const player = { nick: "Walle", slug: "walle", group: "chk", photo: "/walle.jpg" } as ClubPlayer;
+// A nick outside the career export, so the club-rating cards are tested; career cards below use real members.
+const player = { nick: "Новичок", slug: "novichok", group: "chk", photo: "/n.jpg" } as ClubPlayer;
+const member = (nick: string) => ({ ...player, nick }) as ClubPlayer;
 const place = (extra: Partial<PlayerPlace>): PlayerPlace => ({
   leagueId: "1", leagueName: "Month Rating", seasonId: "1", seasonName: "", month: null, year: null,
   place: 1, of: 10, counted: true, points: 0, avg: 0, games: 0, wins: 0, extraSum: 0, donWins: 0, sheriffWins: 0, ...extra,
@@ -48,6 +50,25 @@ describe("storyCardData", () => {
     const data = storyCardData(player, undefined, "ru");
     expect(data.headline).toBe("");
     expect(data.stats).toEqual([]);
-    expect(data.nick).toBe("Walle");
+    expect(data.nick).toBe("Новичок");
+  });
+
+  it("leads a member's card with a big-final title in gold, then numbers and badges", () => {
+    const data = storyCardData(member("Логика"), stats([annual, october]), "ru");
+    expect(data.period).toBe("Вся карьера");
+    expect(data.headline).toBe("Чемпион финала iMafia 2023, 2024");
+    expect(data.gold).toBe(true);
+    expect(data.stats.map((s) => s.label)).toEqual(["побед", "в топ-3", "финалов"]);
+    expect(data.awards?.[0].award).toBe("mvp");
+  });
+
+  it("names the region of a regional final", () => {
+    expect(storyCardData(member("filister"), undefined, "en").headline).toBe("iMafia Final USA 2025 champion");
+  });
+
+  it("leads with tournament wins when there is no final title, and does not repeat them below", () => {
+    const data = storyCardData(member("sladkiy"), undefined, "ru");
+    expect(data.gold).toBe(false);
+    expect(data.stats.map((s) => s.label)).not.toContain("побед");
   });
 });
