@@ -140,7 +140,7 @@ export default function PlayerRoster({
                 <div className="roster-card__who">
                   <p className="roster-card__nick">{player.nick}</p>
                   <p className="roster-card__name">{displayName(player.name, lang) || " "}</p>
-                  {playerTitle(player) && <RankTitle className="roster-card__title" title={playerTitle(player)!} />}
+                  {playerTitle(player, lang) && <RankTitle className="roster-card__title" title={playerTitle(player, lang)!} />}
                 </div>
               </div>
 

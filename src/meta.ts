@@ -49,7 +49,7 @@ export function pageMeta(route: Route): PageMeta {
         title: t.player.title(player.nick),
         description: t.player.description({
           name: player.name && displayName(player.name, route.lang),
-          title: playerTitle(player),
+          title: playerTitle(player, route.lang),
           joinedAt: player.joinedAt,
         }),
         type: "profile",
