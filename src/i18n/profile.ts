@@ -63,7 +63,7 @@ export const profile: Translations<{
   season: string;
   place: string;
   points: string;
-  prizesNote: (tournaments: number) => string;
+  prizesNote: string;
   prizesNone: string;
   firstBlood: string;
   noStats: string;
@@ -131,7 +131,7 @@ export const profile: Translations<{
       source: "iMafia · все игры игрока",
     },
     career: {
-      title: "Вся карьера · все федерации",
+      title: "Вся карьера",
       tournaments30: "Турниров 30+",
       wins: "Побед",
       top3: "В топ-3",
@@ -174,7 +174,7 @@ export const profile: Translations<{
     season: "Сезон",
     place: "Место",
     points: "Баллы",
-    prizesNote: (n) => `Всего турниров на iMafia: ${n}.`,
+    prizesNote: "Призовые места на iMafia: турниры от 30 человек и финалы iMafia, без серий и Капитанского стола.",
     prizesNone: "Призовых мест на турнирах iMafia пока нет.",
     firstBlood: "Первый убитый",
     noStats: "Подробная статистика появится в ближайшие дни.",
@@ -248,7 +248,7 @@ export const profile: Translations<{
       source: "iMafia · all the player's games",
     },
     career: {
-      title: "Whole career · all federations",
+      title: "Whole career",
       tournaments30: "Tournaments 30+",
       wins: "Wins",
       top3: "Top 3",
@@ -291,7 +291,7 @@ export const profile: Translations<{
     season: "Season",
     place: "Place",
     points: "Points",
-    prizesNote: (n) => `Tournaments on iMafia: ${n}.`,
+    prizesNote: "Podium places on iMafia: tournaments of 30+ players and iMafia finals, without series or the Captain's Table.",
     prizesNone: "No iMafia tournament prize places yet.",
     firstBlood: "First killed",
     noStats: "Detailed stats will appear in the next few days.",

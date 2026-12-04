@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import AwardIcon from "../components/AwardIcon";
 import MonthlyChart, { type MonthBar } from "../components/MonthlyChart";
+import type { ReactNode } from "react";
+import { countsForCareer } from "../data/careerRules";
 import { careerStats, type CareerStats } from "../data/hallOfFame";
 import type { ClubPlayer } from "../data/playerDirectory";
 import { latestMonthPlace, totalGames, trophies, type PlayerPlace, type PlayerStats } from "../data/playerStats";
@@ -19,7 +21,7 @@ const CHART_MIN_MONTHS = 3;
 const ROLE_AWARDS = ["citizen", "sheriff", "mafia", "don"] as const;
 
 /** Whole career across federations (markery.online export): tournaments, wins, awards, games and rating. */
-function CareerBlock({ career }: { career: CareerStats }) {
+function CareerBlock({ career, extra }: { career: CareerStats; extra?: ReactNode }) {
   const t = useT(dict).career;
   const tiles: [string, string, string?][] = [
     [t.tournaments30, String(career.t30)],
@@ -63,6 +65,7 @@ function CareerBlock({ career }: { career: CareerStats }) {
             </dd>
           </div>
         )}
+        {extra}
       </dl>
       <p className="player-stats__note">{t.note}</p>
     </section>
@@ -97,6 +100,16 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
   const profile = stats.profile;
   const games = profile ? totalGames(profile) : 0;
   const career = careerStats(player.nick);
+  // Trophies follow the career rules too: 30+ players or a big final, never series or the Captain's Table.
+  const counted = profile && { ...profile, prizes: profile.prizes.filter(countsForCareer) };
+  const monthTile = lastMonth && lastMonth.month !== null && (
+    <div className="player-stats__tile">
+      <dt>{t.monthPlace(months[lastMonth.month])}</dt>
+      <dd>
+        <Link to={ratingHref(lastMonth, lang)}>№{lastMonth.place}</Link> <span>{t.of(lastMonth.of)}</span>
+      </dd>
+    </div>
+  );
 
   const bars: MonthBar[] = stats.monthly.map((m) => ({
     label: months[m.month].slice(0, 3),
@@ -109,12 +122,9 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
 
   return (
     <div className="player-stats">
-      {career && <CareerBlock career={career} />}
-      {profile && (
-        <section
-          className={`player-stats__block${career ? "" : " player-stats__block--first"}`}
-          aria-labelledby="alltime-title"
-        >
+      {career && <CareerBlock career={career} extra={monthTile} />}
+      {profile && !career && (
+        <section className="player-stats__block player-stats__block--first" aria-labelledby="alltime-title">
           <h2 className="player-stats__eyebrow" id="alltime-title">
             {t.allTime}
           </h2>
@@ -125,7 +135,7 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
             </div>
             <div className="player-stats__tile">
               <dt>{t.prizePlaces}</dt>
-              <dd className="is-orange">{trophies(profile).length}</dd>
+              <dd className="is-orange">{trophies(counted!).length}</dd>
             </div>
             {profile.cups != null && (
               <div className="player-stats__tile">
@@ -145,29 +155,22 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
                 <dd>{formatNumber(profile.firstBlood)}%</dd>
               </div>
             )}
-            {lastMonth && lastMonth.month !== null && (
-              <div className="player-stats__tile">
-                <dt>{t.monthPlace(months[lastMonth.month])}</dt>
-                <dd>
-                  <Link to={ratingHref(lastMonth, lang)}>№{lastMonth.place}</Link> <span>{t.of(lastMonth.of)}</span>
-                </dd>
-              </div>
-            )}
+            {monthTile}
           </dl>
           <p className="player-stats__note">{t.rolesNote}</p>
         </section>
       )}
 
-      {profile && <TournamentPath profile={profile} />}
+      {counted && <TournamentPath profile={counted} />}
 
-      {profile && (
+      {counted && (
         <section className="player-stats__block" aria-labelledby="trophies-title">
           <h2 className="player-page__about" id="trophies-title">
             {t.trophiesTitle}
           </h2>
-          <TrophyCabinet profile={profile} />
+          <TrophyCabinet profile={counted} />
           <p className="player-stats__note">
-            {t.prizesNote(profile.tournaments)} {t.updated(formatDate(profile.fetchedAt))}
+            {t.prizesNote} {t.updated(formatDate(counted.fetchedAt))}
           </p>
         </section>
       )}
