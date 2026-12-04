@@ -135,7 +135,7 @@ export const profile: Translations<{
           .filter(Boolean)
           .join(" · "),
     },
-    trophiesTitle: "Витрина кубков",
+    trophiesTitle: "Призовые места",
     chartTitle: "Баллы в рейтинге месяца",
     chartTip: (month, points, place, counted) => `${month}: ${points} б., ${place} место${counted ? "" : " (вне зачёта)"}`,
     placesTitle: "Все рейтинги клуба",
@@ -237,7 +237,7 @@ export const profile: Translations<{
           .filter(Boolean)
           .join(" · "),
     },
-    trophiesTitle: "Trophy cabinet",
+    trophiesTitle: "Prize places",
     chartTitle: "Points in the monthly rating",
     chartTip: (month, points, place, counted) => `${month}: ${points} pts, place ${place}${counted ? "" : " (not counted)"}`,
     placesTitle: "All club ratings",

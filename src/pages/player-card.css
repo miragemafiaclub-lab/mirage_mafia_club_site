@@ -680,38 +680,24 @@
   overflow: hidden;
 }
 
-/* A dark stage: every row of cups stands on a glossy ledge lit by an orange glow (the ol's repeating background). */
+/* Prize places as laurel-wreath numerals on a calm grid (TrophyCabinet.tsx). */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .trophies .trophies__shelves {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .trophies__shelves {
-  --cup-h: 168px;
-  --shelf: 10px;
-  --cap: 84px;
-  --gap: 28px;
-  --row: calc(var(--cup-h) + var(--shelf) + var(--cap));
+  --cup-h: 112px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
-  grid-auto-rows: var(--row);
-  gap: var(--gap) 0;
-  padding: 24px 12px 12px;
+  /* 6, 4 or 3 across: the first dozen always fills its rows. */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px 12px;
+  padding: 28px 16px 24px;
   list-style: none;
   border: 1px solid var(--color-line);
   border-radius: 16px;
-  background-color: #070707;
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent calc(var(--cup-h) - 40px),
-      rgba(242, 96, 12, 0.14) calc(var(--cup-h) - 2px),
-      rgba(255, 170, 110, 0.5) var(--cup-h),
-      #120c09 calc(var(--cup-h) + 1px),
-      #060505 calc(var(--cup-h) + var(--shelf)),
-      transparent calc(var(--cup-h) + var(--shelf) + 1px)
-    ),
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%);
-  background-size:
-    100% calc(var(--row) + var(--gap)),
-    100% 100%;
-  background-repeat: repeat-y, no-repeat;
-  background-origin: content-box, border-box;
+  background: var(--color-surface);
 }
 
 .trophy {
@@ -733,35 +719,29 @@
 }
 
 .trophy__stand {
-  position: relative;
   display: flex;
-  flex: none;
-  align-items: flex-end;
   justify-content: center;
   width: 100%;
   height: var(--cup-h);
-  margin-bottom: var(--shelf);
+  color: var(--medal);
 }
 
-/* A soft light from above on each cup, in its own metal. */
-.trophy__stand::before {
-  content: "";
-  position: absolute;
-  inset: 0 4%;
-  background: radial-gradient(ellipse 50% 60% at 50% 70%, color-mix(in srgb, var(--medal) 16%, transparent), transparent 70%);
-  pointer-events: none;
-}
-
-.trophy__cup {
-  position: relative;
+.trophy__wreath {
   width: auto;
-  height: var(--cup-h);
+  height: 100%;
+  overflow: visible;
   transition: transform var(--ease);
 }
 
-.trophy:hover .trophy__cup,
-.trophy:focus-within .trophy__cup {
+.trophy:hover .trophy__wreath,
+.trophy:focus-within .trophy__wreath {
   transform: translateY(-3px);
+}
+
+.trophy__numeral {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 72px;
 }
 
 .trophy__name {
@@ -797,11 +777,10 @@
 
 @media (max-width: 760px) {
   .trophies__shelves {
-    --cup-h: 140px;
-    --cap: 86px;
-    --gap: 22px;
-    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
-    padding: 18px 4px 8px;
+    --cup-h: 96px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 6px;
+    padding: 20px 8px 16px;
   }
 
   .trophy {
