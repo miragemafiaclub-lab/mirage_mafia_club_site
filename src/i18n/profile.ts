@@ -21,6 +21,8 @@ export const profile: Translations<{
     role: (role: string, pct: number, wins: number, games: number) => string;
     awards: string;
     source: string;
+    /** The iMafia champion block on the card (with the award's trophy). */
+    champion: (times: number) => string;
   };
   allTime: string;
   tournaments: string;
@@ -104,6 +106,7 @@ export const profile: Translations<{
     roleLine: (wins, games) => `${wins} из ${games}`,
     playerCard: {
       label: (nick) => `Карточка игрока ${nick}`,
+      champion: (n) => (n > 1 ? `${n}-кратный чемпион iMafia` : "Чемпион iMafia"),
       winRate: (value) => `Винрейт на iMafia: ${value}%`,
       winRateShort: "Винрейт",
       rank: "Ранг iMafia",
@@ -205,6 +208,7 @@ export const profile: Translations<{
     roleLine: (wins, games) => `${wins} of ${games}`,
     playerCard: {
       label: (nick) => `${nick}'s player card`,
+      champion: (n) => (n > 1 ? `${n}× iMafia champion` : "iMafia champion"),
       winRate: (value) => `iMafia win rate: ${value}%`,
       winRateShort: "Win rate",
       rank: "iMafia rank",

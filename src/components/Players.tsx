@@ -9,6 +9,7 @@ import { rosterPlayer } from "../data/playerDirectory";
 import { CHK_BASE, KCHK_BASE, playerTitle, type RosterPlayer } from "../data/players";
 import { localize } from "../routes";
 import NoPhoto from "./NoPhoto";
+import RankTitle from "./RankTitle";
 
 type GroupId = "chk" | "kchk";
 
@@ -110,11 +111,6 @@ export default function Players({ onOpenRoster }: { onOpenRoster: (groupId: Grou
           >
             {t.ctaLabel} <span aria-hidden="true">→</span>
           </button>
-
-          <div className="players__footer">
-            <p>Mirage Mafia Club</p>
-            <p>{t.footerCity}</p>
-          </div>
         </div>
 
         <div className="players__main">
@@ -136,7 +132,7 @@ export default function Players({ onOpenRoster }: { onOpenRoster: (groupId: Grou
                       <div className="players-card__who">
                         <p className="players-card__nick">{player.nick}</p>
                         <p className="players-card__name">{displayName(player.name, lang) || " "}</p>
-                        {playerTitle(player) && <p className="players-card__title">{playerTitle(player)}</p>}
+                        {playerTitle(player) && <RankTitle className="players-card__title" title={playerTitle(player)!} />}
                       </div>
                     </div>
 

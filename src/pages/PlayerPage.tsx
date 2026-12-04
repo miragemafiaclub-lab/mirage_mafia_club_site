@@ -17,6 +17,7 @@ import PlayerCard from "./PlayerCard";
 import PlayerStatsView from "./PlayerStatsView";
 import "./player-card.css";
 import "./player-stats.css";
+import RankTitle from "../components/RankTitle";
 
 /** A player's own page: the player card (photo, win rate, roles, awards) beside the nick, the facts and every number. */
 export default function PlayerPage({ player }: { player: ClubPlayer }) {
@@ -50,7 +51,7 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
             {player.nick}
           </h1>
           {name && <p className="player-page__name">{name}</p>}
-          {title && <p className="player-page__rank">{title}</p>}
+          {title && <RankTitle className="player-page__rank" title={title} />}
 
           {(player.joinedAt || player.imafiaId) && (
             <dl className="player-page__facts">
