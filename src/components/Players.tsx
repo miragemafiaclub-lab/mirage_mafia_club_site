@@ -111,11 +111,6 @@ export default function Players({ onOpenRoster }: { onOpenRoster: (groupId: Grou
           >
             {t.ctaLabel} <span aria-hidden="true">→</span>
           </button>
-
-          <div className="players__footer">
-            <p>Mirage Mafia Club</p>
-            <p>{t.footerCity}</p>
-          </div>
         </div>
 
         <div className="players__main">

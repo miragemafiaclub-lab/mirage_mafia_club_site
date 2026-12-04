@@ -137,27 +137,6 @@
   transform: translateY(-1px);
 }
 
-.players__footer {
-  position: relative;
-  margin-top: auto;
-  padding-left: 16px;
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-3);
-  line-height: 1.7;
-}
-
-.players__footer::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 2px;
-  bottom: 2px;
-  width: 2px;
-  background: var(--color-orange);
-}
-
 .players__main {
   /* The card width is counted from this box. */
   container: players-main / inline-size;
