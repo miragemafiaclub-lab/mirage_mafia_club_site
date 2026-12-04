@@ -33,6 +33,20 @@ describe("rankNomination", () => {
     ]);
   });
 
+  it("shares a place when the shown whole percentages are equal", () => {
+    const tied = rankNomination(nomination("mvp"), true, [
+      player("A", { mvp: 7, t30: 100 }),
+      player("B", { mvp: 2, t30: 30 }),
+      player("C", { mvp: 1, t30: 30 }),
+    ]);
+    // 7% and 6.67% are both shown as "7%": one shared place, the order kept.
+    expect(tied.map((r) => [r.stats.nick, Math.round(r.value), r.place])).toEqual([
+      ["A", 7, 1],
+      ["B", 7, 1],
+      ["C", 3, 3],
+    ]);
+  });
+
   it("keeps rates to players with enough games", () => {
     const rows = rankNomination(nomination("winrate"), false, [player("Lucky", { winrate: 70, games: 50 }), player("Steady", { winrate: 54 })]);
     expect(rows.map((r) => r.stats.nick)).toEqual(["Steady"]);

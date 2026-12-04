@@ -111,9 +111,11 @@ export function rankNomination(nomination: Nomination, share = false, players: C
     .map((stats) => ({ stats, value: perTournament ? (stats[nomination.key] / stats.t30) * 100 : stats[nomination.key] }))
     .filter((row) => row.value > 0)
     .sort((a, b) => b.value - a.value || b.stats[nomination.side] - a.stats[nomination.side]);
+  // Ties as the page shows them: the share is printed as a whole percentage, so 6.7% and 7.1% share "7%".
+  const shown = (value: number) => (perTournament ? Math.round(value) : value);
   let place = 1;
   return rows.map((row, i) => {
-    if (i > 0 && row.value !== rows[i - 1].value) place = i + 1;
+    if (i > 0 && shown(row.value) !== shown(rows[i - 1].value)) place = i + 1;
     return { ...row, place, player: BY_NICK.get(nickKey(row.stats.nick)) };
   });
 }
