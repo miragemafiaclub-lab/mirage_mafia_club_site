@@ -70,8 +70,14 @@ function thumbOf(video: ApiVideo): string {
   return t.high?.url ?? t.medium?.url ?? t.standard?.url ?? t.default?.url ?? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
 }
 
+/**
+ * A scheduled stream stays "upcoming" on YouTube until it is deleted, even if it never went live. This long after
+ * its planned start it counts as abandoned, so the page does not announce a stream for a day long gone.
+ */
+const UPCOMING_GRACE_MS = 12 * 60 * 60 * 1000;
+
 /** Shapes the API's `videos` items (in upload order) into what the page shows. */
-export function buildFeed(items: ApiVideo[], latestCount = 3): YoutubeFeed {
+export function buildFeed(items: ApiVideo[], latestCount = 3, now = Date.now()): YoutubeFeed {
   let live: YoutubeVideo | null = null;
   let upcoming: YoutubeVideo | null = null;
   const latest: YoutubeVideo[] = [];
@@ -82,6 +88,7 @@ export function buildFeed(items: ApiVideo[], latestCount = 3): YoutubeFeed {
       live ??= { ...base, date: item.liveStreamingDetails?.actualStartTime ?? item.snippet?.publishedAt ?? "" };
     } else if (kind === "upcoming") {
       const date = item.liveStreamingDetails?.scheduledStartTime ?? item.snippet?.publishedAt ?? "";
+      if (Date.parse(date) < now - UPCOMING_GRACE_MS) continue;
       if (!upcoming || date < upcoming.date) upcoming = { ...base, date };
     } else {
       // Shorts (up to 3 minutes since 2024) are vertical clips, not games: leave them out.
