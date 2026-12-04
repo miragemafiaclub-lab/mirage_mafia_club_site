@@ -24,6 +24,22 @@ export const profile: Translations<{
     /** The iMafia champion block on the card (with the award's trophy). */
     champion: (times: number) => string;
   };
+  /** All federations, from the markery.online export (data/hallOfFame.json). */
+  career: {
+    title: string;
+    tournaments30: string;
+    wins: string;
+    top3: string;
+    mvp: string;
+    finals: string;
+    games: string;
+    winrate: string;
+    elo: string;
+    peak: (elo: number) => string;
+    roles: string;
+    rolesLabel: { citizen: string; sheriff: string; mafia: string; don: string };
+    note: string;
+  };
   allTime: string;
   tournaments: string;
   prizePlaces: string;
@@ -47,7 +63,7 @@ export const profile: Translations<{
   season: string;
   place: string;
   points: string;
-  prizesNote: (tournaments: number) => string;
+  prizesNote: string;
   prizesNone: string;
   firstBlood: string;
   noStats: string;
@@ -114,6 +130,21 @@ export const profile: Translations<{
       awards: "Награды iMafia",
       source: "iMafia · все игры игрока",
     },
+    career: {
+      title: "Вся карьера",
+      tournaments30: "Турниров 30+",
+      wins: "Побед",
+      top3: "В топ-3",
+      mvp: "MVP",
+      finals: "Финалов",
+      games: "Игр",
+      winrate: "Винрейт",
+      elo: "ELO",
+      peak: (elo) => `пик ${elo}`,
+      roles: "Лучший по ролям",
+      rolesLabel: { citizen: "лучший мирный", sheriff: "лучший шериф", mafia: "лучшая мафия", don: "лучший дон" },
+      note: "iMafia, MafGame и другие федерации (markery.online) плюс финалы iMafia. Турниры от 30 человек и финалы, без серий и Капитанского стола.",
+    },
     allTime: "На iMafia за всё время",
     tournaments: "Турниров",
     prizePlaces: "Призовых мест",
@@ -143,7 +174,7 @@ export const profile: Translations<{
     season: "Сезон",
     place: "Место",
     points: "Баллы",
-    prizesNote: (n) => `Всего турниров на iMafia: ${n}.`,
+    prizesNote: "Призовые места на iMafia: турниры от 30 человек и финалы iMafia, без серий и Капитанского стола.",
     prizesNone: "Призовых мест на турнирах iMafia пока нет.",
     firstBlood: "Первый убитый",
     noStats: "Подробная статистика появится в ближайшие дни.",
@@ -216,6 +247,21 @@ export const profile: Translations<{
       awards: "iMafia awards",
       source: "iMafia · all the player's games",
     },
+    career: {
+      title: "Whole career",
+      tournaments30: "Tournaments 30+",
+      wins: "Wins",
+      top3: "Top 3",
+      mvp: "MVP",
+      finals: "Finals",
+      games: "Games",
+      winrate: "Win rate",
+      elo: "ELO",
+      peak: (elo) => `peak ${elo}`,
+      roles: "Best by role",
+      rolesLabel: { citizen: "best citizen", sheriff: "best sheriff", mafia: "best mafia", don: "best don" },
+      note: "iMafia, MafGame and other federations (markery.online) plus the iMafia finals. Tournaments of 30+ players and finals, without series or the Captain's Table.",
+    },
     allTime: "On iMafia, all-time",
     tournaments: "Tournaments",
     prizePlaces: "Prize places",
@@ -245,7 +291,7 @@ export const profile: Translations<{
     season: "Season",
     place: "Place",
     points: "Points",
-    prizesNote: (n) => `Tournaments on iMafia: ${n}.`,
+    prizesNote: "Podium places on iMafia: tournaments of 30+ players and iMafia finals, without series or the Captain's Table.",
     prizesNone: "No iMafia tournament prize places yet.",
     firstBlood: "First killed",
     noStats: "Detailed stats will appear in the next few days.",

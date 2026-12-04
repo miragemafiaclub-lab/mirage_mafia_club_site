@@ -107,6 +107,10 @@
   line-height: 1;
 }
 
+.hof__award {
+  display: block;
+}
+
 .hof__pick-text {
   display: grid;
   min-width: 0;
@@ -547,6 +551,11 @@ a.hof__nick:hover {
 
   .hof__icon {
     font-size: 24px;
+  }
+
+  .hof__award {
+    width: 28px;
+    height: 28px;
   }
 
   .hof__pick-name {

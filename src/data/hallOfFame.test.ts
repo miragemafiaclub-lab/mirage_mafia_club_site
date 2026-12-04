@@ -51,3 +51,16 @@ describe("rankNomination", () => {
     }
   });
 });
+
+describe("withFinals", () => {
+  it("adds each final as a tournament, with its win, podium and nominations", async () => {
+    const { withFinals } = await import("./hallOfFame");
+    const base = { nick: "Walle", t30: 10, gold: 1, top3: 2, mvp: 0, citizen: 0, sheriff: 0, mafia: 0, don: 0 } as CareerStats;
+    const [walle, other] = withFinals([base, { ...base, nick: "Other" }], [
+      { name: "F1", players: 10, results: [{ nick: "walle", place: 1, awards: ["mvp", "mafia"] }] },
+      { name: "F2", players: 10, results: [{ nick: "Walle", place: 7, awards: [] }] },
+    ]);
+    expect(walle).toMatchObject({ t30: 12, gold: 2, top3: 3, mvp: 1, mafia: 1 });
+    expect(other).toEqual({ ...base, nick: "Other" });
+  });
+});

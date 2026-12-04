@@ -291,6 +291,26 @@
   color: var(--text-3);
 }
 
+/* Best-by-role awards in one tile: ❤️ 18  ⭐ 10  🔫 13  🎩 20. */
+.player-stats__tile--roles dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.player-stats__tile--roles dd > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  color: var(--color-white);
+}
+
+.player-stats__award {
+  flex: none;
+}
+
 @container (max-width: 560px) {
   .player-stats__tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
