@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { hasNominationIcon } from "../components/nominationGlyphs";
 import { MIN_TOURNAMENTS_FOR_SHARE, NOMINATIONS, rankNomination, type CareerStats } from "./hallOfFame";
 import { hallOfFame } from "../i18n/hallOfFame";
 
@@ -90,5 +91,11 @@ describe("careerStats", () => {
     expect(guest.group).toBe("guest");
     expect(careerStats(member)?.nick).toBe("Гриб");
     expect(careerStats(guest)).toBeUndefined();
+  });
+});
+
+describe("nomination badges", () => {
+  it("every nomination has an SVG badge: an award badge or its own glyph", () => {
+    for (const n of NOMINATIONS) expect(Boolean(n.award) || hasNominationIcon(n.id), n.id).toBe(true);
   });
 });

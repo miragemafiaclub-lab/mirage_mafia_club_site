@@ -205,6 +205,23 @@
   width: 56px;
   height: 1px;
   background: rgba(255, 255, 255, 0.4);
+  transition:
+    width var(--ease),
+    background-color var(--ease);
+}
+
+.hero__scroll {
+  transition: color var(--ease);
+}
+
+/* Under the pointer the line grows and turns orange: it points down the page. */
+.hero__scroll:hover {
+  color: var(--color-white);
+}
+
+.hero__scroll:hover .hero__scroll-line {
+  width: 80px;
+  background: var(--color-orange);
 }
 
 @media (max-width: 900px) {

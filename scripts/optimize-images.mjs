@@ -6,7 +6,7 @@
 // 2. Player photos (src/assets/players) are recompressed in place, as JPEG (they are also the og:image of
 //    profile pages, where WebP is not safe), and only when that saves at least 15%. Already-optimized files
 //    are skipped, so running it again changes nothing.
-import { readdir, rename, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rename, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
@@ -69,5 +69,30 @@ async function playerPhotos() {
   }
 }
 
+/**
+ * Card-size WebP copies of every player photo (src/assets/players/web/<name>-<width>.webp): cards are at most
+ * ~300 px wide, so 320 and 640 cover 1x and 2x screens. The JPEG stays as the fallback and the og:image.
+ * src/data/playerPhoto.ts picks them up by file name.
+ */
+const PLAYER_WEB_WIDTHS = [320, 640];
+async function playerWebCopies() {
+  const dir = "src/assets/players";
+  await mkdir(path(`${dir}/web`), { recursive: true });
+  for (const file of (await readdir(path(dir))).filter((f) => /\.(jpe?g|png)$/i.test(f))) {
+    const name = file.replace(/\.\w+$/, "");
+    for (const width of PLAYER_WEB_WIDTHS) {
+      const out = path(`${dir}/web/${name}-${width}.webp`);
+      if (await stat(out).then(() => true, () => false)) continue;
+      const info = await sharp(path(`${dir}/${file}`))
+        .rotate()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 74, effort: 6, smartSubsample: true })
+        .toFile(out);
+      console.log(`players/web/${name}-${width}.webp  ${kb(info.size)}`);
+    }
+  }
+}
+
 await webCopies();
 await playerPhotos();
+await playerWebCopies();

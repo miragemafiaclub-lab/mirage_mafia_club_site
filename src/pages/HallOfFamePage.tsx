@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import AwardIcon from "../components/AwardIcon";
+import NominationIcon from "../components/NominationIcon";
 import NoPhoto from "../components/NoPhoto";
 import RankTitle from "../components/RankTitle";
 import {
@@ -17,6 +18,10 @@ import { hallOfFame as dict, unitFor } from "../i18n/hallOfFame";
 import { displayName, textLang } from "../i18n/translit";
 import { localize } from "../routes";
 import "./hall-of-fame.css";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "120px";
 
 type Dict = (typeof dict)["ru"];
 
@@ -46,7 +51,7 @@ function Photo({ row }: { row: HallRow }) {
   const photo = row.player?.photo;
   return (
     <span className="hof__photo">
-      {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : <NoPhoto />}
+      {photo ? <img {...photoProps(photo, PHOTO_SIZES)} alt="" width={120} height={120} loading="lazy" decoding="async" /> : <NoPhoto />}
     </span>
   );
 }
@@ -159,7 +164,11 @@ export default function HallOfFamePage() {
         </button>
         <label className="hof__pick">
           <span className="hof__icon" aria-hidden="true">
-            {nomination.award ? <AwardIcon award={nomination.award} size={36} className="hof__award" /> : nomination.icon}
+            {nomination.award ? (
+              <AwardIcon award={nomination.award} size={36} className="hof__award" />
+            ) : (
+              <NominationIcon id={nomination.id} size={36} className="hof__award" />
+            )}
           </span>
           <span className="hof__pick-text">
             <span className="hof__pick-name">
@@ -173,7 +182,7 @@ export default function HallOfFamePage() {
           <select aria-label={t.pick} value={nomination.id} onChange={(e) => choose(e.target.value)}>
             {inGroup.map((n) => (
               <option key={n.id} value={n.id}>
-                {n.icon} {t.nominations[n.id].name}
+                {t.nominations[n.id].name}
               </option>
             ))}
           </select>

@@ -13,6 +13,10 @@ import { usePageData } from "../pageDataCache";
 import { COMPARE_PAIRS_URL } from "../pageDataUrl";
 import { localize, STATIC_PAGES } from "../routes";
 import "./compare.css";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "240px";
 
 /** Players that have stats to compare: everyone linked to iMafia. */
 const COMPARABLE = CLUB_PLAYERS.filter((p) => p.imafiaId);
@@ -124,7 +128,7 @@ function SlotCard({ n, player }: { n: 1 | 2; player?: ClubPlayer }) {
     <div className={`compare__slot${player ? " is-filled" : ""}`}>
       <span className="compare__slot-art">
         {player ? (
-          <img src={player.photo ?? logo} alt="" width={240} height={300} decoding="async" />
+          <img {...photoProps(player.photo ?? logo, PHOTO_SIZES)} alt="" width={240} height={300} decoding="async" />
         ) : (
           <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false">
             <path className="compare__sil-body" d="M12 150c0-36 20-54 48-54s48 18 48 54Z" />
