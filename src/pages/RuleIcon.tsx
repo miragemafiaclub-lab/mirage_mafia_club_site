@@ -30,22 +30,6 @@ const PATHS = {
       <path d="M5.3 5.3l13.4 13.4" />
     </>
   ),
-  glass: (
-    <>
-      <path d="M8 21.5h8" />
-      <path d="M12 15v6.5" />
-      <path d="M7 2.5h10l-.8 7.5a4.2 4.2 0 0 1-8.4 0z" />
-      <path d="M3 3l18 18" />
-    </>
-  ),
-  vape: (
-    <>
-      <rect x="2" y="14" width="13" height="4" rx="1" />
-      <path d="M15 15h3" />
-      <path d="M18 11c0-2 2-2 2-4s-2-2-2-4" />
-      <path d="M14 11c0-1.5 1.5-1.5 1.5-3" />
-    </>
-  ),
   smoke: (
     <>
       <path d="M2 2l20 20" />

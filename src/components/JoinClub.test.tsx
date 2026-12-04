@@ -37,10 +37,10 @@ describe("JoinClub", () => {
 });
 
 describe("first-time rules", () => {
-  it("are the same eight cards in both languages", () => {
+  it("are the same six cards in both languages", () => {
     const icons = LANGS.map((lang) => firstTime[lang].rules.map((rule) => rule.icon));
-    expect(icons[0]).toHaveLength(8);
+    expect(icons[0]).toHaveLength(6);
     expect(icons[1]).toEqual(icons[0]);
-    expect(new Set(icons[0]).size).toBe(8);
+    expect(new Set(icons[0]).size).toBe(6);
   });
 });
