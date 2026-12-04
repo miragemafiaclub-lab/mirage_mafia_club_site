@@ -18,7 +18,9 @@ describe("next game", () => {
   it("finds the next evening of a given kind", () => {
     // Tuesday: the next Newcomers' day is Sunday the 22nd.
     expect(nextGame(at(17, 10), "newcomers")?.date.getDate()).toBe(22);
-    // Sunday night, once the day is over, it is the Sunday after.
-    expect(nextGame(new Date(2026, 10, 22, 23, 59, 30), "newcomers")?.date.getDate()).toBe(29);
+    // Sunday, once the usual 18:30 start has passed, it is the Sunday after.
+    expect(nextGame(new Date(2026, 10, 22, 18, 0), "newcomers")?.date.getDate()).toBe(22);
+    expect(nextGame(new Date(2026, 10, 22, 18, 30), "newcomers")?.date.getDate()).toBe(29);
+    expect(nextGame(new Date(2026, 10, 22, 22, 0), "newcomers")?.date.getDate()).toBe(29);
   });
 });

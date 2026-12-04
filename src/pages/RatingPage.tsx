@@ -120,7 +120,7 @@ export default function RatingPage() {
       {all && leagues && data ? (
         <>
           <RatingTables leagues={leagues} updatedAt={data.updatedAt} />
-          <ClubRecords leagues={all} />
+          <ClubRecords leagues={all} updatedAt={data.updatedAt} />
         </>
       ) : (
         <p className="rating__empty" role="status">
@@ -490,10 +490,10 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
 }
 
 /** The club's records over all monthly ratings: the same for every league and season, so outside the table's controls. */
-function ClubRecords({ leagues }: { leagues: League[] }) {
+function ClubRecords({ leagues, updatedAt }: { leagues: League[]; updatedAt: string }) {
   const t = useT(dict);
   const { lang } = useLang();
-  const records = useMemo(() => clubRecords(leagues), [leagues]);
+  const records = useMemo(() => clubRecords(leagues, updatedAt), [leagues, updatedAt]);
   const since = recordsSince(leagues);
   if (!records.length || !since) return null;
 

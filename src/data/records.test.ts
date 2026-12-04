@@ -114,3 +114,12 @@ describe("club records", () => {
     expect(recordsSince(leagues(season(null, [])))).toBeNull();
   });
 });
+
+describe("MVP of the month record", () => {
+  it("leaves out the month still in progress (Warsaw time)", () => {
+    const l = leagues(season(9, [row("1")], ["1"]), season(10, [row("2")], ["2"]), season(11, [row("2")], ["2"]));
+    expect(byId(clubRecords(l)).mvp.value).toBe(2);
+    // 1 December 00:30 in Warsaw: November is over, December has just begun.
+    expect(byId(clubRecords(l, "2026-11-30T23:30:00Z")).mvp.holders.map((h) => h.id)).toEqual(["1", "2"]);
+  });
+});

@@ -1,7 +1,7 @@
 // Club records, worked out from iMafia's monthly ratings (the seasons that have a month).
 // The list is the club's own choice (2026-11-18): only these six.
 
-import type { League, RatingRow, Season } from "./rating";
+import { isMonthOver, type League, type RatingRow, type Season } from "./rating";
 
 export type RecordId = "games" | "points" | "extra" | "extraPerGame" | "wins" | "mvp";
 
@@ -37,10 +37,11 @@ function bestInAMonth(
   return best;
 }
 
-/** Who was MVP of the month most often (iMafia's first MVP nominee of each monthly rating). */
-function mostMvp(months: Season[]): ClubRecord | null {
+/** Who was MVP of the month most often (iMafia's first MVP nominee of each finished monthly rating). */
+function mostMvp(months: Season[], updatedAt?: string): ClubRecord | null {
   const counts = new Map<string, { nick: string; count: number }>();
   for (const season of months) {
+    if (!isMonthOver(season, updatedAt)) continue;
     const id = season.mvp[0];
     const row = id && season.rows.find((r) => r.id === id);
     if (!row) continue;
@@ -70,7 +71,7 @@ export function recordsSince(leagues: League[]): { month: number; year: number }
 }
 
 /** The six club records, in page order. Records nobody holds yet are left out. */
-export function clubRecords(leagues: League[]): ClubRecord[] {
+export function clubRecords(leagues: League[], updatedAt?: string): ClubRecord[] {
   const months = leagues.flatMap((l) => l.seasons).filter((s) => s.month !== null && s.year !== null);
   const records: Record<RecordId, ClubRecord | null> = {
     games: bestInAMonth("games", months, (r) => r.games),
@@ -85,7 +86,7 @@ export function clubRecords(leagues: League[]): ClubRecord[] {
       (r, season) => season.cutoff !== null && r.counted && r.games > 0,
     ),
     wins: bestInAMonth("wins", months, (r) => r.wins),
-    mvp: mostMvp(months),
+    mvp: mostMvp(months, updatedAt),
   };
   return RECORD_IDS.flatMap((id) => (records[id] ? [records[id]] : []));
 }

@@ -1,12 +1,22 @@
 import type { NominationGroup } from "../data/hallOfFame";
-import type { Translations } from "./lang";
+import type { Lang, Translations } from "./lang";
 import { ruPlural } from "./plural";
 
 /** "5,3" → a fraction (genitive singular: «5,3 года»), "5" → a whole number (ordinary plural). */
 const yearsForm = (n: string, fraction: string, forms: [string, string, string]) =>
   /[.,]/.test(n) ? fraction : ruPlural(Number(n), forms);
 
-type Nomination = { name: string; about: string; unit: string };
+/** A unit after the number: fixed ("MVP", "%") or forms for 1 / 2–4 / 5+ (EN: 1 / other / other). */
+type Unit = string | [string, string, string];
+type Nomination = { name: string; about: string; unit: Unit };
+
+/** The unit agreeing with the number: "1 победа", "21 победа", "5 побед"; after a fraction "5,3 года" / "5.3 years". */
+export function unitFor(unit: Unit, n: number, lang: Lang, decimals = false): string {
+  if (typeof unit === "string") return unit;
+  if (decimals || !Number.isInteger(n)) return unit[1];
+  if (lang === "en") return n === 1 ? unit[0] : unit[1];
+  return ruPlural(n, unit);
+}
 
 export const hallOfFame: Translations<{
   eyebrow: string;
@@ -61,25 +71,25 @@ export const hallOfFame: Translations<{
     note: "Считаем турниры от 30 человек и финалы iMafia, без серий и Капитанского стола. Данные: markery.online и таблицы финалов iMafia.",
     nominations: {
       mvp: { name: "MVP", about: "Чаще всех признавали лучшим игроком турнира", unit: "MVP" },
-      gold: { name: "Победы", about: "Больше всех первых мест на турнирах", unit: "побед" },
-      top3: { name: "Топ-3", about: "Чаще всех поднимались на пьедестал", unit: "раз" },
-      finals: { name: "Финалы", about: "Больше всех выходов в финал", unit: "финалов" },
-      citizen: { name: "Лучший мирный", about: "Чаще всех лучший мирный турнира", unit: "раз" },
-      sheriff: { name: "Лучший шериф", about: "Чаще всех лучший шериф турнира", unit: "раз" },
-      mafia: { name: "Лучшая мафия", about: "Чаще всех лучшая мафия турнира", unit: "раз" },
-      don: { name: "Лучший дон", about: "Чаще всех лучший дон турнира", unit: "раз" },
-      killed: { name: "Смертник", about: "Чаще всех убивали первой ночью", unit: "раз" },
-      t30: { name: "Больше всех турниров", about: "Больше всех турниров от 30 человек и финалов, без серий", unit: "турниров" },
-      games: { name: "Больше всех игр", about: "Больше всех сыгранных игр", unit: "игр" },
-      gameWins: { name: "Победы в играх", about: "Больше всех выигранных игр", unit: "побед" },
+      gold: { name: "Победы", about: "Больше всех первых мест на турнирах", unit: ["победа", "победы", "побед"] },
+      top3: { name: "Топ-3", about: "Чаще всех поднимались на пьедестал", unit: ["раз", "раза", "раз"] },
+      finals: { name: "Финалы", about: "Больше всех выходов в финал", unit: ["финал", "финала", "финалов"] },
+      citizen: { name: "Лучший мирный", about: "Чаще всех лучший мирный турнира", unit: ["раз", "раза", "раз"] },
+      sheriff: { name: "Лучший шериф", about: "Чаще всех лучший шериф турнира", unit: ["раз", "раза", "раз"] },
+      mafia: { name: "Лучшая мафия", about: "Чаще всех лучшая мафия турнира", unit: ["раз", "раза", "раз"] },
+      don: { name: "Лучший дон", about: "Чаще всех лучший дон турнира", unit: ["раз", "раза", "раз"] },
+      killed: { name: "Смертник", about: "Чаще всех убивали первой ночью", unit: ["раз", "раза", "раз"] },
+      t30: { name: "Больше всех турниров", about: "Больше всех турниров от 30 человек и финалов, без серий", unit: ["турнир", "турнира", "турниров"] },
+      games: { name: "Больше всех игр", about: "Больше всех сыгранных игр", unit: ["игра", "игры", "игр"] },
+      gameWins: { name: "Победы в играх", about: "Больше всех выигранных игр", unit: ["победа", "победы", "побед"] },
       winrate: { name: "Винрейт", about: "Процент побед, считаем от 300 игр", unit: "%" },
       wrMafia: { name: "Винрейт за мафию", about: "Процент побед за мафию, от 300 игр", unit: "%" },
       wrDon: { name: "Винрейт за дона", about: "Процент побед за дона, от 300 игр", unit: "%" },
       wrSheriff: { name: "Винрейт за шерифа", about: "Процент побед за шерифа, от 300 игр", unit: "%" },
       elo: { name: "ELO сейчас", about: "Самый высокий рейтинг прямо сейчас", unit: "ELO" },
       maxElo: { name: "Пик ELO", about: "Самый высокий рейтинг за всё время", unit: "ELO" },
-      years: { name: "Стаж", about: "Дольше всех играют в спортивную мафию", unit: "лет" },
-      cities: { name: "Путешественник", about: "Играли в большем числе городов", unit: "городов" },
+      years: { name: "Стаж", about: "Дольше всех играют в спортивную мафию", unit: ["год", "года", "лет"] },
+      cities: { name: "Путешественник", about: "Играли в большем числе городов", unit: ["город", "города", "городов"] },
     },
   },
   uk: {
@@ -110,25 +120,25 @@ export const hallOfFame: Translations<{
     note: "Рахуємо турніри від 30 гравців і фінали iMafia, без серій і «Капітанського столу». Дані: markery.online і таблиці фіналів iMafia.",
     nominations: {
       mvp: { name: "MVP", about: "Найчастіше визнавали найкращим гравцем турніру", unit: "MVP" },
-      gold: { name: "Перемоги", about: "Найбільше перших місць на турнірах", unit: "перемог" },
-      top3: { name: "Топ-3", about: "Найчастіше піднімалися на п’єдестал", unit: "разів" },
-      finals: { name: "Фінали", about: "Найбільше виходів у фінал", unit: "фіналів" },
-      citizen: { name: "Найкращий мирний", about: "Найчастіше найкращий мирний турніру", unit: "разів" },
-      sheriff: { name: "Найкращий шериф", about: "Найчастіше найкращий шериф турніру", unit: "разів" },
-      mafia: { name: "Найкраща мафія", about: "Найчастіше найкраща мафія турніру", unit: "разів" },
-      don: { name: "Найкращий дон", about: "Найчастіше найкращий дон турніру", unit: "разів" },
-      killed: { name: "Смертник", about: "Найчастіше вбивали першої ночі", unit: "разів" },
-      t30: { name: "Найбільше турнірів", about: "Найбільше турнірів від 30 гравців і фіналів, без серій", unit: "турнірів" },
-      games: { name: "Найбільше ігор", about: "Найбільше зіграних ігор", unit: "ігор" },
-      gameWins: { name: "Перемоги в іграх", about: "Найбільше виграних ігор", unit: "перемог" },
+      gold: { name: "Перемоги", about: "Найбільше перших місць на турнірах", unit: ["перемога", "перемоги", "перемог"] },
+      top3: { name: "Топ-3", about: "Найчастіше піднімалися на п’єдестал", unit: ["раз", "рази", "разів"] },
+      finals: { name: "Фінали", about: "Найбільше виходів у фінал", unit: ["фінал", "фінали", "фіналів"] },
+      citizen: { name: "Найкращий мирний", about: "Найчастіше найкращий мирний турніру", unit: ["раз", "рази", "разів"] },
+      sheriff: { name: "Найкращий шериф", about: "Найчастіше найкращий шериф турніру", unit: ["раз", "рази", "разів"] },
+      mafia: { name: "Найкраща мафія", about: "Найчастіше найкраща мафія турніру", unit: ["раз", "рази", "разів"] },
+      don: { name: "Найкращий дон", about: "Найчастіше найкращий дон турніру", unit: ["раз", "рази", "разів"] },
+      killed: { name: "Смертник", about: "Найчастіше вбивали першої ночі", unit: ["раз", "рази", "разів"] },
+      t30: { name: "Найбільше турнірів", about: "Найбільше турнірів від 30 гравців і фіналів, без серій", unit: ["турнір", "турніри", "турнірів"] },
+      games: { name: "Найбільше ігор", about: "Найбільше зіграних ігор", unit: ["гра", "гри", "ігор"] },
+      gameWins: { name: "Перемоги в іграх", about: "Найбільше виграних ігор", unit: ["перемога", "перемоги", "перемог"] },
       winrate: { name: "Вінрейт", about: "Відсоток перемог, рахуємо від 300 ігор", unit: "%" },
       wrMafia: { name: "Вінрейт за мафію", about: "Відсоток перемог за мафію, від 300 ігор", unit: "%" },
       wrDon: { name: "Вінрейт за дона", about: "Відсоток перемог за дона, від 300 ігор", unit: "%" },
       wrSheriff: { name: "Вінрейт за шерифа", about: "Відсоток перемог за шерифа, від 300 ігор", unit: "%" },
       elo: { name: "ELO зараз", about: "Найвищий рейтинг просто зараз", unit: "ELO" },
       maxElo: { name: "Пік ELO", about: "Найвищий рейтинг за весь час", unit: "ELO" },
-      years: { name: "Стаж", about: "Найдовше грають у спортивну мафію", unit: "років" },
-      cities: { name: "Мандрівник", about: "Грали в найбільшій кількості міст", unit: "міст" },
+      years: { name: "Стаж", about: "Найдовше грають у спортивну мафію", unit: ["рік", "роки", "років"] },
+      cities: { name: "Мандрівник", about: "Грали в найбільшій кількості міст", unit: ["місто", "міста", "міст"] },
     },
   },
   en: {
@@ -159,25 +169,25 @@ export const hallOfFame: Translations<{
     note: "We count tournaments of 30+ players and iMafia finals, without series or the Captain's Table. Data: markery.online and iMafia final tables.",
     nominations: {
       mvp: { name: "MVP", about: "Named the best player of a tournament most often", unit: "MVP" },
-      gold: { name: "Wins", about: "Most tournament wins", unit: "wins" },
-      top3: { name: "Top 3", about: "On the podium most often", unit: "times" },
-      finals: { name: "Finals", about: "Most finals reached", unit: "finals" },
-      citizen: { name: "Best citizen", about: "Best citizen of a tournament most often", unit: "times" },
-      sheriff: { name: "Best sheriff", about: "Best sheriff of a tournament most often", unit: "times" },
-      mafia: { name: "Best mafia", about: "Best mafia of a tournament most often", unit: "times" },
-      don: { name: "Best don", about: "Best don of a tournament most often", unit: "times" },
-      killed: { name: "First blood", about: "Killed on the first night most often", unit: "times" },
-      t30: { name: "Most tournaments", about: "Most tournaments of 30+ players, without series", unit: "tournaments" },
-      games: { name: "Most games", about: "Most games played", unit: "games" },
-      gameWins: { name: "Game wins", about: "Most games won", unit: "wins" },
+      gold: { name: "Wins", about: "Most tournament wins", unit: ["win", "wins", "wins"] },
+      top3: { name: "Top 3", about: "On the podium most often", unit: ["time", "times", "times"] },
+      finals: { name: "Finals", about: "Most finals reached", unit: ["final", "finals", "finals"] },
+      citizen: { name: "Best citizen", about: "Best citizen of a tournament most often", unit: ["time", "times", "times"] },
+      sheriff: { name: "Best sheriff", about: "Best sheriff of a tournament most often", unit: ["time", "times", "times"] },
+      mafia: { name: "Best mafia", about: "Best mafia of a tournament most often", unit: ["time", "times", "times"] },
+      don: { name: "Best don", about: "Best don of a tournament most often", unit: ["time", "times", "times"] },
+      killed: { name: "First blood", about: "Killed on the first night most often", unit: ["time", "times", "times"] },
+      t30: { name: "Most tournaments", about: "Most tournaments of 30+ players, without series", unit: ["tournament", "tournaments", "tournaments"] },
+      games: { name: "Most games", about: "Most games played", unit: ["game", "games", "games"] },
+      gameWins: { name: "Game wins", about: "Most games won", unit: ["win", "wins", "wins"] },
       winrate: { name: "Win rate", about: "Share of games won, from 300 games", unit: "%" },
       wrMafia: { name: "Mafia win rate", about: "Wins as mafia, from 300 games", unit: "%" },
       wrDon: { name: "Don win rate", about: "Wins as don, from 300 games", unit: "%" },
       wrSheriff: { name: "Sheriff win rate", about: "Wins as sheriff, from 300 games", unit: "%" },
       elo: { name: "ELO now", about: "Highest rating right now", unit: "ELO" },
       maxElo: { name: "Peak ELO", about: "Highest rating ever", unit: "ELO" },
-      years: { name: "Veteran", about: "Playing sports mafia the longest", unit: "years" },
-      cities: { name: "Traveller", about: "Played in the most cities", unit: "cities" },
+      years: { name: "Veteran", about: "Playing sports mafia the longest", unit: ["year", "years", "years"] },
+      cities: { name: "Traveller", about: "Played in the most cities", unit: ["city", "cities", "cities"] },
     },
   },
 };

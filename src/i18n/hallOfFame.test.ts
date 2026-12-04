@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hallOfFame } from "./hallOfFame";
+import { hallOfFame, unitFor } from "./hallOfFame";
 
 describe("years in mafia next to the 30+ tournaments", () => {
   // The page always prints the years with one decimal ("5,3", "2,0"): after a fraction the noun is genitive singular.
@@ -20,5 +20,18 @@ describe("years in mafia next to the 30+ tournaments", () => {
     expect(hallOfFame.uk.yearsInMafia("21")).toBe("рік у мафії");
     expect(hallOfFame.uk.yearsInMafia("2")).toBe("роки в мафії");
     expect(hallOfFame.uk.yearsInMafia("5")).toBe("років у мафії");
+  });
+});
+
+describe("unitFor", () => {
+  const wins = hallOfFame.ru.nominations.gold.unit;
+  it("agrees the unit with the number in every language", () => {
+    expect([1, 2, 5, 11, 21].map((n) => unitFor(wins, n, "ru"))).toEqual(["победа", "победы", "побед", "побед", "победа"]);
+    expect([1, 3, 21].map((n) => unitFor(hallOfFame.uk.nominations.top3.unit, n, "uk"))).toEqual(["раз", "рази", "раз"]);
+    expect([1, 2].map((n) => unitFor(hallOfFame.en.nominations.gold.unit, n, "en"))).toEqual(["win", "wins"]);
+  });
+  it("uses the fraction form for numbers shown with decimals, and leaves fixed units alone", () => {
+    expect(unitFor(hallOfFame.ru.nominations.years.unit, 12, "ru", true)).toBe("года");
+    expect(unitFor(hallOfFame.ru.nominations.mvp.unit, 5, "ru")).toBe("MVP");
   });
 });

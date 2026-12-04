@@ -42,8 +42,9 @@ export function weekIndex(date: Date) {
   return (date.getDay() + 6) % 7;
 }
 
-function startsAt(date: Date, time: string | null) {
-  const [hours, minutes] = (time ?? "23:59").split(":").map(Number);
+// An evening without an exact time is over for sign-up at its usual start, like the others.
+function startsAt(date: Date, event: ScheduleEvent) {
+  const [hours, minutes] = (event.time ?? event.usualTime ?? "23:59").split(":").map(Number);
   const start = new Date(date);
   start.setHours(hours, minutes, 0, 0);
   return start;
@@ -52,7 +53,7 @@ function startsAt(date: Date, time: string | null) {
 // The game on that date, if there is one and it has not started yet: the only days open for sign-up.
 export function gameOn(date: Date, now: Date) {
   const entry = WEEK[weekIndex(date)];
-  if (!entry.event || startsAt(date, entry.event.time) <= now) return null;
+  if (!entry.event || startsAt(date, entry.event) <= now) return null;
   return { date, name: entry.name, event: entry.event };
 }
 

@@ -108,3 +108,17 @@ export function unpackRating(stored: StoredRating): League[] {
 
 export const IMAFIA_CLUB_URL = "https://imafia.org/club/35";
 export const imafiaProfileUrl = (id: string) => `https://imafia.org/u/${id}`;
+
+/**
+ * Whether a monthly rating's month had ended (in Warsaw) when the data was fetched. The month in progress is
+ * left out of "MVP of the month" counts: its MVP can still change. Without `updatedAt` every month counts.
+ */
+export function isMonthOver(season: { month: number | null; year: number | null }, updatedAt?: string): boolean {
+  if (season.month === null || season.year === null) return false;
+  if (!updatedAt) return true;
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", year: "numeric", month: "numeric" }).formatToParts(
+    new Date(updatedAt),
+  );
+  const part = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return season.year * 12 + season.month < part("year") * 12 + (part("month") - 1);
+}
