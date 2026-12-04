@@ -21,6 +21,11 @@ describe("prerender", () => {
     expect(render("/en/players").noindex).toBe(false);
   });
 
+  it("ships no page data with the home page: nothing on it reads any (the month's top block is hidden)", () => {
+    expect(render("/").pageData).toBe(null);
+    expect(render("/en").pageData).toBe(null);
+  });
+
   it("shows the club records under the rating, in both languages", () => {
     expect(render("/rating").html).toContain("Рекорды клуба");
     expect(render("/en/rating").html).toContain("Club records");
