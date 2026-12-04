@@ -50,6 +50,21 @@ export function addDays(iso, days) {
   return isoDate(new Date(year, month - 1, day + days));
 }
 
+/** Today's date in Warsaw as YYYY-MM-DD, whatever the machine's time zone (GitHub runners are on UTC). */
+export function warsawToday(at = new Date()) {
+  // en-CA writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+}
+
+/**
+ * The podium's period: the last `days` days up to yesterday, Warsaw time. The evening sync starts at 23:30 UTC,
+ * already the next day in Warsaw, so "yesterday" must be Warsaw's or the evening's games are left out.
+ */
+export function lastPeriod(at = new Date(), days = 14) {
+  const end = addDays(warsawToday(at), -1);
+  return { start: addDays(end, -(days - 1)), end };
+}
+
 /** MafGame is an Inertia app: each page carries its data as JSON in data-page="…". */
 export function readInertiaProps(html) {
   const encoded = html.match(/data-page="([^"]+)"/)?.[1];

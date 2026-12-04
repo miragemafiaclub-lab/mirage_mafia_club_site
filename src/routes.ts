@@ -2,14 +2,20 @@ import { CLUB_PLAYERS, findPlayer, type ClubPlayer } from "./data/playerDirector
 import { LANGS, type Lang } from "./i18n/lang";
 
 /** Pages that are not the home page or a player profile. */
-export type StaticPageId = "rating" | "tournaments" | "firstTime" | "compare";
+export type StaticPageId = "rating" | "tournaments" | "firstTime" | "compare" | "players";
 
 export const STATIC_PAGES: Record<StaticPageId, string> = {
   rating: "/rating",
   tournaments: "/tournaments",
   firstTime: "/first-time",
   compare: "/compare",
+  players: "/players",
 };
+
+/** The game schedule: it lives on the newcomers page («Первый раз?»). */
+export function scheduleHref(lang: Lang): string {
+  return `${localize(STATIC_PAGES.firstTime, lang)}#schedule`;
+}
 
 export type Route =
   | { page: "home"; lang: Lang; path: "/" }

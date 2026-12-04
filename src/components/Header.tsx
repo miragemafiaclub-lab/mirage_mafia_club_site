@@ -1,24 +1,19 @@
 import { useEffect, useRef, useState, type ComponentProps, type FocusEvent, type MouseEvent } from "react";
 import { Link } from "react-router";
 import logo from "../assets/web/logo-128.webp";
-import { TELEGRAM_URL } from "../data/schedule";
-import { YOUTUBE_URL, videoUrl } from "../data/youtube";
+import { videoUrl } from "../data/youtube";
 import { useYoutube } from "../hooks/useYoutube";
-import { header, type NavId } from "../i18n/header";
+import { header, type NavPage } from "../i18n/header";
 import { LANGS, useLang, useT } from "../i18n/lang";
 import { videos } from "../i18n/videos";
 import { useRoute, useSectionHref } from "../RouteContext";
-import { STATIC_PAGES, localize } from "../routes";
+import { STATIC_PAGES, localize, scheduleHref } from "../routes";
 import "./Header.css";
 
-const INSTAGRAM_URL = "https://instagram.com/mirage_mafia_club";
-const NAV_IDS: NavId[] = ["about", "schedule", "players", "winners", "podium", "contact"];
-/** Separate pages in the menu, each placed right after a home-page section. */
-const PAGE_AFTER: Partial<Record<NavId, "firstTime" | "rating">> = { schedule: "firstTime", players: "rating" };
-/** Sections watched by the scrollspy, in page order. "home" has no nav item: it just clears the highlight. */
-const SPY_IDS = ["home", ...NAV_IDS];
+/** Menu items in order, each a page of its own. Socials and contacts live in the footer. */
+const NAV: NavPage[] = ["firstTime", "players", "rating", "tournaments"];
 /** Must match the burger breakpoint in Header.css. */
-const DESKTOP_QUERY = "(min-width: 1361px)";
+const DESKTOP_QUERY = "(min-width: 1101px)";
 const MENU_ID = "header-menu";
 
 /** A link to a home-page section: a plain anchor on the home page, a router link from other pages. */
@@ -26,39 +21,6 @@ function SectionLink({ section, ...props }: { section: string } & Omit<Component
   const onHome = useRoute().page === "home";
   const href = useSectionHref()(section);
   return onHome ? <a href={href} {...props} /> : <Link to={href} {...props} />;
-}
-
-function InstagramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function TelegramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M21.5 3.5 2.8 10.9c-1.1.44-1.1 1.06-.2 1.34l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.2-.4-1.7-1.2-1.4Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M7.4 13.7 17.6 7l-8.3 8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function YoutubeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" fill="currentColor" />
-    </svg>
-  );
 }
 
 function LangSwitch({ className }: { className: string }) {
@@ -83,32 +45,6 @@ function LangSwitch({ className }: { className: string }) {
   );
 }
 
-function SocialLinks({ className }: { className: string }) {
-  const t = useT(header);
-  const v = useT(videos);
-  const live = useYoutube()?.live ?? null;
-  return (
-    <>
-      <a className={className} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.instagram}>
-        <InstagramIcon />
-      </a>
-      <a className={className} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.telegram}>
-        <TelegramIcon />
-      </a>
-      {/* While a stream is on air the icon links straight to it (the header also shows the "Live" badge). */}
-      <a
-        className={className}
-        href={live ? videoUrl(live.id) : YOUTUBE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={live ? v.liveBadge : t.youtube}
-      >
-        <YoutubeIcon />
-      </a>
-    </>
-  );
-}
-
 /** While a stream is on air: a pulsing orange "Live" badge in the header, on every page and screen size. */
 function LiveBadge() {
   const v = useT(videos);
@@ -122,89 +58,11 @@ function LiveBadge() {
   );
 }
 
-/**
- * The scrollspy's band: from the bottom of the fixed header down to 40% of the viewport. The last section reaching
- * into it is the current one, so a section takes over once its top passes 40% of the screen, and until then the
- * section under the header stays current.
- */
-function spyRootMargin(headerHeight: number) {
-  return `-${Math.round(headerHeight)}px 0px -60% 0px`;
-}
-
-/**
- * Id of the home-page section currently under the header (null on the hero or before any section).
- * Only the home page has these sections: elsewhere the footer (#contact) would light up "Contacts" next to the
- * current page's item, so the spy is off there and nothing is highlighted. `path` keys the result to one page view:
- * a highlight left from an earlier visit is never shown after coming back.
- */
-function useActiveSection(enabled: boolean, path: string) {
-  const [spied, setSpied] = useState<{ path: string; id: string } | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const setActive = (id: string) => setSpied({ path, id });
-    // Sections are siblings of the header, so they exist by the time this effect runs; missing ids are skipped.
-    const find = () => SPY_IDS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
-    let sections = find();
-    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
-
-    const visible = new Set<string>();
-    const pick = () => {
-      // A section can be rendered anew after this effect ran (Schedule swaps its build-time markup for the live
-      // one): the observer would keep watching the detached node, so it is pointed at the new one.
-      if (sections.some((el) => !el.isConnected)) {
-        observer.disconnect();
-        visible.clear();
-        sections = find();
-        sections.forEach((el) => observer.observe(el));
-        return;
-      }
-      // Near the very bottom the last (short) section may never reach the band.
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (atBottom) {
-        setActive(sections[sections.length - 1].id);
-        return;
-      }
-      const current = sections.findLast((el) => visible.has(el.id));
-      if (current) setActive(current.id);
-    };
-
-    const headerHeight = document.querySelector(".header")?.getBoundingClientRect().height ?? 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        pick();
-      },
-      { rootMargin: spyRootMargin(headerHeight) },
-    );
-    sections.forEach((el) => observer.observe(el));
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(pick);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [enabled, path]);
-
-  return enabled && spied?.path === path ? spied.id : null;
-}
-
 export default function Header() {
   const t = useT(header);
   const [menuOpen, setMenuOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const route = useRoute();
-  const active = useActiveSection(route.page === "home", route.path);
 
   // Another page shown without a menu click (browser Back/Forward): the menu must not stay open over it.
   const [menuPath, setMenuPath] = useState(route.path);
@@ -272,29 +130,17 @@ export default function Header() {
   };
 
   const navItems = (onClick?: () => void) =>
-    NAV_IDS.flatMap((id) => {
-      const item = (
-        <li key={id}>
-          <SectionLink section={id} aria-current={active === id ? "true" : undefined} onClick={onClick}>
-            {t.nav[id]}
-          </SectionLink>
-        </li>
-      );
-      const page = PAGE_AFTER[id];
-      if (!page) return [item];
-      return [
-        item,
-        <li key={page}>
-          <Link
-            to={localize(STATIC_PAGES[page], route.lang)}
-            aria-current={route.page === page ? "page" : undefined}
-            onClick={onClick}
-          >
-            {t.pages[page]}
-          </Link>
-        </li>,
-      ];
-    });
+    NAV.map((page) => (
+      <li key={page}>
+        <Link
+          to={localize(STATIC_PAGES[page], route.lang)}
+          aria-current={route.page === page ? "page" : undefined}
+          onClick={onClick}
+        >
+          {t.pages[page]}
+        </Link>
+      </li>
+    ));
 
   return (
     <header ref={headerRef} className={`header${menuOpen ? " is-menu-open" : ""}`} onBlur={onHeaderBlur}>
@@ -312,13 +158,12 @@ export default function Header() {
 
       <div className="header__actions">
         <LiveBadge />
-        <SocialLinks className="header__social" />
         <LangSwitch className="header__lang" />
-        <SectionLink className="header__cta" section="schedule" onClick={closeMenu}>
+        <Link className="header__cta" to={scheduleHref(route.lang)} onClick={closeMenu}>
           <span className="header__cta-full">{t.cta}</span>
           <span className="header__cta-short">{t.ctaShort}</span>
           <span aria-hidden="true">→</span>
-        </SectionLink>
+        </Link>
         <button
           ref={burgerRef}
           type="button"
@@ -337,13 +182,10 @@ export default function Header() {
           <ul className="header__menu-links">{navItems(closeMenu)}</ul>
         </nav>
         <div className="header__menu-footer">
-          <SectionLink className="header__cta header__menu-cta" section="schedule" onClick={closeMenu}>
+          <Link className="header__cta header__menu-cta" to={scheduleHref(route.lang)} onClick={closeMenu}>
             {t.cta} <span aria-hidden="true">→</span>
-          </SectionLink>
+          </Link>
           <div className="header__menu-row">
-            <div className="header__menu-socials">
-              <SocialLinks className="header__social" />
-            </div>
             <LangSwitch className="header__menu-lang" />
           </div>
         </div>

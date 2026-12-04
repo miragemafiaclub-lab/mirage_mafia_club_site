@@ -2,14 +2,12 @@ import { Link } from "react-router";
 import nightPhoto from "../assets/web/about-small-589.webp";
 import { useLang, useT } from "../i18n/lang";
 import { pages } from "../i18n/pages";
-import { useSectionHref } from "../RouteContext";
-import { localize } from "../routes";
+import { localize, scheduleHref } from "../routes";
 import "./not-found.css";
 
 export default function NotFoundPage() {
   const t = useT(pages);
   const { lang } = useLang();
-  const sectionHref = useSectionHref();
   return (
     <section className="page-stub not-found">
       <div className="not-found__text">
@@ -20,7 +18,7 @@ export default function NotFoundPage() {
           <Link className="page__btn page__btn--primary" to={localize("/", lang)}>
             {t.toHome} <span aria-hidden="true">→</span>
           </Link>
-          <Link className="page__btn" to={sectionHref("schedule")}>
+          <Link className="page__btn" to={scheduleHref(lang)}>
             {t.notFound.schedule} <span aria-hidden="true">→</span>
           </Link>
         </div>

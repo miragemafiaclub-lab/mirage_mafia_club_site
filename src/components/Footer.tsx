@@ -31,7 +31,6 @@ export default function Footer() {
         <div className="footer__brand">
           <p className="footer__name">Mirage Mafia Club</p>
           <p className="footer__tagline">{t.tagline}</p>
-          {/* The header has no room for a ninth item between 1361 and 1600px, so the calendar is linked here. */}
           <Link className="footer__link" to={localize(STATIC_PAGES.tournaments, lang)}>
             {t.tournaments} <span aria-hidden="true">→</span>
           </Link>

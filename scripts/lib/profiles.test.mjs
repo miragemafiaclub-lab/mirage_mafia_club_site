@@ -19,6 +19,7 @@ describe("candidatesFrom", () => {
       { id: "5", nick: "Sima", games: 10, member: false },
     ]);
     expect(isPlaceholderGuest("Гость12")).toBe(true);
+    expect(isPlaceholderGuest("Гость 3.1")).toBe(true);
   });
 });
 

@@ -176,6 +176,17 @@
   letter-spacing: var(--ls-caps);
 }
 
+/* The info column is only ~280px wide just above the phone breakpoint (and on 320px phones): a long label
+   ("Сравнить с другим игроком →") wraps onto a second line instead of pushing the page sideways. */
+.player-page__actions .page__btn {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--btn-h);
+  padding-block: var(--space-2);
+  white-space: normal;
+  text-align: center;
+}
+
 .player-page__about {
   margin-top: var(--space-7);
   font-family: var(--font-display);
@@ -233,4 +244,10 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+}
+
+/* A page followed by full-width sections (PageLayout's `after`): those sections bring their own top padding. */
+.page--with-after {
+  min-height: 0;
+  padding-bottom: 0;
 }

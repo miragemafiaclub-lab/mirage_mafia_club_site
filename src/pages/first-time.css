@@ -451,3 +451,11 @@
 .first-time .join__title {
   font-size: var(--fs-h2);
 }
+
+/* The game schedule, the same block the home page used to carry: here it sits inside the page's own column. */
+.first-time__schedule .schedule {
+  padding: 0;
+  border-top: 0;
+  background: none;
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}

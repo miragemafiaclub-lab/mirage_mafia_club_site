@@ -161,13 +161,19 @@ function Card({ card }: { card: PodiumCard }) {
           <span className="podium-event__chip">{t.formats[tournament.format]}</span>
         </span>
       </div>
-      <h3 className="podium-event__title">
+      <h3 className="podium-event__title" lang={textLang(tournament.title)}>
         <a href={tournament.url} target="_blank" rel="noreferrer">
           {tournament.title}
         </a>
       </h3>
       <p className="podium-event__facts">
-        {[tournament.location, counted(tournament.players, t.players, lang)].filter(Boolean).join(" · ")}
+        {tournament.location && (
+          <>
+            <span lang={textLang(tournament.location)}>{tournament.location}</span>
+            {" · "}
+          </>
+        )}
+        {counted(tournament.players, t.players, lang)}
       </p>
       <ol className="podium-event__rows">
         {rows.map((row, index) => (

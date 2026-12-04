@@ -29,7 +29,7 @@ const season = (month: number | null, rows: RatingRow[], mvp: string[] = []): Se
   month,
   year: month === null ? null : 2026,
   games: 0,
-  cutoff: null,
+  cutoff: { percent: 30, games: 1 },
   mvp,
   rows,
   hasHistory: false,
@@ -67,6 +67,15 @@ describe("club records", () => {
       clubRecords(leagues(season(8, [row("1", { games: 1, extraSum: 2, counted: false }), row("2", { games: 10, extraSum: 3 })]))),
     );
     expect(records.extraPerGame).toMatchObject({ value: 0.3, holders: [{ id: "2" }] });
+  });
+
+  it("leaves a month without the too-few-games line (a month just begun) out of extra points per game", () => {
+    // iMafia counts everyone until it draws the line: three lucky games at the start of December are not a record.
+    const december = { ...season(11, [row("1", { games: 3, extraSum: 3.1 })]), cutoff: null };
+    const records = byId(clubRecords(leagues(december, season(10, [row("2", { games: 10, extraSum: 3 })]))));
+    expect(records.extraPerGame).toMatchObject({ value: 0.3, holders: [{ id: "2", month: 10 }] });
+    // The month's totals still count.
+    expect(records.extra).toMatchObject({ value: 3.1, holders: [{ id: "1", month: 11 }] });
   });
 
   it("lists everyone who shares a record", () => {

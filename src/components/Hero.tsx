@@ -4,7 +4,7 @@ import { MIN_PRICE_ZL } from "../data/visit";
 import { useClubNow, useHydrated } from "../hooks/useHydrated";
 import { hero } from "../i18n/hero";
 import { useLang, useT } from "../i18n/lang";
-import { STATIC_PAGES, localize } from "../routes";
+import { STATIC_PAGES, localize, scheduleHref } from "../routes";
 import "./Hero.css";
 import { HERO_IMAGE } from "./heroImage";
 
@@ -83,9 +83,9 @@ export default function Hero() {
         )}
 
         <div className="hero__actions">
-          <a className="hero__btn hero__btn--primary" href="#schedule">
+          <Link className="hero__btn hero__btn--primary" to={scheduleHref(lang)}>
             {t.play} <span aria-hidden="true">→</span>
-          </a>
+          </Link>
           <Link className="hero__btn hero__btn--ghost" to={localize(STATIC_PAGES.firstTime, lang)}>
             {t.firstTime}
           </Link>

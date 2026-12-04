@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import JoinClub from "../components/JoinClub";
+import Schedule from "../components/Schedule";
 import { SIGNUP_URL } from "../data/schedule";
 import {
   EVENING_ORDER,
@@ -14,7 +15,6 @@ import {
 import { firstTime } from "../i18n/firstTime";
 import { useLang, useT } from "../i18n/lang";
 import { schedule } from "../i18n/schedule";
-import { useSectionHref } from "../RouteContext";
 import { STATIC_PAGES, localize } from "../routes";
 import groupPhoto from "../assets/web/about-main-640.webp";
 import { HERO_IMAGE as tableSrc } from "../components/heroImage";
@@ -47,7 +47,6 @@ function useWhen(): (kind: EveningKind) => string | null {
 export default function FirstTimePage() {
   const t = useT(firstTime);
   const { lang } = useLang();
-  const sectionHref = useSectionHref();
   const when = useWhen();
 
   const facts = [
@@ -64,9 +63,9 @@ export default function FirstTimePage() {
           <p className="page__lead">{t.lead}</p>
           <div className="page__actions">
             <SignupLink className="page__btn page__btn--primary" />
-            <Link className="page__btn" to={sectionHref("schedule")}>
-              {t.schedule} <span aria-hidden="true">→</span>
-            </Link>
+            <a className="page__btn" href="#schedule">
+              {t.schedule} <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <dl className="first-time__facts">
             {facts.map((fact) => (
@@ -100,6 +99,10 @@ export default function FirstTimePage() {
           />
         </div>
       </header>
+
+      <div className="first-time__section first-time__schedule">
+        <Schedule />
+      </div>
 
       <div className="first-time__section">
         <JoinClub id="ft-join" />

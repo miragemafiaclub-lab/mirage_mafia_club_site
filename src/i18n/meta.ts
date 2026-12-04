@@ -8,6 +8,7 @@ export const meta: Translations<{
   tournaments: { title: string; description: string };
   firstTime: { title: string; description: string };
   compare: { title: string; description: string };
+  players: { title: string; description: string };
   notFound: { title: string; description: string };
   player: {
     title: (nick: string) => string;
@@ -24,6 +25,10 @@ export const meta: Translations<{
       description:
         "Mirage Mafia Club — клуб спортивной мафии в Варшаве. Открытые игровые вечера по вторникам и пятницам, капитанский стол, день новичка. Ludna 2.",
     },
+    players: {
+      title: "Игроки клуба — Mirage Mafia Club",
+      description: "Члены Mirage Mafia Club: чемпионы клуба (ЧК) и кандидаты (КЧК), их звания, фото и профили со статистикой iMafia.",
+    },
     rating: {
       title: "Рейтинг клуба — Mirage Mafia Club",
       description: "Рейтинг игроков Mirage Mafia Club по лигам и сезонам iMafia: места, баллы и изменения позиций.",
@@ -31,7 +36,7 @@ export const meta: Translations<{
     tournaments: {
       title: "Турниры — Mirage Mafia Club",
       description:
-        "Календарь турниров по спортивной мафии, в которых играют члены Mirage Mafia Club: Европа и онлайн, на три месяца вперёд, по данным iMafia и MafGame.",
+        "Календарь турниров по спортивной мафии, в которых играют члены Mirage Mafia Club: Европа и онлайн, на три месяца вперёд. А ещё призовые места игроков клуба и лучший игрок каждого месяца.",
     },
     firstTime: {
       title: "Первый раз на мафии — Mirage Mafia Club",
@@ -63,6 +68,10 @@ export const meta: Translations<{
       description:
         "Mirage Mafia Club is a sports mafia club in Warsaw. Open game nights on Tuesdays and Fridays, a captains' table and a newcomers' day. Ludna 2.",
     },
+    players: {
+      title: "Club players — Mirage Mafia Club",
+      description: "Mirage Mafia Club members: club champions (ЧК) and candidates (КЧК), their ranks, photos and profiles with iMafia stats.",
+    },
     rating: {
       title: "Club rating — Mirage Mafia Club",
       description: "Mirage Mafia Club player rating by iMafia league and season: places, points and position changes.",
@@ -70,7 +79,7 @@ export const meta: Translations<{
     tournaments: {
       title: "Tournaments — Mirage Mafia Club",
       description:
-        "Calendar of sports mafia tournaments Mirage Mafia Club members are playing: Europe and online, three months ahead, from iMafia and MafGame.",
+        "Calendar of sports mafia tournaments Mirage Mafia Club members are playing: Europe and online, three months ahead. Plus club members' prize places and the best player of every month.",
     },
     firstTime: {
       title: "First time at mafia — Mirage Mafia Club",

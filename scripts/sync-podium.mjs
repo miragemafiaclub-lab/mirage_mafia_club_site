@@ -7,7 +7,7 @@ import {
   fetchText,
   IMAFIA,
   IMAFIA_CLUB_ID,
-  isoDate,
+  lastPeriod,
   MAFGAME,
   MAFGAME_CLUB_ID,
   normalizeNick,
@@ -24,16 +24,8 @@ function isPlace(place) {
   return Number.isInteger(place) && place > 0 && place < 65535;
 }
 
-// The podium covers the last two weeks up to yesterday, so a tournament that ended yesterday shows
-// up the next morning. (It used to wait for a fixed two-week period to close.)
-const PERIOD_DAYS = 14;
-
-function lastPeriod(now) {
-  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-  const start = new Date(yesterday);
-  start.setDate(yesterday.getDate() - (PERIOD_DAYS - 1));
-  return { start: isoDate(start), end: isoDate(yesterday) };
-}
+// The podium covers the last two weeks up to yesterday (Warsaw time: lastPeriod in lib/sources.mjs),
+// so a tournament that ended yesterday shows up the next morning.
 
 async function readRoster() {
   const roster = await readRosterFile();
@@ -91,6 +83,9 @@ async function readImafia(period, roster) {
         return { id: match[1], start: `${year.length === 2 ? `20${year}` : year}-${month}-${day}` };
       },
     );
+    // Past tournaments never run out: an empty first page means the markup changed. Fail rather than
+    // publish a podium without iMafia (the previous file stays).
+    if (page === 1 && items.length === 0) throw new Error("iMafia: no tournaments on the list (markup changed?)");
     listed.push(...items);
     // Multi-day events are listed by their first day, so look a week past the start.
     if (items.length === 0 || items[items.length - 1].start < addDays(period.start, -7)) break;

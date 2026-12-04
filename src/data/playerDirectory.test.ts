@@ -80,5 +80,11 @@ describe("helpers", () => {
     expect(isPlaceholderGuest("Гость")).toBe(true);
     expect(isPlaceholderGuest("Гость1")).toBe(true);
     expect(isPlaceholderGuest("Гостья")).toBe(false);
+    // iMafia also numbers them "Гость 1.1", "Гость 2.1"…: no profile pages for those either.
+    expect(isPlaceholderGuest("Гость 1.1")).toBe(true);
+    expect(isPlaceholderGuest("Гость 2.1")).toBe(true);
+    expect(isPlaceholderGuest("ShotGuest1")).toBe(false);
+    expect(isPlaceholderGuest("Гость Мира")).toBe(false);
+    expect(findPlayer("gost-1-1")).toBeUndefined();
   });
 });

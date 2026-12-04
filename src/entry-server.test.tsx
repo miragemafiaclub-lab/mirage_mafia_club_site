@@ -11,11 +11,19 @@ describe("prerender", () => {
     expect(page.lang).toBe(path.startsWith("/en") ? "en" : "ru");
   });
 
-  it("puts the real content into the home page HTML", () => {
-    const { html } = render("/");
-    expect(html).toContain('id="schedule"');
-    expect(html).toContain('id="players"');
-    expect(html).toContain("players-card");
+  it("puts the real content into the HTML: the club on home, the schedule for newcomers, the members on /players", () => {
+    expect(render("/").html).toContain('id="about"');
+    expect(render("/first-time").html).toContain('id="schedule"');
+    const players = render("/players").html;
+    expect(players).toContain('id="players"');
+    expect(players).toContain("players-card");
+    expect(players).toContain('<h1 class="players__title"');
+    expect(render("/en/players").noindex).toBe(false);
+  });
+
+  it("ships no page data with the home page: nothing on it reads any (the month's top block is hidden)", () => {
+    expect(render("/").pageData).toBe(null);
+    expect(render("/en").pageData).toBe(null);
   });
 
   it("shows the club records under the rating, in both languages", () => {
@@ -57,11 +65,12 @@ describe("prerender", () => {
     expect(ru).toContain('class="closing-cta"');
     expect(ru).toContain("Записаться через бот");
     expect(ru).toContain("от 50 zł");
-    expect(ru).toContain("Записаться в Telegram");
-    expect(ru).toContain("оплата в боте");
-    expect(ru).toContain("Впервые? Приходите в воскресенье на День новичка");
     expect(ru).toContain("Командная игра на логику и блеф");
     expect(render("/en").html).toContain("from 50 zł");
+    const guide = render("/first-time").html;
+    expect(guide).toContain("Впервые? Приходите в воскресенье на День новичка");
+    expect(guide).toContain("Записаться в Telegram");
+    expect(guide).toContain("оплата в боте");
     // Home only: the guide page has its own call to action.
     expect(render("/first-time").html).not.toContain('class="closing-cta"');
   });

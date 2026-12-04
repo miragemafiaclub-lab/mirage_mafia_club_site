@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { assignYears, monthOf, parseLeagues, parseMembers, parseMvp, parseProfile, parseProfileStats, parseRatingTable, stripTags } from "./imafia.mjs";
+import { newWinners } from "./rating.mjs";
 
 const parseRatingRows = (html) => parseRatingTable(html).rows;
 
@@ -84,6 +85,11 @@ describe("other parsers", () => {
     expect(new Set(members.map((m) => m.id)).size).toBe(members.length);
   });
 
+  it("fails instead of returning no members when the member list is gone", () => {
+    expect(() => parseMembers(club.replace('id="club-members"', 'id="renamed"'))).toThrow(/no club members/);
+    expect(() => parseMembers(club.replaceAll("players__cards-item-content-name", "x"))).toThrow(/no club members/);
+  });
+
   it("reads avatar and rank from a profile", () => {
     const profile = parseProfile(fixture("profile.html"));
     expect(profile.photoPath).toMatch(/^\/uploads\/users\/middle\//);
@@ -111,6 +117,21 @@ describe("assignYears", () => {
 
   it("starts last year when the newest month is still ahead in the calendar", () => {
     expect(assignYears([m(11)], new Date(2027, 0, 5))[0].year).toBe(2026);
+  });
+
+  // The evening sync runs at 23:30 UTC, already the 1st in Warsaw, when iMafia may have opened the new month.
+  it("reads a season one month ahead as next month, not as last year", () => {
+    const lateNovember = new Date(2026, 10, 30, 23, 40);
+    expect(assignYears([m(11), m(10), m(9)], lateNovember).map((s) => s.year)).toEqual([2026, 2026, 2026]);
+    const newYearsEve = new Date(2026, 11, 31, 23, 40);
+    expect(assignYears([m(0), m(11), m(10)], newYearsEve).map((s) => s.year)).toEqual([2027, 2026, 2026]);
+  });
+
+  it("records no winner for a season opened ahead of time", () => {
+    const now = new Date(2026, 10, 30, 23, 40);
+    const s = (month, id) => ({ id, name: "", month, rows: [[1, id]], nicks: { [id]: id } });
+    const seasons = assignYears([s(11, "758"), s(10, "746"), s(9, "678")], now);
+    expect(newWinners(seasons, { "2026-10": {} }, now)).toEqual([]);
   });
 });
 
