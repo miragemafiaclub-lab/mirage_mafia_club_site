@@ -199,3 +199,25 @@ main:focus {
   --no-photo-size: 44%;
   opacity: 0.55;
 }
+
+/* A player's iMafia title (components/RankTitle.tsx): Immortal and Legendary get their gem and its colour. */
+.rank-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rank-title__gem {
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.rank-title.rank-title--immortal {
+  color: #ff5a64;
+}
+
+.rank-title.rank-title--legendary {
+  color: #5fd3f5;
+}

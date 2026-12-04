@@ -16,6 +16,7 @@ import { podiumText, type Forms } from "../i18n/podium";
 import { ruPlural } from "../i18n/plural";
 import { textLang } from "../i18n/translit";
 import { localize } from "../routes";
+import { useInView } from "../hooks/useInView";
 import NoPhoto from "./NoPhoto";
 import "./Podium.css";
 
@@ -62,7 +63,45 @@ function Avatar({ row }: { row: PodiumRow }) {
   );
 }
 
-function Row({ row }: { row: PodiumRow }) {
+/** Facet tones per medal, light to dark: a cut gem like the iMafia rank gems, in gold, silver or bronze. */
+const GEM_TONES: Record<number, [string, string, string, string]> = {
+  1: ["#f8dc86", "#e3b447", "#b5832a", "#7a5512"],
+  2: ["#f3f5f8", "#cdd2d9", "#979da6", "#646a73"],
+  3: ["#f3b98d", "#cd8550", "#975a2d", "#6a3a1a"],
+};
+
+/** Octagon points around (24, 24). */
+function ring(r: number) {
+  return Array.from({ length: 8 }, (_, i) => {
+    const a = ((i * 45 - 112.5) * Math.PI) / 180;
+    return [24 + r * Math.cos(a), 24 + r * Math.sin(a)] as const;
+  });
+}
+const OUTER = ring(23);
+const TABLE = ring(13);
+const pts = (list: readonly (readonly [number, number])[]) => list.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+// Facets lit from the top left: the upper-left ones lightest, the lower-right ones darkest.
+const FACET_TONE = [1, 0, 0, 1, 2, 3, 3, 2];
+
+function Gem({ place }: { place: number }) {
+  const tones = GEM_TONES[place] ?? GEM_TONES[3];
+  return (
+    <svg className="podium-gem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <polygon points={pts(OUTER)} fill={tones[3]} />
+      {OUTER.map((p, i) => {
+        const q = OUTER[(i + 1) % 8];
+        return <polygon key={i} points={pts([p, q, TABLE[(i + 1) % 8], TABLE[i]])} fill={tones[FACET_TONE[i]]} />;
+      })}
+      <polygon points={pts(TABLE)} fill={tones[1]} />
+      <polygon points={pts([TABLE[7], TABLE[0], TABLE[1], [24, 24]])} fill={tones[0]} opacity="0.55" />
+      <text x="24" y="30.5" textAnchor="middle" className="podium-gem__num" fill={tones[3]}>
+        {place}
+      </text>
+    </svg>
+  );
+}
+
+function Row({ row, index }: { row: PodiumRow; index: number }) {
   const { lang } = useLang();
   const t = podiumText[lang];
   const id = imafiaIdFrom(row.profileUrl);
@@ -76,9 +115,9 @@ function Row({ row }: { row: PodiumRow }) {
   const team = row.team && (row.personal ? t.teamAlso(row.team.name, row.team.place) : t.teamOnly(row.team.name));
 
   return (
-    <li className="podium-row">
+    <li className="podium-row" style={{ ["--i" as string]: index }}>
       <span className={`podium-row__medal podium-row__medal--${row.medal}`}>
-        <span aria-hidden="true">{row.medal}</span>
+        <Gem place={row.medal} />
         <span className="visually-hidden">{t.placeLabel(row.medal)}:</span>
       </span>
       <Avatar row={row} />
@@ -108,9 +147,11 @@ function Card({ card }: { card: PodiumCard }) {
   const t = podiumText[lang];
   const { tournament, rows } = card;
   const home = isHome(tournament.location);
+  // The medals pop in one after another the first time the card is on screen (in the carousel too).
+  const [ref, inView] = useInView<HTMLElement>(0.4);
 
   return (
-    <article className={`podium-event${home ? " is-home" : ""}`}>
+    <article ref={ref} className={`podium-event${home ? " is-home" : ""}${inView ? " is-in" : ""}`}>
       <div className="podium-event__top">
         <time className="podium-event__date" dateTime={tournament.end}>
           {formatRange(tournament.start, tournament.end, t.monthsAfterDay)}
@@ -129,8 +170,8 @@ function Card({ card }: { card: PodiumCard }) {
         {[tournament.location, counted(tournament.players, t.players, lang)].filter(Boolean).join(" · ")}
       </p>
       <ol className="podium-event__rows">
-        {rows.map((row) => (
-          <Row row={row} key={`${row.nick}-${row.medal}`} />
+        {rows.map((row, index) => (
+          <Row row={row} index={index} key={`${row.nick}-${row.medal}`} />
         ))}
       </ol>
     </article>
