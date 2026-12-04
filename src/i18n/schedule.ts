@@ -59,6 +59,22 @@ const RU_MONTHS_GENITIVE = [
 // For a week that spans two months: the full names do not fit the week switcher.
 const RU_MONTHS_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 
+const UK_MONTHS_GENITIVE = [
+  "січня",
+  "лютого",
+  "березня",
+  "квітня",
+  "травня",
+  "червня",
+  "липня",
+  "серпня",
+  "вересня",
+  "жовтня",
+  "листопада",
+  "грудня",
+];
+const UK_MONTHS_SHORT = ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"];
+
 const EN_MONTHS = [
   "January",
   "February",
@@ -76,6 +92,7 @@ const EN_MONTHS = [
 const EN_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const ruFullDate = (date: Date) => `${date.getDate()} ${RU_MONTHS_GENITIVE[date.getMonth()]}`;
+const ukFullDate = (date: Date) => `${date.getDate()} ${UK_MONTHS_GENITIVE[date.getMonth()]}`;
 const enFullDate = (date: Date) => `${EN_MONTHS[date.getMonth()]} ${date.getDate()}`;
 
 export const schedule: Translations<ScheduleStrings> = {
@@ -116,6 +133,44 @@ export const schedule: Translations<ScheduleStrings> = {
       first.getMonth() === last.getMonth()
         ? `${first.getDate()} – ${ruFullDate(last)}`
         : `${first.getDate()} ${RU_MONTHS_SHORT[first.getMonth()]} – ${last.getDate()} ${RU_MONTHS_SHORT[last.getMonth()]}`,
+  },
+  uk: {
+    eyebrow: "Розклад",
+    title: "Найближча гра",
+    subtitle: "Обери день і запишися на гру",
+    daysShort: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
+    daysFull: ["Понеділок", "Вівторок", "Середа", "Четвер", "П’ятниця", "Субота", "Неділя"],
+    events: {
+      open: "Відкритий ігровий вечір",
+      captains: "Капітанський стіл",
+      newcomers: "День новачка",
+    },
+    today: "Сьогодні",
+    tomorrow: "Завтра",
+    timeTba: "Час в анонсі",
+    place: "Ludna 2, 5 поверх, Варшава",
+    timeTbaShort: "анонс",
+    usually: (time) => time,
+    exactTime: "Точний час у Telegram",
+    noGame: "Гри немає",
+    selectedGame: "Обрана гра",
+    weekGroup: "Розклад на тиждень",
+    prevWeek: "Попередній тиждень",
+    nextWeek: "Наступний тиждень",
+    signup: "Записатися в Telegram",
+    signupLabel: "Записатися в Telegram через бот клубу (відкриється в новій вкладці)",
+    price: (zl) => `${zl} zł · оплата в боті`,
+    firstTimeLink: "Уперше? Як усе відбувається",
+    newcomersHint: "Уперше? Приходьте в неділю на «День новачка»",
+    inviteOnlyText: "Стіл за запрошенням",
+    nearestOpen: (day, date) => `Найближчий відкритий вечір: ${day.toLowerCase()}, ${date}`,
+    photoAlt: "Гравець у масці за столом Mirage під час нічної фази",
+    caption: ["Ті самі люди.", "Різні ролі.", "Завжди в гарному настрої."],
+    fullDate: ukFullDate,
+    weekRange: (first, last) =>
+      first.getMonth() === last.getMonth()
+        ? `${first.getDate()} – ${ukFullDate(last)}`
+        : `${first.getDate()} ${UK_MONTHS_SHORT[first.getMonth()]} – ${last.getDate()} ${UK_MONTHS_SHORT[last.getMonth()]}`,
   },
   en: {
     eyebrow: "Schedule",

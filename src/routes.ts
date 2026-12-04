@@ -1,5 +1,5 @@
 import { CLUB_PLAYERS, findPlayer, type ClubPlayer } from "./data/playerDirectory";
-import { LANGS, type Lang } from "./i18n/lang";
+import { LANG_PREFIX, LANGS, type Lang } from "./i18n/lang";
 
 /** Pages that are not the home page or a player profile. */
 export type StaticPageId = "rating" | "tournaments" | "firstTime" | "compare" | "players" | "hallOfFame";
@@ -24,17 +24,25 @@ export type Route =
   | { page: "player"; lang: Lang; path: string; player: ClubPlayer }
   | { page: "notFound"; lang: Lang; path: string };
 
-/** Russian lives at the plain path, English under /en: ("/rating", "en") → "/en/rating", ("/", "en") → "/en". */
+/**
+ * Russian lives at the plain path, Ukrainian under /ua, English under /en:
+ * ("/rating", "en") → "/en/rating", ("/", "uk") → "/ua".
+ */
 export function localize(path: string, lang: Lang): string {
-  if (lang === "ru") return path;
-  return path === "/" ? "/en" : `/en${path}`;
+  const prefix = LANG_PREFIX[lang];
+  if (!prefix) return path;
+  return path === "/" ? `/${prefix}` : `/${prefix}${path}`;
 }
 
 /** "/en/rating/" → { lang: "en", path: "/rating" }. Trailing slashes and repeated slashes are ignored. */
 export function splitLang(pathname: string): { lang: Lang; path: string } {
   const clean = `/${pathname.split("/").filter(Boolean).join("/")}`;
-  const match = clean.match(/^\/en(\/.*)?$/);
-  if (match) return { lang: "en", path: match[1] ?? "/" };
+  for (const lang of LANGS) {
+    const prefix = LANG_PREFIX[lang];
+    if (!prefix) continue;
+    const match = clean.match(new RegExp(`^/${prefix}(/.*)?$`));
+    if (match) return { lang, path: match[1] ?? "/" };
+  }
   return { lang: "ru", path: clean };
 }
 
@@ -55,7 +63,7 @@ export function resolveRoute(pathname: string): Route {
   return { page: "notFound", lang, path };
 }
 
-/** Every address that gets its own prerendered HTML file, in both languages. */
+/** Every address that gets its own prerendered HTML file, in every language. */
 export function prerenderPaths(): string[] {
   const paths = ["/", ...Object.values(STATIC_PAGES), ...CLUB_PLAYERS.map((player) => `/players/${player.slug}`)];
   return LANGS.flatMap((lang) => paths.map((path) => localize(path, lang)));

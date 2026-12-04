@@ -1,6 +1,7 @@
 import type { Translations } from "./lang";
 
 const RU_MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const UK_MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Day and month in Warsaw time, so the prerender and every visitor agree. */
@@ -53,6 +54,26 @@ export const videos: Translations<{
     watchLabel: (title) => `${title} — смотреть на YouTube (откроется в новой вкладке)`,
     liveBadge: "Сейчас в эфире на YouTube (откроется в новой вкладке)",
     liveShort: "В эфире",
+  },
+  uk: {
+    eyebrow: "YouTube",
+    title: "Дивіться наші ігри",
+    lead: "Трансляції та записи ігор клубу: ще до першого візиту можна подивитися, як грають досвідчені гравці.",
+    channel: "Усі відео на YouTube",
+    channelLabel: "YouTube-канал клубу (відкриється в новій вкладці)",
+    live: "Зараз в ефірі",
+    liveWatch: "Дивитися трансляцію",
+    upcoming: (iso) => {
+      const d = warsawParts(iso);
+      return `Трансляція ${d.day} ${UK_MONTHS[d.month]} о ${d.time}`;
+    },
+    date: (iso) => {
+      const d = warsawParts(iso);
+      return `${d.day} ${UK_MONTHS[d.month]} ${d.year}`;
+    },
+    watchLabel: (title) => `${title} — дивитися на YouTube (відкриється в новій вкладці)`,
+    liveBadge: "Зараз в ефірі на YouTube (відкриється в новій вкладці)",
+    liveShort: "В ефірі",
   },
   en: {
     eyebrow: "YouTube",

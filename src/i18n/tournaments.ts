@@ -15,6 +15,20 @@ const COUNTRIES_RU: Record<string, string> = {
   "United Kingdom": "Великобритания", "United States": "США",
 };
 
+/** The same country names → Ukrainian. Others are shown as written. */
+const COUNTRIES_UK: Record<string, string> = {
+  Albania: "Албанія", Austria: "Австрія", Belgium: "Бельгія", "Bosnia and Herzegovina": "Боснія і Герцеговина",
+  Bulgaria: "Болгарія", Croatia: "Хорватія", Cyprus: "Кіпр", "Czech Republic": "Чехія", Denmark: "Данія",
+  Egypt: "Єгипет", Estonia: "Естонія", Finland: "Фінляндія", France: "Франція", Georgia: "Грузія",
+  Germany: "Німеччина", Greece: "Греція", Hungary: "Угорщина", Iceland: "Ісландія", Ireland: "Ірландія",
+  Israel: "Ізраїль", Italy: "Італія", Latvia: "Латвія", Lithuania: "Литва", Luxembourg: "Люксембург",
+  Malta: "Мальта", "Republic of Moldova": "Молдова", Montenegro: "Чорногорія", Netherlands: "Нідерланди",
+  "North Macedonia": "Північна Македонія", Norway: "Норвегія", Poland: "Польща", Portugal: "Португалія",
+  Romania: "Румунія", Serbia: "Сербія", Slovakia: "Словаччина", Slovenia: "Словенія", Spain: "Іспанія",
+  Sweden: "Швеція", Switzerland: "Швейцарія", "Republic of Türkiye": "Туреччина", Ukraine: "Україна",
+  "United Kingdom": "Велика Британія", "United States": "США",
+};
+
 /** MafGame's official long names, shortened for English readers. */
 const COUNTRIES_EN: Record<string, string> = { "Republic of Moldova": "Moldova", "Republic of Türkiye": "Türkiye" };
 
@@ -69,6 +83,34 @@ export const tournaments: Translations<{
     mafgameList: "Турниры на MafGame",
     newTab: "(откроется в новой вкладке)",
     ratingLink: "Турниры клуба",
+  },
+  uk: {
+    eyebrow: "Календар",
+    title: "Турніри",
+    lead: "Найближчі турніри, на які заявлені члени клубу Mirage. На три місяці вперед, за даними iMafia та MafGame.",
+    filtersLabel: "Які турніри показати",
+    filters: { europe: "Європа", online: "Онлайн", all: "Усі" },
+    listLabel: (filter) => `Турніри: ${filter}`,
+    online: "Онлайн",
+    placeUnknown: "Місце уточнюється",
+    country: (name) => COUNTRIES_UK[name] ?? name,
+    players: "Грають від клубу",
+    applied: "заявка",
+    appliedTitle: "Заявку подано, організатор ще не підтвердив",
+    openOn: (source) => `На ${source}`,
+    openOnLabel: (title, source) => `${title} на ${source} (відкриється в новій вкладці)`,
+    updated: (date) => `Оновлено ${date}`,
+    note: "Список збирається раз на день зі сторінок учасників на iMafia та MafGame. Дати — як в організаторів.",
+    empty: {
+      europe: "Найближчі три місяці членів клубу немає в списках офлайн-турнірів у Європі.",
+      online: "Найближчі три місяці членів клубу немає в списках онлайн-турнірів.",
+      all: "Найближчі три місяці членів клубу немає в списках турнірів.",
+    },
+    emptyHint: "Усі турніри — на iMafia та MafGame:",
+    imafiaList: "Турніри на iMafia",
+    mafgameList: "Турніри на MafGame",
+    newTab: "(відкриється в новій вкладці)",
+    ratingLink: "Турніри клубу",
   },
   en: {
     eyebrow: "Calendar",

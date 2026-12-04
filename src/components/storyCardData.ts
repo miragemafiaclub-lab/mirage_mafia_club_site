@@ -22,7 +22,7 @@ function championTitles(finals: string[], lang: Lang): string {
     const year = name.match(/\d{4}/)?.[0] ?? "";
     byRegion.set(region, [...(byRegion.get(region) ?? []), year]);
   }
-  const base = lang === "ru" ? "iMafia" : "iMafia Final";
+  const base = lang === "en" ? "iMafia Final" : "iMafia";
   return [...byRegion].map(([region, years]) => [base, region, years.join(", ")].filter(Boolean).join(" ")).join(" · ");
 }
 

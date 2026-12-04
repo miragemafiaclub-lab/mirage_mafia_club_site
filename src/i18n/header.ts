@@ -1,4 +1,4 @@
-import type { Translations } from "./lang";
+import type { Lang, Translations } from "./lang";
 
 export type NavPage = "firstTime" | "players" | "rating" | "tournaments" | "hallOfFame";
 
@@ -15,7 +15,7 @@ export const header: Translations<{
   menuClose: string;
   menuLabel: string;
   langLabel: string;
-  langNames: { ru: string; en: string };
+  langNames: Record<Lang, string>;
   instagram: string;
   telegram: string;
   youtube: string;
@@ -32,10 +32,27 @@ export const header: Translations<{
     menuClose: "Закрыть меню",
     menuLabel: "Меню",
     langLabel: "Язык сайта",
-    langNames: { ru: "Русский", en: "English" },
+    langNames: { ru: "Русский", uk: "Українська", en: "English" },
     instagram: "Instagram клуба (откроется в новой вкладке)",
     telegram: "Telegram клуба (откроется в новой вкладке)",
     youtube: "YouTube клуба (откроется в новой вкладке)",
+  },
+  uk: {
+    skip: "До змісту",
+    homeLabel: "Mirage Mafia Club — на головну",
+    logoAlt: "Логотип Mirage Mafia Club",
+    navLabel: "Головне меню",
+    pages: { firstTime: "Новачкам", players: "Члени клубу", rating: "Рейтинг", tournaments: "Турніри", hallOfFame: "Зала слави" },
+    cta: "Записатися на гру",
+    ctaShort: "Записатися",
+    menuOpen: "Відкрити меню",
+    menuClose: "Закрити меню",
+    menuLabel: "Меню",
+    langLabel: "Мова сайту",
+    langNames: { ru: "Русский", uk: "Українська", en: "English" },
+    instagram: "Instagram клубу (відкриється в новій вкладці)",
+    telegram: "Telegram клубу (відкриється в новій вкладці)",
+    youtube: "YouTube клубу (відкриється в новій вкладці)",
   },
   en: {
     skip: "Skip to content",
@@ -49,7 +66,7 @@ export const header: Translations<{
     menuClose: "Close menu",
     menuLabel: "Menu",
     langLabel: "Site language",
-    langNames: { ru: "Русский", en: "English" },
+    langNames: { ru: "Русский", uk: "Українська", en: "English" },
     instagram: "Club Instagram (opens in a new tab)",
     telegram: "Club Telegram (opens in a new tab)",
     youtube: "Club YouTube (opens in a new tab)",

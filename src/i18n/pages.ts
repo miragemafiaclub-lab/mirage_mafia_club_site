@@ -31,6 +31,25 @@ export const pages: Translations<{
       photoAlt: (nick) => `${nick}, игрок Mirage Mafia Club`,
     },
   },
+  uk: {
+    toHome: "На головну",
+    notFound: {
+      eyebrow: "404",
+      title: "Цієї сторінки немає за столом",
+      text: "Схоже, її виставили на голосування. Поверніться на головну або зазирніть у розклад.",
+      schedule: "Розклад",
+      photoAlt: "Гравець у масці за столом Mirage: у мафії вночі місто спить",
+      caption: "Місто засинає…",
+    },
+    player: {
+      back: "Усі гравці",
+      joined: "У клубі з",
+      about: "Про себе",
+      guest: "Гравець рейтингу клубу",
+      imafia: "Профіль на iMafia",
+      photoAlt: (nick) => `${nick}, гравець Mirage Mafia Club`,
+    },
+  },
   en: {
     toHome: "Home",
     notFound: {

@@ -12,7 +12,7 @@ import {
   type Nomination,
 } from "../data/hallOfFame";
 import { playerTitle } from "../data/players";
-import { useLang, useT, type Lang } from "../i18n/lang";
+import { LOCALE, useLang, useT, type Lang } from "../i18n/lang";
 import { hallOfFame as dict } from "../i18n/hallOfFame";
 import { displayName, textLang } from "../i18n/translit";
 import { localize } from "../routes";
@@ -24,7 +24,7 @@ type Dict = (typeof dict)["ru"];
 const LIST_PREVIEW = 6;
 
 const format = (n: number, lang: Lang, digits = 0) =>
-  n.toLocaleString(lang === "ru" ? "ru-RU" : "en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  n.toLocaleString(LOCALE[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 function Crown() {
   return (

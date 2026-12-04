@@ -46,6 +46,33 @@ export const players: Translations<{
     back: "Назад",
     footerCity: "Варшава · с 2023 года",
   },
+  uk: {
+    eyebrow: "Гравці",
+    tabsLabel: "Склад клубу",
+    groups: {
+      chk: {
+        shortTitle: "ЧК",
+        title: "Члени Клубу",
+        subtitle: "Основний склад клубу",
+        description:
+          "Ядро Mirage: досвідчені гравці, які представляють клуб на турнірах і роблять головний внесок у його життя.",
+      },
+      kchk: {
+        shortTitle: "КЧК",
+        title: "Кандидати в Члени Клубу",
+        subtitle: "Розширений склад клубу",
+        description:
+          "Активні гравці клубу, які створюють атмосферу, розвиваються та роблять вагомий внесок у життя Mirage.",
+      },
+    },
+    ctaLabel: "Усі члени клубу",
+    joined: "У клубі з",
+    prevPlayers: "Попередні гравці",
+    nextPlayers: "Наступні гравці",
+    about: "Про себе",
+    back: "Назад",
+    footerCity: "Варшава · з 2023 року",
+  },
   en: {
     eyebrow: "Players",
     tabsLabel: "Club roster",

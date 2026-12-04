@@ -5,7 +5,7 @@ import { TELEGRAM_URL } from "../data/schedule";
 import { YOUTUBE_URL, videoUrl } from "../data/youtube";
 import { useYoutube } from "../hooks/useYoutube";
 import { header, type NavPage } from "../i18n/header";
-import { LANGS, useLang, useT } from "../i18n/lang";
+import { LANG_LABEL, LANGS, useLang, useT } from "../i18n/lang";
 import { videos } from "../i18n/videos";
 import { useRoute, useSectionHref } from "../RouteContext";
 import { STATIC_PAGES, localize, scheduleHref } from "../routes";
@@ -70,10 +70,10 @@ function LangSwitch({ className }: { className: string }) {
           className="lang-switch__btn"
           lang={code}
           aria-pressed={lang === code}
-          aria-label={`${code.toUpperCase()}, ${t.langNames[code]}`}
+          aria-label={`${LANG_LABEL[code]}, ${t.langNames[code]}`}
           onClick={() => setLang(code)}
         >
-          {code.toUpperCase()}
+          {LANG_LABEL[code]}
         </button>
       ))}
     </div>

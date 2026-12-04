@@ -1,6 +1,7 @@
 import { playerTitle } from "./data/players";
 import { meta as dict } from "./i18n/meta";
 import { displayName } from "./i18n/translit";
+import { LANGS, type Lang } from "./i18n/lang";
 import { localize, type Route } from "./routes";
 import { absoluteUrl } from "./site";
 
@@ -16,28 +17,27 @@ export type PageMeta = {
   title: string;
   description: string;
   canonical: string;
-  alternates: { ru: string; en: string };
+  alternates: Record<Lang, string>;
   image: string;
   imageAlt: string;
   imageSize?: { width: string; height: string };
   type: "website" | "profile";
   locale: string;
-  altLocale: string;
+  altLocales: string[];
   noindex: boolean;
 };
 
 export function pageMeta(route: Route): PageMeta {
   const t = dict[route.lang];
-  const other = route.lang === "ru" ? "en" : "ru";
   const base = {
     canonical: absoluteUrl(localize(route.path, route.lang)),
-    alternates: { ru: absoluteUrl(localize(route.path, "ru")), en: absoluteUrl(localize(route.path, "en")) },
+    alternates: Object.fromEntries(LANGS.map((lang) => [lang, absoluteUrl(localize(route.path, lang))])) as Record<Lang, string>,
     image: absoluteUrl(DEFAULT_IMAGE.url),
     imageAlt: t.defaultImageAlt,
     imageSize: { width: DEFAULT_IMAGE.width, height: DEFAULT_IMAGE.height },
     type: "website" as const,
     locale: t.locale,
-    altLocale: dict[other].locale,
+    altLocales: LANGS.filter((lang) => lang !== route.lang).map((lang) => dict[lang].locale),
     noindex: NO_INDEX.has(route.page) || route.page === "notFound",
   };
 
@@ -81,8 +81,7 @@ export function headTags(m: PageMeta): HeadTag[] {
     { tag: "title", text: m.title },
     meta("name", "description", m.description),
     { tag: "link", attrs: { rel: "canonical", href: m.canonical } },
-    { tag: "link", attrs: { rel: "alternate", hreflang: "ru", href: m.alternates.ru } },
-    { tag: "link", attrs: { rel: "alternate", hreflang: "en", href: m.alternates.en } },
+    ...LANGS.map((lang): HeadTag => ({ tag: "link", attrs: { rel: "alternate", hreflang: lang, href: m.alternates[lang] } })),
     { tag: "link", attrs: { rel: "alternate", hreflang: "x-default", href: m.alternates.ru } },
     meta("property", "og:type", m.type),
     meta("property", "og:site_name", "Mirage Mafia Club"),
@@ -90,7 +89,7 @@ export function headTags(m: PageMeta): HeadTag[] {
     meta("property", "og:title", m.title),
     meta("property", "og:description", m.description),
     meta("property", "og:locale", m.locale),
-    meta("property", "og:locale:alternate", m.altLocale),
+    ...m.altLocales.map((locale) => meta("property", "og:locale:alternate", locale)),
     meta("property", "og:image", m.image),
     meta("property", "og:image:alt", m.imageAlt),
     meta("name", "twitter:card", "summary_large_image"),

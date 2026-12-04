@@ -17,7 +17,11 @@ describe("page meta", () => {
   it("uses full addresses built from the one site setting", () => {
     const m = metaFor("/en/players/walle");
     expect(m.canonical).toBe(`${SITE_URL}/en/players/walle`);
-    expect(m.alternates).toEqual({ ru: `${SITE_URL}/players/walle`, en: `${SITE_URL}/en/players/walle` });
+    expect(m.alternates).toEqual({
+      ru: `${SITE_URL}/players/walle`,
+      uk: `${SITE_URL}/ua/players/walle`,
+      en: `${SITE_URL}/en/players/walle`,
+    });
     expect(m.image.startsWith(SITE_URL)).toBe(true);
   });
 

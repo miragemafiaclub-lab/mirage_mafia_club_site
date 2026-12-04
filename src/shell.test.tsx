@@ -56,6 +56,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   act(() => root.unmount());
   container.remove();
   document.body.style.overflow = "";
@@ -98,6 +99,19 @@ describe("old links to sections that left the home page", () => {
     localStorage.setItem("mmc-lang", "en");
     mount(["/#podium"]);
     expect(current).toBe("/en/tournaments#podium");
+  });
+
+  it("opens the Ukrainian home page for a first visit from a Ukrainian browser", () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["uk-UA", "ru"]);
+    mount(["/"]);
+    expect(current).toBe("/ua");
+  });
+
+  it("keeps a saved choice over the browser's language", () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["uk-UA", "ru"]);
+    localStorage.setItem("mmc-lang", "ru");
+    mount(["/"]);
+    expect(current).toBe("/");
   });
 
   it("leaves links to sections still on the home page alone", () => {
