@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "tournaments": [
-    {
-      "id": "imafia-1458",
-      "source": "iMafia",
-      "title": "IMafia Pro League Online 2026",
-      "url": "https://imafia.org/tournament/1458",
-      "start": "2026-12-01",
-      "end": "2026-12-03",
-      "city": "",
-      "country": null,
-      "kind": "online",
-      "players": [
-        {
-          "nick": "Космічна",
-          "imafiaId": "1233",
-          "status": "confirmed"
-        },
-        {
-          "nick": "filister",
-          "imafiaId": "2330",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "imafia-1894",
       "source": "iMafia",
@@ -89,6 +66,59 @@
       ]
     },
     {
+      "id": "imafia-2036",
+      "source": "iMafia",
+      "title": "Церемония - Mirage Mafia Club",
+      "url": "https://imafia.org/tournament/2036",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "city": "Белорусский хаб",
+      "country": null,
+      "kind": "other",
+      "players": [
+        {
+          "nick": "Комар",
+          "imafiaId": "90",
+          "status": "confirmed"
+        },
+        {
+          "nick": "кусок",
+          "imafiaId": "986",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Певица",
+          "imafiaId": "2404",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Hel",
+          "imafiaId": "3661",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Kamille",
+          "imafiaId": "908",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Vadimskii",
+          "imafiaId": "82",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Vanish",
+          "imafiaId": "143",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Walle",
+          "imafiaId": "63",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "mafgame-671",
       "source": "MafGame",
       "title": "Four Seasons. Cyprus Open 26: Winter",
@@ -102,12 +132,12 @@
         {
           "nick": "Сью⚡️",
           "imafiaId": "3620",
-          "status": "applied"
+          "status": "confirmed"
         },
         {
           "nick": "aptah",
           "imafiaId": "3265",
-          "status": "applied"
+          "status": "confirmed"
         }
       ]
     },
