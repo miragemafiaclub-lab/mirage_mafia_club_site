@@ -16,9 +16,12 @@ export function orderLeagues(leagues: League[]): League[] {
   return leagues.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(({ l }) => l);
 }
 
+/** Whether the rating page has a tab for this league (only the month and the annual rating). */
+export const isOnRatingPage = (leagueName: string) => leagueName === MONTH_LEAGUE || DEFAULT_LEAGUE_NAME.test(leagueName);
+
 /** The rating page shows only the month and the annual rating; the other iMafia leagues are left out. */
 export function ratingPageLeagues(leagues: League[]): League[] {
-  return orderLeagues(leagues.filter((l) => l.name === MONTH_LEAGUE || DEFAULT_LEAGUE_NAME.test(l.name)));
+  return orderLeagues(leagues.filter((l) => isOnRatingPage(l.name)));
 }
 
 /** The club's annual table, if it has one. */
