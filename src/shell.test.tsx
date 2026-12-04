@@ -80,8 +80,9 @@ describe("language switch", () => {
 describe("old links to sections that left the home page", () => {
   it.each([
     ["/#podium", "/tournaments#podium"],
-    ["/#winners", "/tournaments#winners"],
-    ["/en#winners", "/en/tournaments#winners"],
+    ["/#winners", "/rating#winners"],
+    ["/#videos", "/rating#videos"],
+    ["/en#winners", "/en/rating#winners"],
     ["/#schedule", "/first-time#schedule"],
     ["/#join", "/first-time#ft-join"],
     ["/#players", "/players#players"],
