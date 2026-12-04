@@ -196,7 +196,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 28px;
-  align-items: end;
+  align-items: start;
   margin-top: 28px;
 }
 
@@ -316,6 +316,8 @@ a.hof__nick:hover {
 
 /* Podium: 2nd, 1st, 3rd on steps of different heights. */
 .hof__steps {
+  position: sticky;
+  top: 96px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
@@ -504,6 +506,10 @@ a.hof__nick:hover {
 @media (max-width: 860px) {
   .hof__stage {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hof__steps {
+    position: static;
   }
 }
 
