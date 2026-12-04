@@ -123,6 +123,14 @@ describe("findRows: find yourself", () => {
     expect(isHiddenRow(long, found)).toBe(true);
     expect(isHiddenRow(long, long[3])).toBe(false);
   });
+
+  // Real nicks in the club rating: "Мёд" typed as "мед", and "Физрyк" written with a Latin "y".
+  it("reads ё as е and Latin look-alikes as Cyrillic letters", () => {
+    const club = [row(1, "Мёд"), row(2, "Физрyк"), row(3, "Mixxx")];
+    expect(findRows(club, "мед").map((r) => r.nick)).toEqual(["Мёд"]);
+    expect(findRows(club, "Физрук").map((r) => r.nick)).toEqual(["Физрyк"]);
+    expect(findRows(club, "mixxx").map((r) => r.nick)).toEqual(["Mixxx"]);
+  });
 });
 
 describe("derived columns", () => {
