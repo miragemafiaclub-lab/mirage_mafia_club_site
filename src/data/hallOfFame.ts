@@ -94,9 +94,12 @@ export const CAREERS: CareerStats[] = withFinals(data.players, finalsData.finals
 
 const CAREER_BY_NICK = new Map(CAREERS.map((s) => [nickKey(s.nick), s]));
 
-/** A club member's career across federations (iMafia, MafGame and others), if the export has them. */
-export function careerStats(nick: string): CareerStats | undefined {
-  return CAREER_BY_NICK.get(nickKey(nick));
+/**
+ * A club member's career across federations (iMafia, MafGame and others), if the export has them.
+ * Guests never get one: a guest's iMafia account can share a member's nick (two «Гриб»).
+ */
+export function careerStats(player: Pick<ClubPlayer, "nick" | "group">): CareerStats | undefined {
+  return player.group === "guest" ? undefined : CAREER_BY_NICK.get(nickKey(player.nick));
 }
 
 /** Rank club members for a nomination. `share` ranks tournament awards per 30+ tournament instead of the total. */

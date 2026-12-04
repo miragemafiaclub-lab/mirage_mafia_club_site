@@ -92,7 +92,7 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
   const months = ratingDict[lang].months;
   const profile = stats.profile;
   const games = profile ? totalGames(profile) : 0;
-  const career = careerStats(player.nick);
+  const career = careerStats(player);
   // Trophies follow the career rules too: 30+ players or a big final, never series or the Captain's Table.
   const counted = profile && { ...profile, prizes: profile.prizes.filter(countsForCareer) };
 

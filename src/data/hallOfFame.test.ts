@@ -64,3 +64,17 @@ describe("withFinals", () => {
     expect(other).toEqual({ ...base, nick: "Other" });
   });
 });
+
+describe("careerStats", () => {
+  it("gives the career to the club member, not to a guest who shares the nick", async () => {
+    const { careerStats } = await import("./hallOfFame");
+    const { findPlayer } = await import("./playerDirectory");
+    // Two iMafia accounts are called «Гриб»: the member (1954) and a guest (958) with a page of their own.
+    const member = findPlayer("grib")!;
+    const guest = findPlayer("grib-958")!;
+    expect(member.group).not.toBe("guest");
+    expect(guest.group).toBe("guest");
+    expect(careerStats(member)?.nick).toBe("Гриб");
+    expect(careerStats(guest)).toBeUndefined();
+  });
+});
