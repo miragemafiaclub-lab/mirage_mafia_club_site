@@ -277,7 +277,7 @@ export const firstTime: Translations<{
     title: "Your first game of mafia",
     lead: "No experience needed. Newcomers' day is made for a first visit: no iMafia account needed, nothing to prepare. Here is everything worth knowing before you come.",
     signup: "Sign up via the bot",
-    signupLabel: "Sign up via the club bot on Telegram (opens in a new tab)",
+    signupLabel: "Sign up via the bot on Telegram (opens in a new tab)",
     schedule: "Schedule",
     photoAlt: {
       table: "An evening at Mirage: players around the club's game table",

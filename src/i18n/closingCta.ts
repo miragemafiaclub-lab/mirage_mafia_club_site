@@ -39,7 +39,7 @@ export const closingCta: Translations<{
     place: "Ludna 2, 5th floor",
     fromPrice: (zl) => `from ${zl} zł`,
     signup: "Sign up via the bot",
-    signupLabel: "Sign up via the club bot on Telegram (opens in a new tab)",
+    signupLabel: "Sign up via the bot on Telegram (opens in a new tab)",
     firstTime: "First time?",
   },
 };
