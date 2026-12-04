@@ -231,6 +231,7 @@ export default function Winners() {
                   type="button"
                   key={month.key}
                   className={`winners__month${month.key === activeKey ? " is-active" : ""}`}
+                  aria-pressed={month.key === activeKey}
                   onClick={() => show(month.key)}
                 >
                   {t.months[month.month]}
