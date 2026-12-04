@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { betterSide, COMPARE_ROWS, suggestedPairs } from "./compare";
+import { betterSide, COMPARE_ROWS, compareValues, suggestedPairs } from "./compare";
 import { playerByImafiaId } from "./playerDirectory";
 import type { RatingRow, Season } from "./rating";
 import type { PlayerStats } from "./playerStats";
@@ -25,6 +25,20 @@ describe("betterSide", () => {
     expect(betterSide(row("games"), stats(1, 10, 50), stats(2, 10, 50))).toBe(null);
     expect(betterSide(row("winRate"), stats(1, 10, null), stats(2, 10, 50))).toBe(null);
     expect(betterSide(row("mafia"), stats(1, 10, 50), stats(2, 10, 50))).toBe(null);
+  });
+
+  it("sets month places against each other only within the same month", () => {
+    const monthPlace = (month: number, place: number) =>
+      ({ leagueId: "106", leagueName: "Month Rating", seasonId: `m${month}`, seasonName: "", month, year: 2026, place, of: 30, counted: true, points: 0, avg: 0, games: 1, wins: 0, extraSum: 0, donWins: 0, sheriffWins: 0 }) as PlayerStats["places"][number];
+    const withMonths = (...months: [number, number][]): PlayerStats => ({ ...stats(1, 1, 50), places: months.map(([m, p]) => monthPlace(m, p)) });
+    // A played December (5th) and November (2nd); B only November (1st): B's November is not "better" than A's December.
+    const a = withMonths([11, 5], [10, 2]);
+    const b = withMonths([10, 1]);
+    expect(compareValues(row("month"), a, b)).toEqual([5, null]);
+    expect(betterSide(row("month"), a, b)).toBe(null);
+    expect(betterSide(row("month"), b, a)).toBe(null);
+    // Both in December: compared there.
+    expect(betterSide(row("month"), a, withMonths([11, 3], [10, 9]))).toBe("b");
   });
 
   it("reads role win rates from the profile", () => {

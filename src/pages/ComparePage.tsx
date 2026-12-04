@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import logo from "../assets/logo.jpeg";
-import { betterSide, COMPARE_ROWS, type ComparePair } from "../data/compare";
+import { betterSide, COMPARE_ROWS, compareValues, type ComparePair } from "../data/compare";
 import { CLUB_PLAYERS, findPlayer, nickKey, type ClubPlayer } from "../data/playerDirectory";
 import type { PlayerStats } from "../data/playerStats";
 import { formatNumber } from "../data/ratingView";
@@ -96,8 +96,8 @@ function Table({ a, b, pa, pb }: { a: PlayerStats; b: PlayerStats; pa: ClubPlaye
         <tbody>
           {COMPARE_ROWS.map((row) => {
             const side = betterSide(row, a, b);
-            const show = (s: PlayerStats) => {
-              const v = row.value(s);
+            const values = compareValues(row, a, b);
+            const show = (v: number | null) => {
               if (v === null) return "—";
               const text = formatNumber(v) + (row.percent ? "%" : "");
               return row.lowerIsBetter ? `№${text}` : text;
@@ -105,9 +105,9 @@ function Table({ a, b, pa, pb }: { a: PlayerStats; b: PlayerStats; pa: ClubPlaye
             return (
               <tr key={row.id}>
                 <th scope="row">{t.rows[row.id]}</th>
-                {(["a", "b"] as const).map((s) => (
+                {(["a", "b"] as const).map((s, i) => (
                   <td key={s} className={`compare__value${side === s ? " is-better" : ""}`}>
-                    {show(s === "a" ? a : b)}
+                    {show(values[i])}
                     {side === s && <span className="visually-hidden"> ({t.better})</span>}
                   </td>
                 ))}

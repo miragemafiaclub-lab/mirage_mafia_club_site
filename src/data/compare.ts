@@ -1,5 +1,5 @@
 import { playerByImafiaId } from "./playerDirectory";
-import type { PlayerStats } from "./playerStats";
+import { latestMonthPlace, MONTH_LEAGUE, type PlayerStats } from "./playerStats";
 import type { League, Season } from "./rating";
 import { annualLeague, DEFAULT_LEAGUE_NAME } from "./ratingView";
 
@@ -17,7 +17,8 @@ const rolePct = (role: "don" | "mafia" | "civilian" | "sheriff") => (s: PlayerSt
 
 export const COMPARE_ROWS: RowSpec[] = [
   { id: "annual", value: (s) => s.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName))?.place ?? null, lowerIsBetter: true },
-  { id: "month", value: (s) => s.places.find((p) => p.month !== null)?.place ?? null, lowerIsBetter: true },
+  // Each player's newest month on its own; compareValues() puts both players on the same month.
+  { id: "month", value: (s) => latestMonthPlace(s)?.place ?? null, lowerIsBetter: true },
   { id: "games", value: (s) => s.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName))?.games ?? null },
   { id: "wins", value: (s) => s.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName))?.wins ?? null },
   { id: "winRate", value: (s) => s.profile?.winRate ?? null, percent: true },
@@ -30,10 +31,29 @@ export const COMPARE_ROWS: RowSpec[] = [
   { id: "sheriff", value: rolePct("sheriff"), percent: true },
 ];
 
+const monthIndex = (p: { month: number | null; year: number | null }) => (p.year ?? 0) * 12 + (p.month ?? 0);
+
+/** A player's place in one month of the monthly rating, or null if they did not play that month. */
+const placeInMonth = (s: PlayerStats, month: { month: number | null; year: number | null }) =>
+  s.places.find((p) => p.leagueName === MONTH_LEAGUE && p.month === month.month && p.year === month.year)?.place ?? null;
+
+/**
+ * A row's values for the two players. "Place last month" uses the newer of the two players' latest months for
+ * both of them: a place in November is not set against a place in December (whoever did not play the newer
+ * month gets no value there).
+ */
+export function compareValues(row: RowSpec, a: PlayerStats, b: PlayerStats): [number | null, number | null] {
+  if (row.id !== "month") return [row.value(a), row.value(b)];
+  const la = latestMonthPlace(a);
+  const lb = latestMonthPlace(b);
+  if (!la || !lb) return [la?.place ?? null, lb?.place ?? null];
+  const month = monthIndex(la) >= monthIndex(lb) ? la : lb;
+  return [placeInMonth(a, month), placeInMonth(b, month)];
+}
+
 /** Which side wins a row: "a", "b", or null for a tie or a missing value. */
 export function betterSide(row: RowSpec, a: PlayerStats, b: PlayerStats): "a" | "b" | null {
-  const va = row.value(a);
-  const vb = row.value(b);
+  const [va, vb] = compareValues(row, a, b);
   if (va === null || vb === null || va === vb) return null;
   return (row.lowerIsBetter ? va < vb : va > vb) ? "a" : "b";
 }
