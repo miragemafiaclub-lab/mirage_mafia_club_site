@@ -55,14 +55,21 @@ export function monthOf(seasonName) {
 /**
  * Monthly season names carry no year: walk from the newest season back, stepping a year down whenever
  * the month stops decreasing. `seasons` must be newest first.
+ *
+ * The newest season may be next month: iMafia opens it at midnight Warsaw time, while the sync runs on UTC
+ * (the evening run starts 23:30 UTC, already the next day in Warsaw), and a season can be opened early.
+ * Read as "last year", it would shift every season a year back and record bogus winners for those months.
  */
 export function assignYears(seasons, now) {
   let year = null;
   let prevMonth = null;
   return seasons.map((season) => {
     if (season.month === null) return { ...season, year: null };
-    if (year === null) year = season.month > now.getMonth() ? now.getFullYear() - 1 : now.getFullYear();
-    else if (season.month >= prevMonth) year -= 1;
+    if (year === null) {
+      const nowMonth = now.getMonth();
+      if (season.month === (nowMonth + 1) % 12) year = nowMonth === 11 ? now.getFullYear() + 1 : now.getFullYear();
+      else year = season.month > nowMonth ? now.getFullYear() - 1 : now.getFullYear();
+    } else if (season.month >= prevMonth) year -= 1;
     prevMonth = season.month;
     return { ...season, year };
   });
