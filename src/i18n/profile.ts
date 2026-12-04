@@ -24,6 +24,22 @@ export const profile: Translations<{
     /** The iMafia champion block on the card (with the award's trophy). */
     champion: (times: number) => string;
   };
+  /** All federations, from the markery.online export (data/hallOfFame.json). */
+  career: {
+    title: string;
+    tournaments30: string;
+    wins: string;
+    top3: string;
+    mvp: string;
+    finals: string;
+    games: string;
+    winrate: string;
+    elo: string;
+    peak: (elo: number) => string;
+    roles: string;
+    rolesLabel: { citizen: string; sheriff: string; mafia: string; don: string };
+    note: string;
+  };
   allTime: string;
   tournaments: string;
   prizePlaces: string;
@@ -113,6 +129,21 @@ export const profile: Translations<{
       role: (role, pct, wins, games) => `${role}: ${pct}% побед, ${wins} из ${games}`,
       awards: "Награды iMafia",
       source: "iMafia · все игры игрока",
+    },
+    career: {
+      title: "Вся карьера · все федерации",
+      tournaments30: "Турниров 30+",
+      wins: "Побед",
+      top3: "В топ-3",
+      mvp: "MVP",
+      finals: "Финалов",
+      games: "Игр",
+      winrate: "Винрейт",
+      elo: "ELO",
+      peak: (elo) => `пик ${elo}`,
+      roles: "Лучший по ролям",
+      rolesLabel: { citizen: "лучший мирный", sheriff: "лучший шериф", mafia: "лучшая мафия", don: "лучший дон" },
+      note: "iMafia, MafGame и другие федерации, по данным markery.online. Турниры от 30 человек, без серий.",
     },
     allTime: "На iMafia за всё время",
     tournaments: "Турниров",
@@ -215,6 +246,21 @@ export const profile: Translations<{
       role: (role, pct, wins, games) => `${role}: ${pct}% won, ${wins} of ${games}`,
       awards: "iMafia awards",
       source: "iMafia · all the player's games",
+    },
+    career: {
+      title: "Whole career · all federations",
+      tournaments30: "Tournaments 30+",
+      wins: "Wins",
+      top3: "Top 3",
+      mvp: "MVP",
+      finals: "Finals",
+      games: "Games",
+      winrate: "Win rate",
+      elo: "ELO",
+      peak: (elo) => `peak ${elo}`,
+      roles: "Best by role",
+      rolesLabel: { citizen: "best citizen", sheriff: "best sheriff", mafia: "best mafia", don: "best don" },
+      note: "iMafia, MafGame and other federations, from markery.online. Tournaments of 30+ players, without series.",
     },
     allTime: "On iMafia, all-time",
     tournaments: "Tournaments",

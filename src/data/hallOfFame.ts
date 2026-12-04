@@ -58,6 +58,12 @@ export type HallRow = {
 };
 
 const BY_NICK = new Map(CLUB_PLAYERS.filter((p) => p.group !== "guest").map((p) => [nickKey(p.nick), p]));
+const CAREER_BY_NICK = new Map(data.players.map((s) => [nickKey(s.nick), s]));
+
+/** A club member's career across federations (iMafia, MafGame and others), if the export has them. */
+export function careerStats(nick: string): CareerStats | undefined {
+  return CAREER_BY_NICK.get(nickKey(nick));
+}
 
 /** Rank club members for a nomination. `share` ranks tournament awards per 30+ tournament instead of the total. */
 export function rankNomination(nomination: Nomination, share = false, players: CareerStats[] = data.players): HallRow[] {
