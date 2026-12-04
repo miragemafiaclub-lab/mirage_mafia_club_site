@@ -1,4 +1,5 @@
 import logo from "../assets/logo.jpeg";
+import { careerStats, finalWins, type CareerStats } from "../data/hallOfFame";
 import type { ClubPlayer } from "../data/playerDirectory";
 import { latestMonthPlace, type PlayerPlace, type PlayerStats } from "../data/playerStats";
 import { DEFAULT_LEAGUE_NAME, formatNumber, formatSigned } from "../data/ratingView";
@@ -9,6 +10,55 @@ import { SITE_URL } from "../site";
 import type { StoryCardData } from "./storyCard";
 
 type Stat = { label: string; value: string };
+
+/** Badges on the card: MVP first, then the roles by count. */
+const CARD_AWARDS = ["mvp", "citizen", "sheriff", "mafia", "don"] as const;
+
+/** "iMafia 2023, 2024 · iMafia USA 2025" (EN: "iMafia Final …") from the finals' names. */
+function championTitles(finals: string[], lang: Lang): string {
+  const byRegion = new Map<string, string[]>();
+  for (const name of finals) {
+    const region = name.match(/\b(USA|UA|Swipeal)\b/i)?.[1].toUpperCase() ?? "";
+    const year = name.match(/\d{4}/)?.[0] ?? "";
+    byRegion.set(region, [...(byRegion.get(region) ?? []), year]);
+  }
+  const base = lang === "ru" ? "iMafia" : "iMafia Final";
+  return [...byRegion].map(([region, years]) => [base, region, years.join(", ")].filter(Boolean).join(" ")).join(" · ");
+}
+
+/**
+ * The career card: tournament wins, MVPs and podiums matter far more than a club month, so they lead.
+ * Headline: a big-final title, else tournament wins, top 3s or 30+ tournaments. Three numbers below it
+ * (never repeating the headline), and the nomination badges.
+ */
+function careerCard(career: CareerStats, nick: string, lang: Lang): Pick<StoryCardData, "period" | "headline" | "stats" | "awards" | "gold"> {
+  const t = dict[lang].story;
+  const titles = finalWins(nick);
+  const [headline, used] = titles.length
+    ? [t.champion(championTitles(titles, lang)), ""]
+    : career.gold > 0
+      ? [t.careerWins(career.gold), "gold"]
+      : career.top3 > 0
+        ? [t.careerTop3(career.top3), "top3"]
+        : [t.careerTournaments(career.t30), "t30"];
+  const numbers: [string, number, string][] = [
+    ["gold", career.gold, t.winsLabel],
+    ["top3", career.top3, t.top3Label],
+    ["finals", career.finals, t.finalsLabel],
+    ["t30", career.t30, t.tournamentsLabel],
+    ["maxElo", career.maxElo, t.peakEloLabel],
+  ];
+  return {
+    period: t.career,
+    headline: career.t30 > 0 || titles.length ? headline : "",
+    gold: titles.length > 0,
+    stats: numbers
+      .filter(([key, value]) => key !== used && value > 0)
+      .slice(0, 3)
+      .map(([, value, label]) => ({ label, value: String(value) })),
+    awards: CARD_AWARDS.filter((award) => career[award] > 0).map((award) => ({ award, count: career[award], label: t.awardShort[award] })),
+  };
+}
 
 /**
  * The month's third number: the role the player won most with (Sheriff first on a tie), or extras per game
@@ -22,7 +72,7 @@ function roleStat(place: PlayerPlace, lang: Lang): Stat {
 }
 
 /**
- * What the 9:16 story card says: the latest counted month (place, average, wins of games, best role);
+ * What the 9:16 story card says: the whole career when the club has it (see careerCard); otherwise the latest counted month (place, average, wins of games, best role);
  * without one, the annual place with the year's numbers.
  */
 export function storyCardData(player: ClubPlayer, stats: PlayerStats | undefined, lang: Lang): StoryCardData {
@@ -32,6 +82,8 @@ export function storyCardData(player: ClubPlayer, stats: PlayerStats | undefined
   const annual = stats?.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName));
   const annualYear = annual?.leagueName.match(/(\d{4})$/)?.[1] ?? "";
   const base = { nick: player.nick, photo: player.photo ?? logo, logo, footer: SITE_URL.replace(/^https?:\/\//, "") };
+  const career = careerStats(player.nick);
+  if (career) return { ...base, ...careerCard(career, player.nick, lang) };
 
   if (month) {
     return {

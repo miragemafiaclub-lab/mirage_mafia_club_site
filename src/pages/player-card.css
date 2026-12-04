@@ -291,24 +291,67 @@
   color: var(--text-3);
 }
 
-/* Best-by-role awards in one tile: ❤️ 18  ⭐ 10  🔫 13  🎩 20. */
-.player-stats__tile--roles dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: clamp(24px, 2.4vw, 32px);
+/* Career tiles: eight numbers, four to a row. */
+.player-stats__tiles--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.player-stats__tile--roles dd > span {
-  display: inline-flex;
+/* Tournament awards: one compact strip of badges under the numbers, MVP first and in gold. */
+.career-awards {
+  margin-top: 14px;
+  padding: 14px 18px 16px;
+  border: 1px solid rgba(227, 179, 65, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(100deg, rgba(227, 179, 65, 0.12), rgba(242, 96, 12, 0.04) 45%, var(--color-surface) 80%);
+}
+
+.career-awards__title {
+  margin: 0 0 10px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: #e3b341;
+}
+
+.career-awards__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-awards__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
   align-items: center;
-  gap: 5px;
-  font: inherit;
-  color: var(--color-white);
 }
 
-.player-stats__award {
+.career-awards__icon {
+  grid-row: span 2;
   flex: none;
+}
+
+.career-awards__item b {
+  font: 600 28px/1 var(--font-display);
+  color: var(--color-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.career-awards__item.is-mvp b {
+  color: #e3b341;
+}
+
+.career-awards__item span {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @container (max-width: 560px) {
@@ -319,6 +362,21 @@
 
   .player-stats__tile {
     padding: 14px 16px;
+  }
+
+  .career-awards__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .career-awards__item.is-mvp {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 561px) and (max-width: 760px) {
+  .career-awards__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

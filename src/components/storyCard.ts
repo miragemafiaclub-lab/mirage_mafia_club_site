@@ -1,6 +1,9 @@
-// Draws the 1080×1920 story card on a canvas, in the site's colours and fonts: logo and month on top,
-// the photo in an orange ring, "N место в рейтинге месяца", the nick and three numbers.
-// Pure drawing: the texts come ready-made from storyCardData.ts.
+// Draws the 1080×1920 story card on a canvas, in the site's colours and fonts: logo and period on top,
+// the photo in an orange ring, the headline (a final title in gold, or tournament wins), the nick,
+// the nomination badges and three numbers. Pure drawing: the texts come ready-made from storyCardData.ts.
+
+import type { Award } from "../data/podium";
+import { AWARD_GLYPHS, isDarkGlyph } from "./awardGlyphs";
 
 export type StoryCardData = {
   nick: string;
@@ -12,12 +15,17 @@ export type StoryCardData = {
   headline: string;
   /** Up to three numbers along the bottom. */
   stats: { label: string; value: string }[];
+  /** Nomination badges with counts, in one row under the nick. */
+  awards?: { award: Award; count: number; label: string }[];
+  /** The headline in gold (a big-final title) instead of orange. */
+  gold?: boolean;
   footer: string;
 };
 
 export const STORY_W = 1080;
 export const STORY_H = 1920;
 const ORANGE = "#f2600c";
+const GOLD = "#e3b341";
 const BG = "#0c0a09";
 const DISPLAY = '"Oswald", "Arial Narrow", sans-serif';
 const BODY = '"Golos Text", -apple-system, sans-serif';
@@ -69,6 +77,34 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines;
 }
 
+/** A nomination badge: the coloured disc and its glyph, scaled from the 24×24 icon. */
+function drawBadge(ctx: CanvasRenderingContext2D, award: Award, x: number, y: number, size: number) {
+  const glyph = AWARD_GLYPHS[award];
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 24, size / 24);
+  ctx.beginPath();
+  ctx.arc(12, 12, 11.5, 0, Math.PI * 2);
+  ctx.fillStyle = glyph.bg;
+  ctx.fill();
+  if (isDarkGlyph(award)) {
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+    ctx.stroke();
+  }
+  const path = new Path2D(glyph.d);
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = glyph.fg;
+  if (glyph.filled) {
+    ctx.fillStyle = glyph.fg;
+    ctx.fill(path);
+  }
+  ctx.stroke(path);
+  ctx.restore();
+}
+
 export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardData): Promise<void> {
   canvas.width = STORY_W;
   canvas.height = STORY_H;
@@ -86,7 +122,7 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
   // Background: near-black with an orange glow behind the photo.
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, STORY_W, STORY_H);
-  const glow = ctx.createRadialGradient(cx, 720, 0, cx, 720, 980);
+  const glow = ctx.createRadialGradient(cx, 660, 0, cx, 660, 980);
   glow.addColorStop(0, "rgba(242, 96, 12, 0.38)");
   glow.addColorStop(0.55, "rgba(242, 96, 12, 0.1)");
   glow.addColorStop(1, "rgba(242, 96, 12, 0)");
@@ -114,8 +150,8 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
   spacing(ctx, "0px");
 
   // Photo in an orange ring, with a soft halo.
-  const r = 360;
-  const cy = 720;
+  const r = 310;
+  const cy = 660;
   ctx.beginPath();
   ctx.arc(cx, cy, r + 34, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(242, 96, 12, 0.16)";
@@ -134,12 +170,12 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
   ctx.strokeStyle = ORANGE;
   ctx.stroke();
 
-  // Headline: the place, in orange capitals.
+  // Headline: the title, wins or place, in orange (gold for a final title) capitals.
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   let y = cy + r + 150;
   if (data.headline) {
-    ctx.fillStyle = ORANGE;
+    ctx.fillStyle = data.gold ? GOLD : ORANGE;
     ctx.font = `600 66px ${DISPLAY}`;
     spacing(ctx, "4px");
     const lines = wrapLines(ctx, data.headline.toUpperCase(), STORY_W - 200, 2);
@@ -155,9 +191,42 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
   fitFont(ctx, data.nick.toUpperCase(), "600", DISPLAY, 150, STORY_W - 160);
   ctx.fillText(data.nick.toUpperCase(), cx, y);
 
+  // Nomination badges with counts, centred in one row.
+  const awards = data.awards ?? [];
+  if (awards.length) {
+    const size = 64;
+    const gap = 16;
+    const between = 44;
+    ctx.font = `600 54px ${DISPLAY}`;
+    const widths = awards.map((a) => size + gap + ctx.measureText(String(a.count)).width);
+    let x = cx - (widths.reduce((sum, w) => sum + w, 0) + between * (awards.length - 1)) / 2;
+    const rowY = y + 80;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    awards.forEach((a, i) => {
+      drawBadge(ctx, a.award, x, rowY, size);
+      ctx.fillStyle = a.award === "mvp" ? GOLD : "#ffffff";
+      ctx.fillText(String(a.count), x + size + gap, rowY + size / 2 + 3);
+      x += widths[i] + between;
+    });
+    // A short name under each badge, so the row reads without a legend.
+    x = cx - (widths.reduce((sum, w) => sum + w, 0) + between * (awards.length - 1)) / 2;
+    ctx.textAlign = "center";
+    ctx.font = `600 22px ${BODY}`;
+    spacing(ctx, "3px");
+    ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+    awards.forEach((a, i) => {
+      ctx.fillText(a.label.toUpperCase(), x + widths[i] / 2, rowY + size + 30);
+      x += widths[i] + between;
+    });
+    spacing(ctx, "0px");
+    ctx.textBaseline = "alphabetic";
+    y = rowY + size + 40;
+  }
+
   // Three numbers.
   if (data.stats.length) {
-    const top = Math.max(y + 190, 1620);
+    const top = Math.max(y + (awards.length ? 150 : 190), 1620);
     const colW = (STORY_W - 160) / data.stats.length;
     data.stats.forEach((stat, i) => {
       const x = 80 + colW * i + colW / 2;

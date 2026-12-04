@@ -114,3 +114,8 @@ export function rankNomination(nomination: Nomination, share = false, players: C
     return { ...row, place, player: BY_NICK.get(nickKey(row.stats.nick)) };
   });
 }
+
+/** The big finals a member won, e.g. ["iMafia Final 2023", "iMafia Final 2024"], oldest first. */
+export function finalWins(nick: string, finals: Final[] = finalsData.finals): string[] {
+  return finals.filter((f) => f.results.some((r) => r.place === 1 && nickKey(r.nick) === nickKey(nick))).map((f) => f.name);
+}

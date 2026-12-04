@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import AwardIcon from "../components/AwardIcon";
 import MonthlyChart, { type MonthBar } from "../components/MonthlyChart";
-import type { ReactNode } from "react";
 import { countsForCareer } from "../data/careerRules";
 import { careerStats, type CareerStats } from "../data/hallOfFame";
 import type { ClubPlayer } from "../data/playerDirectory";
@@ -18,55 +17,50 @@ import TrophyCabinet from "./TrophyCabinet";
 /** Fewer months than this read better as a line of text than as a near-empty chart. */
 const CHART_MIN_MONTHS = 3;
 
-const ROLE_AWARDS = ["citizen", "sheriff", "mafia", "don"] as const;
+/** The nominations shown in the awards strip, MVP first. */
+const CAREER_AWARDS = ["mvp", "citizen", "sheriff", "mafia", "don"] as const;
 
-/** Whole career across federations (markery.online export): tournaments, wins, awards, games and rating. */
-function CareerBlock({ career, extra }: { career: CareerStats; extra?: ReactNode }) {
+/** Whole career across federations (markery.online export plus the iMafia finals): numbers, then the awards strip. */
+function CareerBlock({ career }: { career: CareerStats }) {
   const t = useT(dict).career;
   const tiles: [string, string, string?][] = [
     [t.tournaments30, String(career.t30)],
     [t.wins, String(career.gold), "is-gold"],
     [t.top3, String(career.top3), "is-orange"],
-    [t.mvp, String(career.mvp), "is-orange"],
     [t.finals, String(career.finals)],
     [t.games, String(career.games)],
     [t.winrate, `${formatNumber(career.winrate)}%`],
+    [t.elo, String(career.elo)],
+    [t.peakElo, String(career.maxElo)],
   ];
-  const roles = ROLE_AWARDS.filter((key) => career[key] > 0);
+  const awards = CAREER_AWARDS.filter((key) => career[key] > 0);
   return (
     <section className="player-stats__block player-stats__block--first" aria-labelledby="career-title">
       <h2 className="player-stats__eyebrow" id="career-title">
         {t.title}
       </h2>
-      <dl className="player-stats__tiles">
+      <dl className="player-stats__tiles player-stats__tiles--four">
         {tiles.map(([label, value, tone]) => (
           <div className="player-stats__tile" key={label}>
             <dt>{label}</dt>
             <dd className={tone}>{value}</dd>
           </div>
         ))}
-        <div className="player-stats__tile">
-          <dt>{t.elo}</dt>
-          <dd>
-            {career.elo} <span>{t.peak(career.maxElo)}</span>
-          </dd>
-        </div>
-        {roles.length > 0 && (
-          <div className="player-stats__tile player-stats__tile--roles">
-            <dt>{t.roles}</dt>
-            <dd>
-              {roles.map((key) => (
-                <span key={key} title={t.rolesLabel[key]}>
-                  <AwardIcon award={key} size={24} className="player-stats__award" />
-                  {career[key]}
-                  <span className="visually-hidden"> {t.rolesLabel[key]}</span>
-                </span>
-              ))}
-            </dd>
-          </div>
-        )}
-        {extra}
       </dl>
+      {awards.length > 0 && (
+        <div className="career-awards">
+          <h3 className="career-awards__title">{t.awardsTitle}</h3>
+          <ul className="career-awards__list">
+            {awards.map((key) => (
+              <li key={key} className={`career-awards__item${key === "mvp" ? " is-mvp" : ""}`}>
+                <AwardIcon award={key} size={30} className="career-awards__icon" />
+                <b>{career[key]}</b>
+                <span>{t.awardNames[key]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="player-stats__note">{t.note}</p>
     </section>
   );
@@ -96,20 +90,11 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
   const t = useT(dict);
   const { lang } = useLang();
   const months = ratingDict[lang].months;
-  const lastMonth = stats.places.find((p) => p.month !== null);
   const profile = stats.profile;
   const games = profile ? totalGames(profile) : 0;
   const career = careerStats(player.nick);
   // Trophies follow the career rules too: 30+ players or a big final, never series or the Captain's Table.
   const counted = profile && { ...profile, prizes: profile.prizes.filter(countsForCareer) };
-  const monthTile = lastMonth && lastMonth.month !== null && (
-    <div className="player-stats__tile">
-      <dt>{t.monthPlace(months[lastMonth.month])}</dt>
-      <dd>
-        <Link to={ratingHref(lastMonth, lang)}>№{lastMonth.place}</Link> <span>{t.of(lastMonth.of)}</span>
-      </dd>
-    </div>
-  );
 
   const bars: MonthBar[] = stats.monthly.map((m) => ({
     label: months[m.month].slice(0, 3),
@@ -122,7 +107,7 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
 
   return (
     <div className="player-stats">
-      {career && <CareerBlock career={career} extra={monthTile} />}
+      {career && <CareerBlock career={career} />}
       {profile && !career && (
         <section className="player-stats__block player-stats__block--first" aria-labelledby="alltime-title">
           <h2 className="player-stats__eyebrow" id="alltime-title">
@@ -155,7 +140,6 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
                 <dd>{formatNumber(profile.firstBlood)}%</dd>
               </div>
             )}
-            {monthTile}
           </dl>
           <p className="player-stats__note">{t.rolesNote}</p>
         </section>
