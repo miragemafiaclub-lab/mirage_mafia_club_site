@@ -95,43 +95,56 @@
   border-color: var(--color-line-strong);
 }
 
+/* The date as a calendar leaf: the month on an orange strip, the day large, the weekdays under it. */
 .tournament__date {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 88px;
-  padding: var(--space-2);
-  border: 1px solid var(--color-orange);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  background: var(--color-orange-soft);
+  background: #171311;
   text-align: center;
 }
 
-.tournament__day {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: var(--lh-tight);
-  white-space: nowrap;
-}
-
-.tournament--online .tournament__date {
-  border-color: var(--color-line-strong);
-  background: rgba(255, 255, 255, 0.04);
-}
-
 .tournament__month {
-  margin-top: var(--space-1);
+  padding: 5px 0;
+  background: var(--color-orange);
+  color: #120800;
   font-size: var(--fs-label);
   font-weight: 700;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--color-orange);
+  white-space: nowrap;
 }
 
+.tournament__day {
+  padding: 12px 4px 2px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tournament__date.is-range .tournament__day {
+  padding-top: 15px;
+  font-size: 27px;
+}
+
+.tournament__weekday {
+  padding: 4px 0 10px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* Online tournaments: a grey strip instead of the orange one. */
 .tournament--online .tournament__month {
-  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
 }
 
 .tournament__title {
@@ -294,12 +307,19 @@ a.tournament__player:hover {
     padding: var(--space-4);
   }
 
-  .tournament__date {
-    min-height: 64px;
+  .tournament__day {
+    padding-top: 8px;
+    font-size: 26px;
   }
 
-  .tournament__day {
-    font-size: 22px;
+  .tournament__date.is-range .tournament__day {
+    padding-top: 10px;
+    font-size: 20px;
+  }
+
+  .tournament__weekday {
+    padding-bottom: 8px;
+    letter-spacing: 0.06em;
   }
 
   .tournament__source {

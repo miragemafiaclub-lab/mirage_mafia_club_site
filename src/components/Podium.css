@@ -425,6 +425,31 @@
   content: " · ";
 }
 
+/* Nominations (MVP, best citizen…): small round signs with their names, under the player. */
+.podium-row__awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.podium-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.podium-award__icon {
+  flex: none;
+}
+
 /* ---------- Dots: the cards now in view are lit ---------- */
 
 .podium__dots {

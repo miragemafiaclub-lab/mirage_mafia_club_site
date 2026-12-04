@@ -70,9 +70,10 @@ function TournamentCard({ tournament }: { tournament: Tournament }) {
   return (
     <li>
       <article className={`tournament tournament--${tournament.kind}`} aria-labelledby={`t-${tournament.id}`}>
-        <p className="tournament__date" aria-hidden="true">
-          <span className="tournament__day">{badge.day}</span>
+        <p className={`tournament__date${badge.day.length > 3 ? " is-range" : ""}`} aria-hidden="true">
           <span className="tournament__month">{badge.month}</span>
+          <span className="tournament__day">{badge.day}</span>
+          <span className="tournament__weekday">{badge.weekday}</span>
         </p>
         <div className="tournament__body">
           <h2 className="tournament__title" id={`t-${tournament.id}`} lang={textLang(tournament.title)}>

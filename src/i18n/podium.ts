@@ -1,4 +1,4 @@
-import type { TournamentFormat } from "../data/podium";
+import type { Award, TournamentFormat } from "../data/podium";
 import type { Translations } from "./lang";
 
 // Russian needs three plural forms ("1 место", "3 места", "8 мест"); English uses the first two.
@@ -14,6 +14,8 @@ export const podiumText: Translations<{
   groups: Record<string, { short: string; full: string }>;
   medals: [gold: string, silver: string, bronze: string];
   placeLabel: (place: number) => string;
+  /** Nomination names under a player: "Лучший шериф". */
+  awards: Record<Award, string>;
   /** The team's prize next to a personal one: "команда «X» — 1-е место". */
   teamAlso: (team: string, place: number) => string;
   /** The medal is the team's: "командой «X»". */
@@ -52,6 +54,7 @@ export const podiumText: Translations<{
     },
     medals: ["золото", "серебро", "бронза"],
     placeLabel: (place) => `${place} место`,
+    awards: { mvp: "MVP", citizen: "Лучший мирный", sheriff: "Лучший шериф", mafia: "Лучшая мафия", don: "Лучший дон" },
     teamAlso: (team, place) => `команда «${team}» — ${place}-е место`,
     teamOnly: (team) => `в команде «${team}»`,
     carousel: "Турниры с призовыми местами",
@@ -88,6 +91,7 @@ export const podiumText: Translations<{
     },
     medals: ["gold", "silver", "bronze"],
     placeLabel: (place) => `Place ${place}`,
+    awards: { mvp: "MVP", citizen: "Best citizen", sheriff: "Best sheriff", mafia: "Best mafia", don: "Best don" },
     teamAlso: (team, place) => `team ${team} — place ${place}`,
     teamOnly: (team) => `with team ${team}`,
     carousel: "Tournaments with prize places",

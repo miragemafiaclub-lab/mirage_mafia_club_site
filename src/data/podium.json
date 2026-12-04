@@ -19,21 +19,27 @@
           "group": "ЧК",
           "place": 2,
           "team": null,
-          "profileUrl": "https://imafia.org/u/2330"
+          "profileUrl": "https://imafia.org/u/2330",
+          "awards": [
+            "mvp",
+            "citizen"
+          ]
         },
         {
           "nick": "Космічна",
           "group": "ЧК",
           "place": 4,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1233"
+          "profileUrl": "https://imafia.org/u/1233",
+          "awards": []
         },
         {
           "nick": "Мэр города",
           "group": "КЧК",
           "place": 9,
           "team": null,
-          "profileUrl": "https://imafia.org/u/3702"
+          "profileUrl": "https://imafia.org/u/3702",
+          "awards": []
         }
       ]
     },
@@ -52,14 +58,16 @@
           "group": "ЧК",
           "place": 1,
           "team": null,
-          "profileUrl": null
+          "profileUrl": null,
+          "awards": []
         },
         {
           "nick": "aptah",
           "group": "ЧК",
           "place": 9,
           "team": null,
-          "profileUrl": null
+          "profileUrl": null,
+          "awards": []
         }
       ]
     },
@@ -78,42 +86,51 @@
           "group": "ЧК",
           "place": 1,
           "team": null,
-          "profileUrl": "https://imafia.org/u/911"
+          "profileUrl": "https://imafia.org/u/911",
+          "awards": []
         },
         {
           "nick": "Кукла",
           "group": "ЧК",
           "place": 4,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1407"
+          "profileUrl": "https://imafia.org/u/1407",
+          "awards": [
+            "mvp",
+            "citizen"
+          ]
         },
         {
           "nick": "Sashko",
           "group": "ЧК",
           "place": 6,
           "team": null,
-          "profileUrl": "https://imafia.org/u/124"
+          "profileUrl": "https://imafia.org/u/124",
+          "awards": []
         },
         {
           "nick": "Mixxx",
           "group": "ЧК",
           "place": 12,
           "team": null,
-          "profileUrl": "https://imafia.org/u/2500"
+          "profileUrl": "https://imafia.org/u/2500",
+          "awards": []
         },
         {
           "nick": "Космічна",
           "group": "ЧК",
           "place": 14,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1233"
+          "profileUrl": "https://imafia.org/u/1233",
+          "awards": []
         },
         {
           "nick": "Комар",
           "group": "ЧК",
           "place": 27,
           "team": null,
-          "profileUrl": "https://imafia.org/u/90"
+          "profileUrl": "https://imafia.org/u/90",
+          "awards": []
         }
       ]
     },
@@ -132,70 +149,90 @@
           "group": "КЧК",
           "place": 1,
           "team": null,
-          "profileUrl": "https://imafia.org/u/2768"
+          "profileUrl": "https://imafia.org/u/2768",
+          "awards": [
+            "don"
+          ]
         },
         {
           "nick": "Calypso",
           "group": "КЧК",
           "place": 2,
           "team": null,
-          "profileUrl": "https://imafia.org/u/3273"
+          "profileUrl": "https://imafia.org/u/3273",
+          "awards": [
+            "mvp"
+          ]
         },
         {
           "nick": "Kanen",
           "group": "КЧК",
           "place": 3,
           "team": null,
-          "profileUrl": "https://imafia.org/u/4987"
+          "profileUrl": "https://imafia.org/u/4987",
+          "awards": []
         },
         {
           "nick": "Milkins",
           "group": "КЧК",
           "place": 4,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1413"
+          "profileUrl": "https://imafia.org/u/1413",
+          "awards": [
+            "sheriff"
+          ]
         },
         {
           "nick": "Immortal",
           "group": "КЧК",
           "place": 5,
           "team": null,
-          "profileUrl": "https://imafia.org/u/5068"
+          "profileUrl": "https://imafia.org/u/5068",
+          "awards": [
+            "mafia"
+          ]
         },
         {
           "nick": "Снафкін",
           "group": "КЧК",
           "place": 6,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1426"
+          "profileUrl": "https://imafia.org/u/1426",
+          "awards": []
         },
         {
           "nick": "Прозевал",
           "group": "КЧК",
           "place": 7,
           "team": null,
-          "profileUrl": "https://imafia.org/u/4756"
+          "profileUrl": "https://imafia.org/u/4756",
+          "awards": [
+            "citizen"
+          ]
         },
         {
           "nick": "Musk💫",
           "group": "КЧК",
           "place": 8,
           "team": null,
-          "profileUrl": "https://imafia.org/u/5010"
+          "profileUrl": "https://imafia.org/u/5010",
+          "awards": []
         },
         {
           "nick": "Scooby",
           "group": "КЧК",
           "place": 9,
           "team": null,
-          "profileUrl": "https://imafia.org/u/4757"
+          "profileUrl": "https://imafia.org/u/4757",
+          "awards": []
         },
         {
           "nick": "Светлый",
           "group": "КЧК",
           "place": 10,
           "team": null,
-          "profileUrl": "https://imafia.org/u/2907"
+          "profileUrl": "https://imafia.org/u/2907",
+          "awards": []
         }
       ]
     },
@@ -217,7 +254,10 @@
             "name": "Слабоумие и отвага",
             "place": 1
           },
-          "profileUrl": "https://imafia.org/u/3702"
+          "profileUrl": "https://imafia.org/u/3702",
+          "awards": [
+            "mafia"
+          ]
         },
         {
           "nick": "sladkiy",
@@ -227,7 +267,8 @@
             "name": "Горбатая гора",
             "place": 5
           },
-          "profileUrl": "https://imafia.org/u/3251"
+          "profileUrl": "https://imafia.org/u/3251",
+          "awards": []
         },
         {
           "nick": "filister",
@@ -237,7 +278,8 @@
             "name": "Кэрю Назара",
             "place": 6
           },
-          "profileUrl": "https://imafia.org/u/2330"
+          "profileUrl": "https://imafia.org/u/2330",
+          "awards": []
         }
       ]
     },
@@ -256,28 +298,32 @@
           "group": "ЧК",
           "place": 6,
           "team": null,
-          "profileUrl": "https://imafia.org/u/908"
+          "profileUrl": "https://imafia.org/u/908",
+          "awards": []
         },
         {
           "nick": "MaYak",
           "group": "КЧК",
           "place": 7,
           "team": null,
-          "profileUrl": "https://imafia.org/u/3795"
+          "profileUrl": "https://imafia.org/u/3795",
+          "awards": []
         },
         {
           "nick": "Мэр города",
           "group": "КЧК",
           "place": 9,
           "team": null,
-          "profileUrl": "https://imafia.org/u/3702"
+          "profileUrl": "https://imafia.org/u/3702",
+          "awards": []
         },
         {
           "nick": "Milkins",
           "group": "КЧК",
           "place": 23,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1413"
+          "profileUrl": "https://imafia.org/u/1413",
+          "awards": []
         }
       ]
     },
@@ -296,14 +342,16 @@
           "group": "ЧК",
           "place": 7,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1233"
+          "profileUrl": "https://imafia.org/u/1233",
+          "awards": []
         },
         {
           "nick": "Простий",
           "group": "КЧК",
           "place": 8,
           "team": null,
-          "profileUrl": "https://imafia.org/u/1430"
+          "profileUrl": "https://imafia.org/u/1430",
+          "awards": []
         }
       ]
     }

@@ -47,8 +47,9 @@ describe("tournament dates", () => {
   });
 
   it("gives the badge's day and month", () => {
-    expect(dateBadge("2026-11-21", "2026-11-22", "ru")).toEqual({ day: "21–22", month: "ноя" });
-    expect(dateBadge("2026-11-30", "2026-12-01", "en")).toEqual({ day: "30–1", month: "Nov–Dec" });
+    expect(dateBadge("2026-11-21", "2026-11-22", "ru")).toEqual({ day: "21–22", month: "ноя", weekday: "сб–вс" });
+    expect(dateBadge("2026-11-30", "2026-12-01", "en")).toEqual({ day: "30–1", month: "Nov–Dec", weekday: "Mon–Tue" });
+    expect(dateBadge("2026-12-10", "2026-12-10", "ru").weekday).toBe("чт");
   });
 });
 
