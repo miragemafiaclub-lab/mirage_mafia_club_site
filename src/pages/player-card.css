@@ -838,3 +838,61 @@
   font-size: 0.5em;
   vertical-align: 0.6em;
 }
+
+/* Immortal on iMafia: a gold frame and glow on the card, and a filled gold rank chip. */
+.pcard.is-immortal {
+  border-color: rgba(227, 179, 65, 0.75);
+  box-shadow:
+    0 0 0 6px rgba(227, 179, 65, 0.1),
+    0 0 46px rgba(227, 179, 65, 0.18),
+    0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.pcard.is-immortal .pcard__rank {
+  background: #e3b341;
+  box-shadow: none;
+  color: #1a1206;
+  font-weight: 600;
+}
+
+/* iMafia champions: the award's own trophy, the title and the years. */
+.pcard__champion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(227, 179, 65, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(100deg, rgba(227, 179, 65, 0.14), rgba(227, 179, 65, 0.03) 70%);
+}
+
+.pcard__champion-cup {
+  flex: none;
+  width: auto;
+  height: 76px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+
+.pcard__champion-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pcard__champion-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 6cqi, 22px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #f0c75e;
+}
+
+.pcard__champion-years {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}

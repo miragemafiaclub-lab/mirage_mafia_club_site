@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import championCup from "../assets/awards/imafia-champion.webp";
 import NoPhoto from "../components/NoPhoto";
 import type { ClubPlayer } from "../data/playerDirectory";
 import type { ProfileRecord } from "../data/playerStats";
@@ -11,6 +12,8 @@ import { players as playersDict } from "../i18n/players";
 import { textLang } from "../i18n/translit";
 
 const ROLE_ORDER = ["don", "mafia", "civilian", "sheriff"] as const;
+/** iMafia's top award, as its profile pages name it (in Ukrainian). */
+const CHAMPION = "Чемпіон iMafia";
 
 /**
  * The profile's trading card: photo, the iMafia win rate as the "overall" number, the iMafia rank,
@@ -23,7 +26,11 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
   const groups = useT(playersDict).groups;
   const { lang } = useLang();
   const hasRoles = !!profile && ROLE_ORDER.some((role) => profile.roles[role].games > 0);
-  const awards = profile ? [...profile.awards].sort((a, b) => b.year - a.year) : [];
+  const allAwards = profile ? [...profile.awards].sort((a, b) => b.year - a.year) : [];
+  // iMafia champions get their trophy on the card; the other awards stay chips.
+  const championYears = [...new Set(allAwards.filter((a) => a.name.trim() === CHAMPION).map((a) => a.year))].sort((a, b) => a - b);
+  const awards = allAwards.filter((a) => a.name.trim() !== CHAMPION);
+  const immortal = profile?.rank?.trim().toLowerCase() === "immortal";
   const hasOverall = !!profile && (profile.winRate != null || !!profile.rank);
   const group = player.group === "guest" ? page.guest : groups[player.group].shortTitle;
 
@@ -33,7 +40,10 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
   }, [hasRoles]);
 
   return (
-    <section className="pcard" aria-label={t.playerCard.label(player.nick)}>
+    <section
+      className={`pcard${immortal ? " is-immortal" : ""}${championYears.length ? " is-champion" : ""}`}
+      aria-label={t.playerCard.label(player.nick)}
+    >
       <svg className="pcard__lines" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 420 L380 120 M-20 460 L380 160 M-20 500 L380 200" />
       </svg>
@@ -76,6 +86,16 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
       </p>
       <p className="pcard__group">{group} · Mirage Mafia Club</p>
 
+      {championYears.length > 0 && (
+        <div className="pcard__champion">
+          <img className="pcard__champion-cup" src={championCup} alt="" width={149} height={280} loading="lazy" decoding="async" />
+          <div className="pcard__champion-text">
+            <p className="pcard__champion-title">{t.playerCard.champion(championYears.length)}</p>
+            <p className="pcard__champion-years">{championYears.join(" · ")}</p>
+          </div>
+        </div>
+      )}
+
       {profile && hasRoles && (
         <>
           <hr className="pcard__rule" />
@@ -107,9 +127,8 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
           <ul className="pcard__awards" aria-label={t.playerCard.awards}>
             {awards.map((award) => {
               const name = awardName(award.name, lang);
-              const champion = award.name.trim() === "Чемпіон iMafia";
               return (
-                <li key={`${award.year}-${award.name}`} className={champion ? "is-gold" : undefined}>
+                <li key={`${award.year}-${award.name}`}>
                   <span className="pcard__award-year">{award.year}</span>
                   <span lang={name.lang}>{name.text}</span>
                 </li>
