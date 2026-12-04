@@ -30,7 +30,7 @@ export const firstTime: Translations<{
   /** "Вторник и пятница, 18:30" from full weekday names (as in the schedule) and a time. */
   slots: (days: string[], time: string | null) => string;
   timeInTelegram: string;
-  /** "обычно 18:30, точное время в Telegram" for an evening whose exact time is announced. */
+  /** "18:30, точное время в Telegram" for an evening whose exact time is announced. */
   usually: (time: string) => string;
   zl: (n: number) => string;
   payment: string;
@@ -109,7 +109,7 @@ export const firstTime: Translations<{
     recommended: "Для первого раза",
     slots: (days, time) => `${days.map((d, i) => (i ? d.toLowerCase() : d)).join(" и ")}${time ? `, ${time}` : ""}`,
     timeInTelegram: "время в Telegram",
-    usually: (time) => `обычно ${time}, точное время в Telegram`,
+    usually: (time) => `${time}, точное время в Telegram`,
     zl: (n) => `${n} zł`,
     payment: "Оплата в боте. Бот всегда показывает точную цену при записи.",
 
@@ -132,8 +132,6 @@ export const firstTime: Translations<{
       { icon: "hand", title: "Без подсказок", text: "Вышли из игры? Можно остаться в зале, но без подсказок: жесты и мимика тоже считаются." },
       { icon: "gavel", title: "Правила iMafia", text: "Рейтинговые игры идут строго по правилам iMafia. Не согласны с решением, подайте апелляцию судье после игры." },
       { icon: "ban", title: "Сговор: бан", text: "За нечестную игру, сговоры и подставы бан без апелляции." },
-      { icon: "glass", title: "Только трезвыми", text: "В нетрезвом виде за рейтинговый стол не садимся." },
-      { icon: "vape", title: "Вейп по согласию", text: "Вейп только с согласия всех за столом." },
       { icon: "smoke", title: "Не курим, едим на кухне", text: "Не курим, еда только на кухне." },
       { icon: "chair", title: "Не качаемся", text: "На стульях не качаемся." },
     ],
@@ -218,7 +216,7 @@ export const firstTime: Translations<{
     recommended: "Best for a first visit",
     slots: (days, time) => `${days.join(" and ")}${time ? `, ${time}` : ""}`,
     timeInTelegram: "time on Telegram",
-    usually: (time) => `usually ${time}, exact time on Telegram`,
+    usually: (time) => `${time}, exact time on Telegram`,
     zl: (n) => `${n} zł`,
     payment: "You pay in the bot. It always shows the exact price when you sign up.",
 
@@ -241,8 +239,6 @@ export const firstTime: Translations<{
       { icon: "hand", title: "No hints", text: "Out of the game? You can stay in the room, but no hints: gestures and faces count too." },
       { icon: "gavel", title: "iMafia rules", text: "Rating games follow the iMafia rules strictly. Disagree with a call? Appeal to the judge after the game." },
       { icon: "ban", title: "Collusion: ban", text: "Cheating, collusion and set-ups mean a ban with no appeal." },
-      { icon: "glass", title: "Sober only", text: "No playing rating games while drunk." },
-      { icon: "vape", title: "Vape by consent", text: "Vaping only if everyone at the table agrees." },
       { icon: "smoke", title: "No smoking, food in the kitchen", text: "No smoking, and food stays in the kitchen." },
       { icon: "chair", title: "No rocking chairs", text: "No rocking on the chairs." },
     ],
