@@ -7,10 +7,8 @@ import Hero from "../components/Hero";
 import JoinClub from "../components/JoinClub";
 import PlayerRoster from "../components/PlayerRoster";
 import Players from "../components/Players";
-import Podium from "../components/Podium";
 import Schedule from "../components/Schedule";
 import Videos from "../components/Videos";
-import Winners from "../components/Winners";
 
 export default function HomePage() {
   const [rosterGroup, setRosterGroup] = useState<"chk" | "kchk" | null>(null);
@@ -45,8 +43,6 @@ export default function HomePage() {
         <Schedule />
         <JoinClub id="join" band more />
         <Players onOpenRoster={openRoster} />
-        <Winners />
-        <Podium />
         <Videos />
         <ClosingCta />
       </main>

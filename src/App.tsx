@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router";
 import LangProvider from "./i18n/LangProvider";
 import { savedLang } from "./i18n/lang";
 import { applyHead, headTags, pageMeta } from "./meta";
+import Podium from "./components/Podium";
+import Winners from "./components/Winners";
 import ComparePage from "./pages/ComparePage";
 import FirstTimePage from "./pages/FirstTimePage";
 import HomePage from "./pages/HomePage";
@@ -44,7 +46,14 @@ function Page({ route }: { route: Route }) {
       );
     case "tournaments":
       return (
-        <PageLayout>
+        <PageLayout
+          after={
+            <>
+              <Podium />
+              <Winners />
+            </>
+          }
+        >
           <TournamentsPage />
         </PageLayout>
       );

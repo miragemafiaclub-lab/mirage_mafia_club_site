@@ -93,8 +93,8 @@ afterEach(() => {
 describe("header scrollspy", () => {
   it("highlights the home-page section in view", () => {
     mount("/");
-    act(() => FakeObserver.show("about"));
-    expect(current()).toEqual(["О клубе:true"]);
+    act(() => FakeObserver.show("schedule"));
+    expect(current()).toEqual(["Расписание:true"]);
   });
 
   it("is off on other pages: reaching the footer does not light up Contacts next to the current page", () => {
@@ -124,6 +124,8 @@ describe("header scrollspy", () => {
 
   it("with two sections in the band, the lower one (whose top has passed the band's edge) is current", () => {
     mount("/");
+    act(() => FakeObserver.show("schedule", "join"));
+    expect(current()).toEqual([]);
     act(() => FakeObserver.show("about", "schedule"));
     expect(current()).toEqual(["Расписание:true"]);
   });

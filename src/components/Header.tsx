@@ -1,24 +1,30 @@
 import { useEffect, useRef, useState, type ComponentProps, type FocusEvent, type MouseEvent } from "react";
 import { Link } from "react-router";
 import logo from "../assets/web/logo-128.webp";
-import { TELEGRAM_URL } from "../data/schedule";
-import { YOUTUBE_URL, videoUrl } from "../data/youtube";
+import { videoUrl } from "../data/youtube";
 import { useYoutube } from "../hooks/useYoutube";
-import { header, type NavId } from "../i18n/header";
+import { header, type NavId, type NavPage } from "../i18n/header";
 import { LANGS, useLang, useT } from "../i18n/lang";
 import { videos } from "../i18n/videos";
 import { useRoute, useSectionHref } from "../RouteContext";
 import { STATIC_PAGES, localize } from "../routes";
 import "./Header.css";
 
-const INSTAGRAM_URL = "https://instagram.com/mirage_mafia_club";
-const NAV_IDS: NavId[] = ["about", "schedule", "players", "winners", "podium", "contact"];
-/** Separate pages in the menu, each placed right after a home-page section. */
-const PAGE_AFTER: Partial<Record<NavId, "firstTime" | "rating">> = { schedule: "firstTime", players: "rating" };
-/** Sections watched by the scrollspy, in page order. "home" has no nav item: it just clears the highlight. */
-const SPY_IDS = ["home", ...NAV_IDS];
+/** Menu items in order: home-page sections and separate pages. Socials and contacts live in the footer. */
+const NAV: ({ section: NavId } | { page: NavPage })[] = [
+  { section: "schedule" },
+  { section: "players" },
+  { page: "rating" },
+  { page: "tournaments" },
+  { page: "firstTime" },
+];
+/**
+ * Sections watched by the scrollspy, in page order. Those without a menu item (home, about, join, videos) just
+ * clear the highlight, so "Players" doesn't stay lit over the sections below it.
+ */
+const SPY_IDS = ["home", "about", "schedule", "join", "players", "videos"];
 /** Must match the burger breakpoint in Header.css. */
-const DESKTOP_QUERY = "(min-width: 1361px)";
+const DESKTOP_QUERY = "(min-width: 1101px)";
 const MENU_ID = "header-menu";
 
 /** A link to a home-page section: a plain anchor on the home page, a router link from other pages. */
@@ -26,39 +32,6 @@ function SectionLink({ section, ...props }: { section: string } & Omit<Component
   const onHome = useRoute().page === "home";
   const href = useSectionHref()(section);
   return onHome ? <a href={href} {...props} /> : <Link to={href} {...props} />;
-}
-
-function InstagramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function TelegramIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M21.5 3.5 2.8 10.9c-1.1.44-1.1 1.06-.2 1.34l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.2-.4-1.7-1.2-1.4Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M7.4 13.7 17.6 7l-8.3 8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function YoutubeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" fill="currentColor" />
-    </svg>
-  );
 }
 
 function LangSwitch({ className }: { className: string }) {
@@ -80,32 +53,6 @@ function LangSwitch({ className }: { className: string }) {
         </button>
       ))}
     </div>
-  );
-}
-
-function SocialLinks({ className }: { className: string }) {
-  const t = useT(header);
-  const v = useT(videos);
-  const live = useYoutube()?.live ?? null;
-  return (
-    <>
-      <a className={className} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.instagram}>
-        <InstagramIcon />
-      </a>
-      <a className={className} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.telegram}>
-        <TelegramIcon />
-      </a>
-      {/* While a stream is on air the icon links straight to it (the header also shows the "Live" badge). */}
-      <a
-        className={className}
-        href={live ? videoUrl(live.id) : YOUTUBE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={live ? v.liveBadge : t.youtube}
-      >
-        <YoutubeIcon />
-      </a>
-    </>
   );
 }
 
@@ -272,29 +219,29 @@ export default function Header() {
   };
 
   const navItems = (onClick?: () => void) =>
-    NAV_IDS.flatMap((id) => {
-      const item = (
-        <li key={id}>
-          <SectionLink section={id} aria-current={active === id ? "true" : undefined} onClick={onClick}>
-            {t.nav[id]}
-          </SectionLink>
-        </li>
-      );
-      const page = PAGE_AFTER[id];
-      if (!page) return [item];
-      return [
-        item,
-        <li key={page}>
-          <Link
-            to={localize(STATIC_PAGES[page], route.lang)}
-            aria-current={route.page === page ? "page" : undefined}
+    NAV.map((item) =>
+      "section" in item ? (
+        <li key={item.section}>
+          <SectionLink
+            section={item.section}
+            aria-current={active === item.section ? "true" : undefined}
             onClick={onClick}
           >
-            {t.pages[page]}
+            {t.nav[item.section]}
+          </SectionLink>
+        </li>
+      ) : (
+        <li key={item.page}>
+          <Link
+            to={localize(STATIC_PAGES[item.page], route.lang)}
+            aria-current={route.page === item.page ? "page" : undefined}
+            onClick={onClick}
+          >
+            {t.pages[item.page]}
           </Link>
-        </li>,
-      ];
-    });
+        </li>
+      ),
+    );
 
   return (
     <header ref={headerRef} className={`header${menuOpen ? " is-menu-open" : ""}`} onBlur={onHeaderBlur}>
@@ -312,7 +259,6 @@ export default function Header() {
 
       <div className="header__actions">
         <LiveBadge />
-        <SocialLinks className="header__social" />
         <LangSwitch className="header__lang" />
         <SectionLink className="header__cta" section="schedule" onClick={closeMenu}>
           <span className="header__cta-full">{t.cta}</span>
@@ -342,8 +288,7 @@ export default function Header() {
           </SectionLink>
           <div className="header__menu-row">
             <div className="header__menu-socials">
-              <SocialLinks className="header__social" />
-            </div>
+                  </div>
             <LangSwitch className="header__menu-lang" />
           </div>
         </div>

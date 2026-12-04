@@ -31,7 +31,7 @@ export const meta: Translations<{
     tournaments: {
       title: "Турниры — Mirage Mafia Club",
       description:
-        "Календарь турниров по спортивной мафии, в которых играют члены Mirage Mafia Club: Европа и онлайн, на три месяца вперёд, по данным iMafia и MafGame.",
+        "Календарь турниров по спортивной мафии, в которых играют члены Mirage Mafia Club: Европа и онлайн, на три месяца вперёд. А ещё призовые места игроков клуба и лучший игрок каждого месяца.",
     },
     firstTime: {
       title: "Первый раз на мафии — Mirage Mafia Club",
@@ -70,7 +70,7 @@ export const meta: Translations<{
     tournaments: {
       title: "Tournaments — Mirage Mafia Club",
       description:
-        "Calendar of sports mafia tournaments Mirage Mafia Club members are playing: Europe and online, three months ahead, from iMafia and MafGame.",
+        "Calendar of sports mafia tournaments Mirage Mafia Club members are playing: Europe and online, three months ahead. Plus club members' prize places and the best player of every month.",
     },
     firstTime: {
       title: "First time at mafia — Mirage Mafia Club",

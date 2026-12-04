@@ -234,3 +234,8 @@
     white-space: nowrap;
   }
 }
+
+/* A page followed by full-width sections (PageLayout's `after`): those sections bring their own top padding. */
+.page--with-after {
+  min-height: 0;
+}

@@ -124,23 +124,6 @@
   flex-shrink: 0;
 }
 
-.header__social {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--color-line-strong);
-  color: var(--color-white);
-  transition: border-color var(--ease), color var(--ease);
-}
-
-.header__social:hover {
-  border-color: var(--color-orange);
-  color: var(--color-orange);
-}
-
 /* A stream is on air: an orange "Live" badge with a pulsing dot (Header.tsx, LiveBadge). */
 .header__live {
   display: inline-flex;
@@ -178,7 +161,7 @@
 }
 
 /* Where the header is full (next to the desktop menu, and on phones) only the pulsing dot is left, in a circle. */
-@media (min-width: 1361px) and (max-width: 1679px), (max-width: 520px) {
+@media (min-width: 1101px) and (max-width: 1279px), (max-width: 520px) {
   .header__live {
     justify-content: center;
     width: 44px;
@@ -331,14 +314,7 @@
   display: none;
 }
 
-/* Desktop bar between the breakpoint and wide screens: socials don't fit next to the full nav. */
-@media (min-width: 1361px) and (max-width: 1600px) {
-  .header__actions > .header__social {
-    display: none;
-  }
-}
-
-@media (max-width: 1360px) {
+@media (max-width: 1100px) {
   .header__nav {
     display: none;
   }
@@ -424,16 +400,6 @@
     gap: var(--space-4);
   }
 
-  .header__menu-socials {
-    display: flex;
-    gap: var(--space-3);
-  }
-}
-
-@media (max-width: 700px) {
-  .header__actions > .header__social {
-    display: none;
-  }
 }
 
 @media (max-width: 520px) {
@@ -459,7 +425,13 @@
   }
 }
 
-/* Very narrow phones: the language switch stays in the menu only. */
+/* The menu's language switch is only for very narrow phones, where the bar has no room for it. */
+@media (min-width: 360px) {
+  .header__menu-row {
+    display: none;
+  }
+}
+
 @media (max-width: 359px) {
   .header__lang {
     display: none;

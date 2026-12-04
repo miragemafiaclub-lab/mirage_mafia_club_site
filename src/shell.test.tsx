@@ -42,9 +42,19 @@ beforeEach(() => {
   root = createRoot(container);
   window.scrollTo = vi.fn() as typeof window.scrollTo;
   window.matchMedia = vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as never;
+  // The tournaments page carries the podium carousel, which watches its own size.
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   act(() => root.unmount());
   container.remove();
   document.body.style.overflow = "";
