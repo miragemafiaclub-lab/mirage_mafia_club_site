@@ -54,7 +54,7 @@ export const hallOfFame: Translations<{
     outOf: (won, total, pct) => `${won} из ${total} · ${pct}%`,
     showAll: (n) => `Показать всех (${n})`,
     collapse: "Свернуть",
-    note: "Считаем турниры от 30 человек, без серий. Данные: markery.online.",
+    note: "Считаем турниры от 30 человек и финалы iMafia, без серий и Капитанского стола. Данные: markery.online и таблицы финалов iMafia.",
     nominations: {
       mvp: { name: "MVP", about: "Чаще всех признавали лучшим игроком турнира", unit: "MVP" },
       gold: { name: "Победы", about: "Больше всех первых мест на турнирах", unit: "побед" },
@@ -65,7 +65,7 @@ export const hallOfFame: Translations<{
       mafia: { name: "Лучшая мафия", about: "Чаще всех лучшая мафия турнира", unit: "раз" },
       don: { name: "Лучший дон", about: "Чаще всех лучший дон турнира", unit: "раз" },
       killed: { name: "Смертник", about: "Чаще всех убивали первой ночью", unit: "раз" },
-      t30: { name: "Больше всех турниров", about: "Больше всех турниров от 30 человек, без серий", unit: "турниров" },
+      t30: { name: "Больше всех турниров", about: "Больше всех турниров от 30 человек и финалов, без серий", unit: "турниров" },
       games: { name: "Больше всех игр", about: "Больше всех сыгранных игр", unit: "игр" },
       gameWins: { name: "Победы в играх", about: "Больше всех выигранных игр", unit: "побед" },
       winrate: { name: "Винрейт", about: "Процент побед, считаем от 300 игр", unit: "%" },
@@ -103,7 +103,7 @@ export const hallOfFame: Translations<{
     outOf: (won, total, pct) => `${won} of ${total} · ${pct}%`,
     showAll: (n) => `Show all (${n})`,
     collapse: "Show less",
-    note: "We count tournaments of 30+ players, without series. Data: markery.online.",
+    note: "We count tournaments of 30+ players and iMafia finals, without series or the Captain's Table. Data: markery.online and iMafia final tables.",
     nominations: {
       mvp: { name: "MVP", about: "Named the best player of a tournament most often", unit: "MVP" },
       gold: { name: "Wins", about: "Most tournament wins", unit: "wins" },

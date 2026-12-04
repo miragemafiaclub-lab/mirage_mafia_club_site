@@ -1,0 +1,62 @@
+{
+  "source": "Таблицы финалов на imafia.org, присланы скриншотами 2026-12-04. Только игроки клуба; номинацию получает первый в списке.",
+  "finals": [
+    {
+      "name": "iMafia Final 2022",
+      "year": 2022,
+      "players": 10,
+      "results": [
+        { "nick": "Walle", "place": 2, "awards": ["citizen"] },
+        { "nick": "Комар", "place": 6, "awards": [] }
+      ]
+    },
+    {
+      "name": "iMafia Final 2023",
+      "year": 2023,
+      "players": 10,
+      "results": [
+        { "nick": "Логика", "place": 1, "awards": [] },
+        { "nick": "Walle", "place": 3, "awards": [] },
+        { "nick": "Шахматист", "place": 8, "awards": [] },
+        { "nick": "Vegas", "place": 9, "awards": [] }
+      ]
+    },
+    {
+      "name": "iMafia Final 2024",
+      "year": 2024,
+      "players": 10,
+      "results": [
+        { "nick": "Логика", "place": 1, "awards": ["mvp", "don"] },
+        { "nick": "Космічна", "place": 2, "awards": [] },
+        { "nick": "Шахматист", "place": 6, "awards": [] },
+        { "nick": "Walle", "place": 7, "awards": [] },
+        { "nick": "Fenke", "place": 9, "awards": [] }
+      ]
+    },
+    {
+      "name": "IMAFIA FINAL 2025",
+      "year": 2025,
+      "players": 12,
+      "url": "https://imafia.org/tournament/1313",
+      "results": [
+        { "nick": "Walle", "place": 1, "awards": ["mvp", "mafia"] },
+        { "nick": "Космічна", "place": 3, "awards": ["citizen"] },
+        { "nick": "Певица", "place": 4, "awards": ["sheriff"] },
+        { "nick": "filister", "place": 5, "awards": ["don"] },
+        { "nick": "Шахматист", "place": 6, "awards": [] },
+        { "nick": "Sirius ✨", "place": 10, "awards": [] },
+        { "nick": "Sashko", "place": 12, "awards": [] }
+      ]
+    },
+    {
+      "name": "IMAFIA USA FINAL 2025",
+      "year": 2025,
+      "players": 10,
+      "results": [
+        { "nick": "filister", "place": 1, "awards": ["mvp", "citizen"] },
+        { "nick": "sladkiy", "place": 2, "awards": [] },
+        { "nick": "Мэр города", "place": 9, "awards": [] }
+      ]
+    }
+  ]
+}
