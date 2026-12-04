@@ -80,14 +80,27 @@ export function formatDateRange(start: string, end: string, lang: Lang): string 
   return `${a.day}–${b.day} ${month(a.month)} ${a.year}`;
 }
 
-/** Day and month for the date badge: { day: "21–22", month: "ноя" }, { day: "30–1", month: "ноя–дек" }. */
-export function dateBadge(start: string, end: string, lang: Lang): { day: string; month: string } {
+const WEEKDAYS: Record<Lang, string[]> = {
+  ru: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+};
+
+/** Day of the week of a calendar date ("2026-12-05" is a Saturday: 6), the same in every time zone. */
+const weekdayOf = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay();
+
+/**
+ * The calendar-leaf date badge: { month: "ноя", day: "21–22", weekday: "сб–вс" }; across months
+ * { month: "ноя–дек", day: "30–1", weekday: "пн–вт" }.
+ */
+export function dateBadge(start: string, end: string, lang: Lang): { day: string; month: string; weekday: string } {
   const a = parts(start);
   const b = parts(end);
   const short = MONTHS[lang].short;
+  const days = WEEKDAYS[lang];
   return {
     day: start === end ? `${a.day}` : `${a.day}–${b.day}`,
     month: a.month === b.month ? short[a.month] : `${short[a.month]}–${short[b.month]}`,
+    weekday: start === end ? days[weekdayOf(start)] : `${days[weekdayOf(start)]}–${days[weekdayOf(end)]}`,
   };
 }
 

@@ -16,6 +16,7 @@ import {
   readRosterFile,
   stripTags,
 } from "./lib/sources.mjs";
+import { parseImafiaAwards, parseMafgameAwards } from "./lib/awards.mjs";
 
 const dataFile = fileURLToPath(new URL("../src/data/podium.json", import.meta.url));
 
@@ -104,6 +105,7 @@ async function readImafia(period, roster) {
 
     const format = IMAFIA_FORMATS[info.match(/Тип турніра (\S+)/)?.[1]] ?? "single";
     const personal = imafiaPersonalPlaces(html, format);
+    const awards = parseImafiaAwards(html);
     const teams = new Map();
     if (format === "team") {
       for (const row of readImafiaTable(html, "table_results_final")) {
@@ -118,6 +120,7 @@ async function readImafia(period, roster) {
         place: personal.get(playerId),
         team: isPlace(teams.get(playerId)?.place) ? teams.get(playerId) : null,
         profileUrl: `${IMAFIA}/u/${playerId}`,
+        awards: awards.get(playerId) ?? [],
       }));
     if (results.length === 0) continue;
 
@@ -165,6 +168,7 @@ async function readMafgame(period, roster) {
   for (const { id } of listed.values()) {
     const results = readInertiaProps(await fetchText(`${MAFGAME}/tournaments/${id}/results`));
     const tournament = results.tournament;
+    const awards = parseMafgameAwards(tournament.stats);
     const end = addDays(tournament.start_date, (tournament.days || 1) - 1);
     if (end < period.start || end > period.end) continue;
 
@@ -191,6 +195,7 @@ async function readMafgame(period, roster) {
           place: placeOf.get(player.user_id),
           team: null,
           profileUrl: null,
+          awards: awards.get(player.user_id) ?? [],
         },
       ];
     });
