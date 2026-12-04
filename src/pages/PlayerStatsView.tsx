@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import AwardIcon from "../components/AwardIcon";
 import MonthlyChart, { type MonthBar } from "../components/MonthlyChart";
 import { careerStats, type CareerStats } from "../data/hallOfFame";
 import type { ClubPlayer } from "../data/playerDirectory";
@@ -15,12 +16,7 @@ import TrophyCabinet from "./TrophyCabinet";
 /** Fewer months than this read better as a line of text than as a near-empty chart. */
 const CHART_MIN_MONTHS = 3;
 
-const ROLE_AWARDS = [
-  ["citizen", "❤️"],
-  ["sheriff", "⭐"],
-  ["mafia", "🔫"],
-  ["don", "🎩"],
-] as const;
+const ROLE_AWARDS = ["citizen", "sheriff", "mafia", "don"] as const;
 
 /** Whole career across federations (markery.online export): tournaments, wins, awards, games and rating. */
 function CareerBlock({ career }: { career: CareerStats }) {
@@ -34,7 +30,7 @@ function CareerBlock({ career }: { career: CareerStats }) {
     [t.games, String(career.games)],
     [t.winrate, `${formatNumber(career.winrate)}%`],
   ];
-  const roles = ROLE_AWARDS.filter(([key]) => career[key] > 0);
+  const roles = ROLE_AWARDS.filter((key) => career[key] > 0);
   return (
     <section className="player-stats__block player-stats__block--first" aria-labelledby="career-title">
       <h2 className="player-stats__eyebrow" id="career-title">
@@ -57,9 +53,9 @@ function CareerBlock({ career }: { career: CareerStats }) {
           <div className="player-stats__tile player-stats__tile--roles">
             <dt>{t.roles}</dt>
             <dd>
-              {roles.map(([key, icon]) => (
+              {roles.map((key) => (
                 <span key={key} title={t.rolesLabel[key]}>
-                  <span aria-hidden="true">{icon}</span>
+                  <AwardIcon award={key} size={24} className="player-stats__award" />
                   {career[key]}
                   <span className="visually-hidden"> {t.rolesLabel[key]}</span>
                 </span>

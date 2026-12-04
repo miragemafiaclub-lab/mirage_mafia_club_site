@@ -1,4 +1,5 @@
 import data from "./hallOfFame.json";
+import type { Award } from "./podium";
 import { CLUB_PLAYERS, nickKey, type ClubPlayer } from "./playerDirectory";
 
 /** One club member's career numbers (markery.online export, see hallOfFame.json `source`). */
@@ -18,27 +19,29 @@ export type Nomination = {
   key: StatKey;
   side: StatKey;
   icon: string;
+  /** Drawn as the podium's nomination badge instead of the emoji. */
+  award?: Award;
   minGames?: number;
   digits?: number;
 };
 
 export const NOMINATIONS: Nomination[] = [
-  { id: "mvp", group: "tournaments", key: "mvp", side: "t30", icon: "🏆" },
+  { id: "mvp", group: "tournaments", key: "mvp", side: "t30", icon: "🏆", award: "mvp" },
   { id: "gold", group: "tournaments", key: "gold", side: "t30", icon: "🥇" },
   { id: "top3", group: "tournaments", key: "top3", side: "t30", icon: "🏅" },
   { id: "finals", group: "tournaments", key: "finals", side: "t30", icon: "🎯" },
-  { id: "citizen", group: "tournaments", key: "citizen", side: "t30", icon: "❤️" },
-  { id: "sheriff", group: "tournaments", key: "sheriff", side: "t30", icon: "⭐" },
-  { id: "mafia", group: "tournaments", key: "mafia", side: "t30", icon: "🔫" },
-  { id: "don", group: "tournaments", key: "don", side: "t30", icon: "🎩" },
+  { id: "citizen", group: "tournaments", key: "citizen", side: "t30", icon: "❤️", award: "citizen" },
+  { id: "sheriff", group: "tournaments", key: "sheriff", side: "t30", icon: "⭐", award: "sheriff" },
+  { id: "mafia", group: "tournaments", key: "mafia", side: "t30", icon: "🔫", award: "mafia" },
+  { id: "don", group: "tournaments", key: "don", side: "t30", icon: "🎩", award: "don" },
   { id: "killed", group: "tournaments", key: "killed", side: "t30", icon: "💔" },
   { id: "t30", group: "games", key: "t30", side: "years", icon: "🗓️" },
   { id: "games", group: "games", key: "games", side: "t30", icon: "🃏" },
   { id: "gameWins", group: "games", key: "gameWins", side: "games", icon: "✌️" },
   { id: "winrate", group: "games", key: "winrate", side: "games", icon: "📈", minGames: 300, digits: 1 },
-  { id: "wrMafia", group: "games", key: "wrMafia", side: "games", icon: "🔫", minGames: 300, digits: 1 },
-  { id: "wrDon", group: "games", key: "wrDon", side: "games", icon: "🎩", minGames: 300, digits: 1 },
-  { id: "wrSheriff", group: "games", key: "wrSheriff", side: "games", icon: "⭐", minGames: 300, digits: 1 },
+  { id: "wrMafia", group: "games", key: "wrMafia", side: "games", icon: "🔫", award: "mafia", minGames: 300, digits: 1 },
+  { id: "wrDon", group: "games", key: "wrDon", side: "games", icon: "🎩", award: "don", minGames: 300, digits: 1 },
+  { id: "wrSheriff", group: "games", key: "wrSheriff", side: "games", icon: "⭐", award: "sheriff", minGames: 300, digits: 1 },
   { id: "elo", group: "rating", key: "elo", side: "t30", icon: "⚡" },
   { id: "maxElo", group: "rating", key: "maxElo", side: "t30", icon: "🚀" },
   { id: "years", group: "rating", key: "years", side: "t30", icon: "⏳", digits: 1 },

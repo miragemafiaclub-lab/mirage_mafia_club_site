@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import AwardIcon from "../components/AwardIcon";
 import NoPhoto from "../components/NoPhoto";
 import RankTitle from "../components/RankTitle";
 import {
@@ -157,7 +158,7 @@ export default function HallOfFamePage() {
         </button>
         <label className="hof__pick">
           <span className="hof__icon" aria-hidden="true">
-            {nomination.icon}
+            {nomination.award ? <AwardIcon award={nomination.award} size={36} className="hof__award" /> : nomination.icon}
           </span>
           <span className="hof__pick-text">
             <span className="hof__pick-name">

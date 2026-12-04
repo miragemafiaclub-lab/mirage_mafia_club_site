@@ -307,8 +307,8 @@
   color: var(--color-white);
 }
 
-.player-stats__tile--roles dd > span > span[aria-hidden] {
-  font-size: 0.7em;
+.player-stats__award {
+  flex: none;
 }
 
 @container (max-width: 560px) {
