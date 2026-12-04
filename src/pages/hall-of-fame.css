@@ -597,6 +597,15 @@ a.hof__nick:hover {
     font-size: 34px;
   }
 
+  /* A podium column is ~110px: let "99 tournaments 30+" wrap instead of spilling into the next one. */
+  .hof__step .hof__chip {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: 14px;
+    white-space: normal;
+  }
+
   .hof__place {
     font-size: 12px;
   }
