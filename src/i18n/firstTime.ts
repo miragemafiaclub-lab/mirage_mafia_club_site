@@ -30,7 +30,7 @@ export const firstTime: Translations<{
   /** "Вторник и пятница, 18:30" from full weekday names (as in the schedule) and a time. */
   slots: (days: string[], time: string | null) => string;
   timeInTelegram: string;
-  /** "обычно 18:30, точное время в Telegram" for an evening whose exact time is announced. */
+  /** "18:30, точное время в Telegram" for an evening whose exact time is announced. */
   usually: (time: string) => string;
   zl: (n: number) => string;
   payment: string;
@@ -109,7 +109,7 @@ export const firstTime: Translations<{
     recommended: "Для первого раза",
     slots: (days, time) => `${days.map((d, i) => (i ? d.toLowerCase() : d)).join(" и ")}${time ? `, ${time}` : ""}`,
     timeInTelegram: "время в Telegram",
-    usually: (time) => `обычно ${time}, точное время в Telegram`,
+    usually: (time) => `${time}, точное время в Telegram`,
     zl: (n) => `${n} zł`,
     payment: "Оплата в боте. Бот всегда показывает точную цену при записи.",
 
@@ -218,7 +218,7 @@ export const firstTime: Translations<{
     recommended: "Best for a first visit",
     slots: (days, time) => `${days.join(" and ")}${time ? `, ${time}` : ""}`,
     timeInTelegram: "time on Telegram",
-    usually: (time) => `usually ${time}, exact time on Telegram`,
+    usually: (time) => `${time}, exact time on Telegram`,
     zl: (n) => `${n} zł`,
     payment: "You pay in the bot. It always shows the exact price when you sign up.",
 

@@ -9,7 +9,7 @@ export type ScheduleEvent = {
   title: string;
   // Start time, or null when it is announced separately in Telegram.
   time: string | null;
-  // The usual start when `time` is null: shown as "usually 18:30", the exact time is in Telegram.
+  // The usual start when `time` is null: shown as "18:30", the exact time is in Telegram.
   usualTime?: string;
   // Closed evening: shown in the week, but no sign-up and never offered as the next game.
   inviteOnly?: boolean;
