@@ -9,6 +9,7 @@ import ComparePage from "./pages/ComparePage";
 import FirstTimePage from "./pages/FirstTimePage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import PlayersPage from "./pages/PlayersPage";
 import PageLayout from "./pages/PageLayout";
 import PlayerPage from "./pages/PlayerPage";
 import RatingPage from "./pages/RatingPage";
@@ -44,6 +45,8 @@ function Page({ route }: { route: Route }) {
           <FirstTimePage />
         </PageLayout>
       );
+    case "players":
+      return <PlayersPage />;
     case "tournaments":
       return (
         <PageLayout

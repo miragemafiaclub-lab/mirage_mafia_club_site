@@ -90,54 +90,18 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("header scrollspy", () => {
-  it("highlights the home-page section in view", () => {
-    mount("/");
-    act(() => FakeObserver.show("schedule"));
-    expect(current()).toEqual(["Расписание:true"]);
-  });
-
-  it("is off on other pages: reaching the footer does not light up Contacts next to the current page", () => {
+describe("header menu", () => {
+  it("lists the four pages and marks the one being shown", () => {
     mount("/rating");
-    expect(FakeObserver.live.size).toBe(0);
-    act(() => FakeObserver.show("contact"));
+    const items = [...container.querySelectorAll(".header__nav a")].map((a) => `${a.textContent}:${a.getAttribute("href")}`);
+    expect(items).toEqual(["Новичкам:/first-time", "Игроки:/players", "Рейтинг:/rating", "Турниры:/tournaments"]);
     expect(current()).toEqual(["Рейтинг:page"]);
   });
 
-  it("forgets the old highlight after leaving the home page and coming back", () => {
+  it("marks nothing on the home page, and sends the sign-up button to the schedule on the newcomers page", () => {
     mount("/");
-    act(() => FakeObserver.show("players"));
-    expect(current()).toEqual(["Игроки:true"]);
-
-    act(() => go("/rating"));
-    expect(current()).toEqual(["Рейтинг:page"]);
-
-    act(() => go("/"));
     expect(current()).toEqual([]);
-  });
-
-  it("watches a band from under the header to 40% of the screen", () => {
-    mount("/");
-    const [observer] = FakeObserver.live;
-    expect(observer.options?.rootMargin).toMatch(/^-\d+px 0px -60% 0px$/);
-  });
-
-  it("with two sections in the band, the lower one (whose top has passed the band's edge) is current", () => {
-    mount("/");
-    act(() => FakeObserver.show("schedule", "join"));
-    expect(current()).toEqual([]);
-    act(() => FakeObserver.show("about", "schedule"));
-    expect(current()).toEqual(["Расписание:true"]);
-  });
-
-  it("follows a section rendered anew after it started watching (Schedule's build-time markup swapped for the live one)", () => {
-    mount("/");
-    const old = container.querySelector("#schedule")!;
-    old.replaceWith(old.cloneNode(true));
-    // The first report comes from the detached node: the spy re-points the observer at the new one.
-    act(() => FakeObserver.show("about", "schedule"));
-    act(() => FakeObserver.show("about", "schedule"));
-    expect(current()).toEqual(["Расписание:true"]);
+    expect(container.querySelector(".header__cta")?.getAttribute("href")).toBe("/first-time#schedule");
   });
 });
 

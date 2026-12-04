@@ -392,10 +392,6 @@
     --gap: var(--space-3);
   }
 
-  /* Same dark background as the schedule above it: one section gap between the two, not two stacked. */
-  .schedule + .players {
-    padding-top: 0;
-  }
 }
 
 @media (max-width: 480px) {
@@ -440,5 +436,17 @@
 
   .players__grid.is-in .players-card {
     animation: none;
+  }
+}
+
+/* /players: the section is the whole page, so it starts below the fixed header. */
+.players-page .players {
+  min-height: calc(100svh - var(--header-h));
+  padding-top: calc(var(--header-h) + var(--space-8));
+}
+
+@media (max-width: 760px) {
+  .players-page .players {
+    padding-top: calc(var(--header-h) + var(--space-6));
   }
 }

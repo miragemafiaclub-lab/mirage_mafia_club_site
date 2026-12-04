@@ -9,7 +9,9 @@ import aboutTrophies from "../assets/web/about-trophies-640.webp";
 import { CLUB_STATS } from "../data/clubStats";
 import { MAFIA_SCHOOL_URL } from "../data/visit";
 import { about } from "../i18n/about";
-import { useT } from "../i18n/lang";
+import { Link } from "react-router";
+import { useLang, useT } from "../i18n/lang";
+import { scheduleHref } from "../routes";
 import "./About.css";
 
 const IMAFIA_URL = "https://imafia.org/club/35";
@@ -31,6 +33,7 @@ const PHOTO_COLUMNS = [
 ] as const;
 
 export default function About() {
+  const { lang } = useLang();
   const t = useT(about);
   const stats = [
     { key: "players", value: CLUB_STATS.players, ...t.stats.players },
@@ -83,9 +86,9 @@ export default function About() {
           <p className="about__lead">{t.rhythm}</p>
 
           <div className="about__actions">
-            <a className="about__btn about__btn--primary" href="#schedule">
+            <Link className="about__btn about__btn--primary" to={scheduleHref(lang)}>
               {t.cta} <span aria-hidden="true">→</span>
-            </a>
+            </Link>
             <a
               className="about__link"
               href={IMAFIA_URL}

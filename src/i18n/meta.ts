@@ -8,6 +8,7 @@ export const meta: Translations<{
   tournaments: { title: string; description: string };
   firstTime: { title: string; description: string };
   compare: { title: string; description: string };
+  players: { title: string; description: string };
   notFound: { title: string; description: string };
   player: {
     title: (nick: string) => string;
@@ -23,6 +24,10 @@ export const meta: Translations<{
       title: "Mirage Mafia Club — спортивная мафия в Варшаве",
       description:
         "Mirage Mafia Club — клуб спортивной мафии в Варшаве. Открытые игровые вечера по вторникам и пятницам, капитанский стол, день новичка. Ludna 2.",
+    },
+    players: {
+      title: "Игроки клуба — Mirage Mafia Club",
+      description: "Члены Mirage Mafia Club: чемпионы клуба (ЧК) и кандидаты (КЧК), их звания, фото и профили со статистикой iMafia.",
     },
     rating: {
       title: "Рейтинг клуба — Mirage Mafia Club",
@@ -62,6 +67,10 @@ export const meta: Translations<{
       title: "Mirage Mafia Club — sports mafia in Warsaw",
       description:
         "Mirage Mafia Club is a sports mafia club in Warsaw. Open game nights on Tuesdays and Fridays, a captains' table and a newcomers' day. Ludna 2.",
+    },
+    players: {
+      title: "Club players — Mirage Mafia Club",
+      description: "Mirage Mafia Club members: club champions (ЧК) and candidates (КЧК), their ranks, photos and profiles with iMafia stats.",
     },
     rating: {
       title: "Club rating — Mirage Mafia Club",

@@ -3,26 +3,15 @@ import { Link } from "react-router";
 import logo from "../assets/web/logo-128.webp";
 import { videoUrl } from "../data/youtube";
 import { useYoutube } from "../hooks/useYoutube";
-import { header, type NavId, type NavPage } from "../i18n/header";
+import { header, type NavPage } from "../i18n/header";
 import { LANGS, useLang, useT } from "../i18n/lang";
 import { videos } from "../i18n/videos";
 import { useRoute, useSectionHref } from "../RouteContext";
-import { STATIC_PAGES, localize } from "../routes";
+import { STATIC_PAGES, localize, scheduleHref } from "../routes";
 import "./Header.css";
 
-/** Menu items in order: home-page sections and separate pages. Socials and contacts live in the footer. */
-const NAV: ({ section: NavId } | { page: NavPage })[] = [
-  { section: "schedule" },
-  { section: "players" },
-  { page: "rating" },
-  { page: "tournaments" },
-  { page: "firstTime" },
-];
-/**
- * Sections watched by the scrollspy, in page order. Those without a menu item (home, about, join, videos) just
- * clear the highlight, so "Players" doesn't stay lit over the sections below it.
- */
-const SPY_IDS = ["home", "about", "schedule", "join", "players", "videos"];
+/** Menu items in order, each a page of its own. Socials and contacts live in the footer. */
+const NAV: NavPage[] = ["firstTime", "players", "rating", "tournaments"];
 /** Must match the burger breakpoint in Header.css. */
 const DESKTOP_QUERY = "(min-width: 1101px)";
 const MENU_ID = "header-menu";
@@ -69,89 +58,11 @@ function LiveBadge() {
   );
 }
 
-/**
- * The scrollspy's band: from the bottom of the fixed header down to 40% of the viewport. The last section reaching
- * into it is the current one, so a section takes over once its top passes 40% of the screen, and until then the
- * section under the header stays current.
- */
-function spyRootMargin(headerHeight: number) {
-  return `-${Math.round(headerHeight)}px 0px -60% 0px`;
-}
-
-/**
- * Id of the home-page section currently under the header (null on the hero or before any section).
- * Only the home page has these sections: elsewhere the footer (#contact) would light up "Contacts" next to the
- * current page's item, so the spy is off there and nothing is highlighted. `path` keys the result to one page view:
- * a highlight left from an earlier visit is never shown after coming back.
- */
-function useActiveSection(enabled: boolean, path: string) {
-  const [spied, setSpied] = useState<{ path: string; id: string } | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const setActive = (id: string) => setSpied({ path, id });
-    // Sections are siblings of the header, so they exist by the time this effect runs; missing ids are skipped.
-    const find = () => SPY_IDS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
-    let sections = find();
-    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
-
-    const visible = new Set<string>();
-    const pick = () => {
-      // A section can be rendered anew after this effect ran (Schedule swaps its build-time markup for the live
-      // one): the observer would keep watching the detached node, so it is pointed at the new one.
-      if (sections.some((el) => !el.isConnected)) {
-        observer.disconnect();
-        visible.clear();
-        sections = find();
-        sections.forEach((el) => observer.observe(el));
-        return;
-      }
-      // Near the very bottom the last (short) section may never reach the band.
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (atBottom) {
-        setActive(sections[sections.length - 1].id);
-        return;
-      }
-      const current = sections.findLast((el) => visible.has(el.id));
-      if (current) setActive(current.id);
-    };
-
-    const headerHeight = document.querySelector(".header")?.getBoundingClientRect().height ?? 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        pick();
-      },
-      { rootMargin: spyRootMargin(headerHeight) },
-    );
-    sections.forEach((el) => observer.observe(el));
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(pick);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [enabled, path]);
-
-  return enabled && spied?.path === path ? spied.id : null;
-}
-
 export default function Header() {
   const t = useT(header);
   const [menuOpen, setMenuOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const route = useRoute();
-  const active = useActiveSection(route.page === "home", route.path);
 
   // Another page shown without a menu click (browser Back/Forward): the menu must not stay open over it.
   const [menuPath, setMenuPath] = useState(route.path);
@@ -219,29 +130,17 @@ export default function Header() {
   };
 
   const navItems = (onClick?: () => void) =>
-    NAV.map((item) =>
-      "section" in item ? (
-        <li key={item.section}>
-          <SectionLink
-            section={item.section}
-            aria-current={active === item.section ? "true" : undefined}
-            onClick={onClick}
-          >
-            {t.nav[item.section]}
-          </SectionLink>
-        </li>
-      ) : (
-        <li key={item.page}>
-          <Link
-            to={localize(STATIC_PAGES[item.page], route.lang)}
-            aria-current={route.page === item.page ? "page" : undefined}
-            onClick={onClick}
-          >
-            {t.pages[item.page]}
-          </Link>
-        </li>
-      ),
-    );
+    NAV.map((page) => (
+      <li key={page}>
+        <Link
+          to={localize(STATIC_PAGES[page], route.lang)}
+          aria-current={route.page === page ? "page" : undefined}
+          onClick={onClick}
+        >
+          {t.pages[page]}
+        </Link>
+      </li>
+    ));
 
   return (
     <header ref={headerRef} className={`header${menuOpen ? " is-menu-open" : ""}`} onBlur={onHeaderBlur}>
@@ -260,11 +159,11 @@ export default function Header() {
       <div className="header__actions">
         <LiveBadge />
         <LangSwitch className="header__lang" />
-        <SectionLink className="header__cta" section="schedule" onClick={closeMenu}>
+        <Link className="header__cta" to={scheduleHref(route.lang)} onClick={closeMenu}>
           <span className="header__cta-full">{t.cta}</span>
           <span className="header__cta-short">{t.ctaShort}</span>
           <span aria-hidden="true">→</span>
-        </SectionLink>
+        </Link>
         <button
           ref={burgerRef}
           type="button"
@@ -283,12 +182,10 @@ export default function Header() {
           <ul className="header__menu-links">{navItems(closeMenu)}</ul>
         </nav>
         <div className="header__menu-footer">
-          <SectionLink className="header__cta header__menu-cta" section="schedule" onClick={closeMenu}>
+          <Link className="header__cta header__menu-cta" to={scheduleHref(route.lang)} onClick={closeMenu}>
             {t.cta} <span aria-hidden="true">→</span>
-          </SectionLink>
+          </Link>
           <div className="header__menu-row">
-            <div className="header__menu-socials">
-                  </div>
             <LangSwitch className="header__menu-lang" />
           </div>
         </div>

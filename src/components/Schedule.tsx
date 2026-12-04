@@ -6,6 +6,7 @@ import { PRICES_ZL } from "../data/visit";
 import { useClubNow, useHydrated } from "../hooks/useHydrated";
 import { schedule } from "../i18n/schedule";
 import { useLang, useT } from "../i18n/lang";
+import { useRoute } from "../RouteContext";
 import { STATIC_PAGES, localize } from "../routes";
 import "./Schedule.css";
 
@@ -67,6 +68,7 @@ export default function Schedule() {
 function ScheduleView({ now }: { now: Date }) {
   const t = useT(schedule);
   const { lang } = useLang();
+  const onFirstTime = useRoute().page === "firstTime";
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const next = nextGame(now);
   const nextNewcomers = nextGame(now, "newcomers");
@@ -140,7 +142,7 @@ function ScheduleView({ now }: { now: Date }) {
                 {!selected.event.time && selected.event.usualTime && <li className="schedule-next__note">{t.exactTime}</li>}
               </ul>
 
-              {selected.event.kind === "newcomers" && (
+              {selected.event.kind === "newcomers" && !onFirstTime && (
                 <Link className="schedule-next__more" to={localize(STATIC_PAGES.firstTime, lang)}>
                   {t.firstTimeLink} <span aria-hidden="true">→</span>
                 </Link>

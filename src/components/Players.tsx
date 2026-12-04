@@ -28,7 +28,14 @@ function rowEnds(row: HTMLElement): Ends {
   };
 }
 
-export default function Players({ onOpenRoster }: { onOpenRoster: (groupId: GroupId) => void }) {
+export default function Players({
+  onOpenRoster,
+  titleTag: Title = "h2",
+}: {
+  onOpenRoster: (groupId: GroupId) => void;
+  /** h1 when the section is a page of its own (/players). */
+  titleTag?: "h1" | "h2";
+}) {
   const t = useT(playersDict);
   const { lang } = useLang();
   const profileHref = (player: RosterPlayer) => localize(`/players/${rosterPlayer(player.nick)?.slug ?? ""}`, lang);
@@ -98,7 +105,7 @@ export default function Players({ onOpenRoster }: { onOpenRoster: (groupId: Grou
             ))}
           </div>
 
-          <h2 className="players__title">{copy.title}</h2>
+          <Title className="players__title">{copy.title}</Title>
           <p className="players__subtitle">{copy.subtitle}</p>
           <p className="players__lead">{copy.description}</p>
 

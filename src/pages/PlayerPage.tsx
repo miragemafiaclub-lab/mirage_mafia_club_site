@@ -11,8 +11,8 @@ import { players as playersDict } from "../i18n/players";
 import { displayName, textLang } from "../i18n/translit";
 import { usePageData } from "../pageDataCache";
 import { pageDataUrl } from "../pageDataUrl";
-import { useRoute, useSectionHref } from "../RouteContext";
-import { localize } from "../routes";
+import { useRoute } from "../RouteContext";
+import { STATIC_PAGES, localize } from "../routes";
 import PlayerCard from "./PlayerCard";
 import PlayerStatsView from "./PlayerStatsView";
 import "./player-card.css";
@@ -24,7 +24,6 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
   const t = useT(pages).player;
   const groups = useT(playersDict).groups;
   const { lang } = useLang();
-  const sectionHref = useSectionHref();
   const route = useRoute();
   const statsText = useT(profileDict);
   const { data: stats, failed } = usePageData<PlayerStats>(pageDataUrl(route));
@@ -36,7 +35,7 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
 
   return (
     <article className="player-page">
-      <Link className="page__back" to={sectionHref("players")}>
+      <Link className="page__back" to={localize(STATIC_PAGES.players, route.lang)}>
         <span aria-hidden="true">←</span> {t.back}
       </Link>
 
