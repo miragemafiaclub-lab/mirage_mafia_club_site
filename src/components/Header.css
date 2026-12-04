@@ -507,14 +507,14 @@
   }
 }
 
-/* The menu's language switch is only for very narrow phones, where the bar has no room for it. */
-@media (min-width: 360px) {
+/* The menu's language switch is only for narrow phones, where the bar has no room for RU · UA · EN. */
+@media (min-width: 390px) {
   .header__menu-lang {
     display: none;
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   .header__lang {
     display: none;
   }

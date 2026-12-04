@@ -759,8 +759,17 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
   transition: background var(--ease);
 }
 
+.rating-find__submit {
+  transition:
+    background-color var(--ease),
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
 .rating-find__submit:is(:hover, :focus-visible) {
   background: var(--color-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(242, 96, 12, 0.35);
 }
 
 .rating-find__hint,
@@ -818,7 +827,7 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
   display: block;
   margin-top: 2px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
 }
 
@@ -954,7 +963,7 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
 }
 
 .row-details__ring-label span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   color: var(--text-3);

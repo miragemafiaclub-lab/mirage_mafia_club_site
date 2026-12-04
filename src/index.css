@@ -144,6 +144,13 @@ main:focus {
   outline: none;
 }
 
+/* Phones: body text at 16 px, the readable minimum on a small screen. */
+@media (max-width: 600px) {
+  :root {
+    --fs-body: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

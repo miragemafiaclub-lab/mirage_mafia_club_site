@@ -205,8 +205,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 36px;
-  padding: 3px 12px 3px 3px;
+  min-height: 44px;
+  padding: 7px 14px 7px 7px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   font-size: var(--fs-body);
@@ -257,9 +257,11 @@ a.tournament__player:hover {
     color var(--ease);
 }
 
+/* Outline buttons fill with orange under the pointer, like the site's other secondary buttons. */
 .tournament__source:hover {
   border-color: var(--color-orange);
-  color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--btn-primary-fg);
 }
 
 /* ---------- Empty state and the note ---------- */

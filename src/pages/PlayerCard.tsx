@@ -10,6 +10,10 @@ import { pages } from "../i18n/pages";
 import { profile as dict } from "../i18n/profile";
 import { players as playersDict } from "../i18n/players";
 import { textLang } from "../i18n/translit";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "(max-width: 900px) 100vw, 380px";
 
 const ROLE_ORDER = ["don", "mafia", "civilian", "sheriff"] as const;
 /** iMafia's top award, as its profile pages name it (in Ukrainian). */
@@ -60,7 +64,7 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
       <div className={`pcard__top${hasOverall ? "" : " is-plain"}`}>
         <div className={`pcard__photo${player.photo ? "" : " is-empty"}`}>
           {player.photo ? (
-            <img src={player.photo} alt={page.photoAlt(player.nick)} width={480} height={640} />
+            <img {...photoProps(player.photo, PHOTO_SIZES)} alt={page.photoAlt(player.nick)} width={480} height={640} />
           ) : (
             <NoPhoto />
           )}

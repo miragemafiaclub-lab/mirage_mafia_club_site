@@ -8,6 +8,10 @@ import { useT } from "../i18n/lang";
 import { winnersText } from "../i18n/winners";
 import { BUILD_TIME } from "../site";
 import "./Winners.css";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "360px";
 
 // The month list is fixed at build time (the site rebuilds whenever new winner data arrives),
 // so the prerendered HTML and the live page show the same months.
@@ -60,7 +64,7 @@ function Shot({ month, onGone }: { month: WinnerMonth; onGone?: () => void }) {
   return (
     <div className={`winners__shot${onGone ? " is-leaving" : ""}`} onAnimationEnd={onGone}>
       {winner?.photo ? (
-        <img src={winner.photo} alt={onGone ? "" : t.photoAlt(winner.nick)} width={360} height={480} draggable={false} />
+        <img {...photoProps(winner.photo, PHOTO_SIZES)} alt={onGone ? "" : t.photoAlt(winner.nick)} width={360} height={480} draggable={false} />
       ) : (
         <img className="winners__frame-logo" src={logo} alt="" width={480} height={480} draggable={false} />
       )}

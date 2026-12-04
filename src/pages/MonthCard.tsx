@@ -8,6 +8,10 @@ import { profile as dict } from "../i18n/profile";
 import { rating as ratingDict } from "../i18n/rating";
 import { textLang } from "../i18n/translit";
 import { localize } from "../routes";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "(max-width: 700px) 100vw, 480px";
 
 /**
  * "Card of the month": the player's line in the newest monthly rating they played in, as a trading card —
@@ -31,7 +35,7 @@ export default function MonthCard({ player, place }: { player: ClubPlayer; place
   return (
     <Link className={`month-card${medal}`} to={href} title={t.open}>
       <span className="month-card__photo">
-        <img src={player.photo ?? logo} alt="" width={480} height={360} loading="lazy" decoding="async" />
+        <img {...photoProps(player.photo ?? logo, PHOTO_SIZES)} alt="" width={480} height={360} loading="lazy" decoding="async" />
       </span>
       <span className="month-card__rank">
         {place.place}

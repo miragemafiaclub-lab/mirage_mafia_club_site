@@ -9,6 +9,10 @@ import { CHK_BASE, KCHK_BASE, playerTitle, type RosterPlayer } from "../data/pla
 import { localize } from "../routes";
 import NoPhoto from "./NoPhoto";
 import RankTitle from "./RankTitle";
+import { photoProps } from "../data/playerPhoto";
+
+/** Shown width of the photo, for picking the WebP copy. */
+const PHOTO_SIZES = "(max-width: 700px) 45vw, 240px";
 
 type GroupId = "chk" | "kchk";
 
@@ -132,7 +136,7 @@ export default function PlayerRoster({
             replace
           >
             <div className="roster-card__photo" aria-hidden="true">
-              {player.photo ? <img src={player.photo} alt="" width={300} height={400} loading="lazy" decoding="async" /> : <NoPhoto />}
+              {player.photo ? <img {...photoProps(player.photo, PHOTO_SIZES)} alt="" width={300} height={400} loading="lazy" decoding="async" /> : <NoPhoto />}
             </div>
 
             <div className="roster-card__body">

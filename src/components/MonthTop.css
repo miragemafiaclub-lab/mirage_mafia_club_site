@@ -222,7 +222,7 @@ a.month-top__row:is(:hover, :focus-visible) .month-top__nick {
   margin-top: 2px;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-3);
 }
 

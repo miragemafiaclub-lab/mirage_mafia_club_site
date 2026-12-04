@@ -175,6 +175,8 @@
 
 .podium__track {
   display: flex;
+  /* Each card as tall as its own winners: a one-winner event is not stretched to the six-winner one. */
+  align-items: flex-start;
   gap: var(--gap);
   width: max-content;
   /* Room for the card's focus ring and hover lift. */
@@ -400,6 +402,9 @@
 
 .podium-row__link {
   justify-self: start;
+  /* A 44 px tap target around the one-line nick, without moving anything. */
+  padding-block: 10px;
+  margin-block: -10px;
   transition: color var(--ease);
 }
 
@@ -459,11 +464,14 @@
   margin-left: -3px;
 }
 
+/* The dot stays 6 px; the button around it is a 24×44 target. */
 .podium__dot {
   display: grid;
   place-items: center;
-  height: 24px;
-  padding: 0 3px;
+  min-width: 24px;
+  height: 44px;
+  padding: 0 9px;
+  cursor: pointer;
   border: 0;
   background: none;
 }
