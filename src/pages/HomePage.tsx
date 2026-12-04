@@ -5,7 +5,6 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import JoinClub from "../components/JoinClub";
-import MonthTop from "../components/MonthTop";
 import PlayerRoster from "../components/PlayerRoster";
 import Players from "../components/Players";
 import Podium from "../components/Podium";
@@ -46,7 +45,6 @@ export default function HomePage() {
         <Schedule />
         <JoinClub id="join" band more />
         <Players onOpenRoster={openRoster} />
-        <MonthTop />
         <Winners />
         <Podium />
         <Videos />
