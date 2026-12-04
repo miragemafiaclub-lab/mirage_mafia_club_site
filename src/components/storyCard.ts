@@ -19,7 +19,6 @@ export type StoryCardData = {
   awards?: { award: Award; count: number; label: string }[];
   /** The headline in gold (a big-final title) instead of orange. */
   gold?: boolean;
-  footer: string;
 };
 
 export const STORY_W = 1080;
@@ -240,12 +239,4 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
       spacing(ctx, "0px");
     });
   }
-
-  // Footer: the site's address under a short orange line.
-  ctx.fillStyle = ORANGE;
-  ctx.fillRect(cx - 40, STORY_H - 112, 80, 4);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
-  ctx.font = `400 30px ${BODY}`;
-  ctx.textBaseline = "middle";
-  ctx.fillText(data.footer, cx, STORY_H - 66);
 }

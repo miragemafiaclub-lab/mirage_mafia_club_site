@@ -6,7 +6,6 @@ import { DEFAULT_LEAGUE_NAME, formatNumber, formatSigned } from "../data/ratingV
 import type { Lang } from "../i18n/lang";
 import { profile as dict } from "../i18n/profile";
 import { rating as ratingDict } from "../i18n/rating";
-import { SITE_URL } from "../site";
 import type { StoryCardData } from "./storyCard";
 
 type Stat = { label: string; value: string };
@@ -81,7 +80,7 @@ export function storyCardData(player: ClubPlayer, stats: PlayerStats | undefined
   const month = latestMonthPlace(stats, { countedOnly: true });
   const annual = stats?.places.find((p) => DEFAULT_LEAGUE_NAME.test(p.leagueName));
   const annualYear = annual?.leagueName.match(/(\d{4})$/)?.[1] ?? "";
-  const base = { nick: player.nick, photo: player.photo ?? logo, logo, footer: SITE_URL.replace(/^https?:\/\//, "") };
+  const base = { nick: player.nick, photo: player.photo ?? logo, logo };
   const career = careerStats(player);
   if (career) return { ...base, ...careerCard(career, player.nick, lang) };
 
