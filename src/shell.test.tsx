@@ -82,6 +82,9 @@ describe("old links to sections that left the home page", () => {
     ["/#podium", "/tournaments#podium"],
     ["/#winners", "/tournaments#winners"],
     ["/en#winners", "/en/tournaments#winners"],
+    ["/#schedule", "/first-time#schedule"],
+    ["/#join", "/first-time#ft-join"],
+    ["/#players", "/players#players"],
   ])("%s opens %s", (from, to) => {
     mount([from]);
     expect(current).toBe(to);
@@ -97,8 +100,8 @@ describe("old links to sections that left the home page", () => {
   });
 
   it("leaves links to sections still on the home page alone", () => {
-    mount(["/#schedule"]);
-    expect(current).toBe("/#schedule");
+    mount(["/#about"]);
+    expect(current).toBe("/#about");
   });
 });
 
