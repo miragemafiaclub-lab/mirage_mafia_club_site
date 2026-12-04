@@ -83,6 +83,9 @@ async function readImafia(period, roster) {
         return { id: match[1], start: `${year.length === 2 ? `20${year}` : year}-${month}-${day}` };
       },
     );
+    // Past tournaments never run out: an empty first page means the markup changed. Fail rather than
+    // publish a podium without iMafia (the previous file stays).
+    if (page === 1 && items.length === 0) throw new Error("iMafia: no tournaments on the list (markup changed?)");
     listed.push(...items);
     // Multi-day events are listed by their first day, so look a week past the start.
     if (items.length === 0 || items[items.length - 1].start < addDays(period.start, -7)) break;

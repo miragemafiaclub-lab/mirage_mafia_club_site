@@ -22,7 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # The branch as it is when the job starts, not the commit that triggered it: a run queued behind another
+      # sync (concurrency below) must build on that run's data, or its push is rejected.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -34,7 +38,10 @@ jobs:
         if: github.event.schedule != '30 23 * * *'
       # Round photos for the rating table, for anyone new.
       - run: npm run thumbs
+      # The podium writes its file only after both sites were read, so a failure leaves the previous file;
+      # continue-on-error keeps one MafGame/iMafia hiccup (any of ~20 page loads) from dropping the rating sync too.
       - run: npm run sync-podium
+        continue-on-error: true
       # Upcoming tournaments with club members in them. Optional: the script keeps the previous file and exits 0
       # when a site cannot be read, and continue-on-error makes sure even a crash never stops the rating sync.
       - run: npm run sync-tournaments
@@ -51,4 +58,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sync rating, winners, podium and tournaments from iMafia / MafGame"
+          # Someone may have merged into the branch while the job ran: put the data commit on top.
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
