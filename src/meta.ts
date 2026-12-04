@@ -65,6 +65,7 @@ export function pageMeta(route: Route): PageMeta {
     case "firstTime":
     case "compare":
     case "players":
+    case "hallOfFame":
     case "notFound":
       return { ...base, ...t[route.page] };
   }

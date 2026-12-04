@@ -1,0 +1,629 @@
+/* Hall of Fame (HallOfFamePage.tsx): group tabs, a nomination picker, then a podium with photos and a ranked list. */
+.hof {
+  --hof-gold: #f5c046;
+  --hof-silver: #cfd6de;
+  --hof-bronze: #d08a4f;
+  --hof-card: #110f0e;
+}
+
+/* Three groups as tabs sitting on the picker. */
+.hof__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: var(--space-6, 40px);
+}
+
+.hof__group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: transparent;
+  color: var(--color-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.hof__group b {
+  font: 600 22px/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.hof__group span {
+  font-size: var(--fs-ui);
+}
+
+.hof__group:hover {
+  color: var(--color-white);
+}
+
+.hof__group[aria-pressed="true"] {
+  background: var(--hof-card);
+  color: var(--color-white);
+  border-color: rgba(242, 96, 12, 0.6);
+  box-shadow: inset 0 3px 0 var(--color-orange);
+}
+
+.hof__picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 0 0 20px 20px;
+  background: var(--hof-card);
+}
+
+.hof__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.hof__arrow:hover {
+  border-color: var(--color-white);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hof__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hof__pick {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 6px;
+  border-radius: 10px;
+}
+
+.hof__pick:focus-within {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+.hof__icon {
+  flex: none;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.hof__pick-text {
+  display: grid;
+  min-width: 0;
+}
+
+.hof__pick-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 clamp(26px, 4vw, 40px) / 1.05 var(--font-display);
+  text-transform: uppercase;
+}
+
+.hof__pick-name svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  opacity: 0.6;
+}
+
+.hof__pick:hover .hof__pick-name svg {
+  opacity: 1;
+}
+
+.hof__pick-about {
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.hof__pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.hof__count {
+  flex: none;
+  padding-right: 6px;
+  color: var(--color-muted);
+  font-size: var(--fs-ui);
+  text-align: right;
+}
+
+/* Total awards or awards per 30+ tournament. */
+.hof__mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: var(--fs-ui);
+}
+
+.hof__seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--hof-card);
+}
+
+.hof__seg button {
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.hof__seg button[aria-pressed="true"] {
+  background: var(--color-orange);
+  color: #160900;
+}
+
+.hof__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: end;
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hof__stage {
+    animation: hof-in 0.35s ease;
+  }
+}
+
+@keyframes hof-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.hof__photo {
+  flex: none;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 2px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: #1c1410;
+}
+
+.hof__photo img,
+.hof__photo .no-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hof__nick {
+  overflow: hidden;
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.hof__nick:hover {
+  color: var(--color-orange-hover);
+}
+
+.hof__name {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--fs-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hof__rank {
+  flex: none;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.hof__rank .rank-title__gem,
+.hof__rank .rank-title__letter {
+  width: 22px;
+  height: 22px;
+}
+
+.hof__rank .rank-title__letter > span {
+  font-size: 15px;
+}
+
+.hof__stat {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  flex: none;
+}
+
+.hof__chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-muted);
+  font-size: var(--fs-label);
+  white-space: nowrap;
+}
+
+.hof__chip b {
+  font: 600 16px/1 var(--font-display);
+  color: var(--color-white);
+}
+
+.hof__share {
+  color: var(--color-orange);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hof__value {
+  font: 600 36px/1 var(--font-display);
+  white-space: nowrap;
+}
+
+.hof__unit {
+  color: var(--color-muted);
+  font-size: var(--fs-label);
+  white-space: nowrap;
+}
+
+/* Podium: 2nd, 1st, 3rd on steps of different heights. */
+.hof__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.hof__step {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.hof__step .hof__photo {
+  width: 118px;
+  height: 118px;
+  border-width: 3px;
+}
+
+.hof__step.is-1 .hof__photo {
+  width: 150px;
+  height: 150px;
+  border-color: var(--hof-gold);
+  box-shadow: 0 0 0 6px rgba(245, 192, 70, 0.14);
+}
+
+.hof__step.is-2 .hof__photo {
+  border-color: var(--hof-silver);
+}
+
+.hof__step.is-3 .hof__photo {
+  border-color: var(--hof-bronze);
+}
+
+.hof__crown {
+  width: 34px;
+  height: 26px;
+  margin-bottom: -2px;
+  color: var(--hof-gold);
+}
+
+.hof__step .hof__nick {
+  max-width: 100%;
+  margin-top: 6px;
+  font: 600 22px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.hof__step .hof__name {
+  max-width: 100%;
+}
+
+.hof__step .hof__stat {
+  justify-items: center;
+  margin-top: 2px;
+}
+
+.hof__block {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 14px 14px 0 0;
+}
+
+.hof__block .hof__value {
+  font-size: 56px;
+}
+
+.hof__place {
+  font: 600 15px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.is-1 .hof__block {
+  height: 190px;
+  background: linear-gradient(180deg, rgba(245, 192, 70, 0.36), rgba(245, 192, 70, 0.06));
+}
+
+.is-2 .hof__block {
+  height: 140px;
+  background: linear-gradient(180deg, rgba(207, 214, 222, 0.28), rgba(207, 214, 222, 0.05));
+}
+
+.is-3 .hof__block {
+  height: 104px;
+  background: linear-gradient(180deg, rgba(208, 138, 79, 0.3), rgba(208, 138, 79, 0.06));
+}
+
+.is-1 .hof__place {
+  color: var(--hof-gold);
+}
+
+.is-2 .hof__place {
+  color: var(--hof-silver);
+}
+
+.is-3 .hof__place {
+  color: var(--hof-bronze);
+}
+
+/* The rest of the ranking. */
+.hof__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hof__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--hof-card);
+}
+
+.hof__row .hof__photo {
+  width: 60px;
+  height: 60px;
+}
+
+.hof__row-place {
+  flex: none;
+  width: 30px;
+  color: var(--color-muted);
+  font: 600 22px/1 var(--font-display);
+  text-align: center;
+}
+
+.hof__who {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hof__who .hof__nick {
+  font-size: 18px;
+}
+
+.hof__who-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hof__row-value {
+  flex: none;
+  text-align: right;
+}
+
+.hof__more {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.hof__more:hover {
+  border-color: var(--color-white);
+}
+
+.hof__note {
+  margin-top: 32px;
+  color: var(--color-muted);
+  font-size: var(--fs-ui);
+}
+
+@media (max-width: 860px) {
+  .hof__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .hof__group {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 48px;
+    padding: 10px;
+  }
+
+  .hof__group b {
+    font-size: 17px;
+  }
+
+  .hof__group span {
+    font-size: 11px;
+  }
+
+  .hof__picker {
+    gap: 6px;
+    padding: 10px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .hof__arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hof__pick {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .hof__icon {
+    font-size: 24px;
+  }
+
+  .hof__pick-name {
+    font-size: 22px;
+  }
+
+  .hof__pick-about {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .hof__count {
+    display: none;
+  }
+
+  .hof__steps {
+    gap: 6px;
+  }
+
+  .hof__step .hof__photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .hof__step.is-1 .hof__photo {
+    width: 92px;
+    height: 92px;
+  }
+
+  .hof__step .hof__nick {
+    font-size: 16px;
+  }
+
+  .hof__step .hof__name {
+    font-size: 11px;
+  }
+
+  .hof__block .hof__value {
+    font-size: 34px;
+  }
+
+  .hof__place {
+    font-size: 12px;
+  }
+
+  .is-1 .hof__block {
+    height: 140px;
+  }
+
+  .is-2 .hof__block {
+    height: 104px;
+  }
+
+  .is-3 .hof__block {
+    height: 80px;
+  }
+
+  .hof__row {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .hof__row .hof__photo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hof__who {
+    flex: 1 1 140px;
+  }
+
+  .hof__row .hof__value {
+    font-size: 30px;
+  }
+
+  .hof__row .hof__stat {
+    order: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding-left: 40px;
+  }
+}

@@ -8,6 +8,7 @@ import Videos from "./components/Videos";
 import Winners from "./components/Winners";
 import ComparePage from "./pages/ComparePage";
 import FirstTimePage from "./pages/FirstTimePage";
+import HallOfFamePage from "./pages/HallOfFamePage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PlayersPage from "./pages/PlayersPage";
@@ -65,6 +66,12 @@ function Page({ route }: { route: Route }) {
       );
     case "players":
       return <PlayersPage />;
+    case "hallOfFame":
+      return (
+        <PageLayout>
+          <HallOfFamePage />
+        </PageLayout>
+      );
     case "tournaments":
       return (
         <PageLayout after={<Podium />}>

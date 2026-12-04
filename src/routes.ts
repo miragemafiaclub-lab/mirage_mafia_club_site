@@ -2,7 +2,7 @@ import { CLUB_PLAYERS, findPlayer, type ClubPlayer } from "./data/playerDirector
 import { LANGS, type Lang } from "./i18n/lang";
 
 /** Pages that are not the home page or a player profile. */
-export type StaticPageId = "rating" | "tournaments" | "firstTime" | "compare" | "players";
+export type StaticPageId = "rating" | "tournaments" | "firstTime" | "compare" | "players" | "hallOfFame";
 
 export const STATIC_PAGES: Record<StaticPageId, string> = {
   rating: "/rating",
@@ -10,6 +10,7 @@ export const STATIC_PAGES: Record<StaticPageId, string> = {
   firstTime: "/first-time",
   compare: "/compare",
   players: "/players",
+  hallOfFame: "/hall-of-fame",
 };
 
 /** The game schedule: it lives on the newcomers page («Первый раз?»). */

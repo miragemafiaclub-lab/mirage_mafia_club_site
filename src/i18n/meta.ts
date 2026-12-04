@@ -9,6 +9,7 @@ export const meta: Translations<{
   firstTime: { title: string; description: string };
   compare: { title: string; description: string };
   players: { title: string; description: string };
+  hallOfFame: { title: string; description: string };
   notFound: { title: string; description: string };
   player: {
     title: (nick: string) => string;
@@ -41,6 +42,10 @@ export const meta: Translations<{
     firstTime: {
       title: "Первый раз на мафии — Mirage Mafia Club",
       description: "Как проходит игровой вечер в Mirage Mafia Club, сколько стоит, где нас найти и как записаться в первый раз.",
+    },
+    hallOfFame: {
+      title: "Зал славы — Mirage Mafia Club",
+      description: "Зал славы Mirage Mafia Club: кто из членов клуба чаще всех брал MVP, победы и номинации на турнирах, больше всех играл и выше всех в рейтинге.",
     },
     compare: {
       title: "Сравнение игроков — Mirage Mafia Club",
@@ -84,6 +89,10 @@ export const meta: Translations<{
     firstTime: {
       title: "First time at mafia — Mirage Mafia Club",
       description: "What a game night at Mirage Mafia Club looks like, what it costs, how to find us and how to sign up for your first game.",
+    },
+    hallOfFame: {
+      title: "Hall of Fame — Mirage Mafia Club",
+      description: "Mirage Mafia Club Hall of Fame: which members won the most MVPs, tournaments and awards, played the most and rank the highest.",
     },
     compare: {
       title: "Compare players — Mirage Mafia Club",
