@@ -28,7 +28,6 @@ export const rating: Translations<{
   eyebrow: string;
   title: string;
   lead: string;
-  tournamentsLink: string;
   leagueLabel: string;
   seasonLabel: string;
   allTime: string;
@@ -126,7 +125,6 @@ export const rating: Translations<{
     eyebrow: "Рейтинг",
     title: "Рейтинг клуба",
     lead: "Места игроков Mirage по лигам и сезонам iMafia. Найдите себя и посмотрите, сколько не хватает до следующего места. Данные обновляются каждый день.",
-    tournamentsLink: "Ближайшие турниры членов клуба",
     leagueLabel: "Лига",
     seasonLabel: "Сезон",
     allTime: "Весь период",
@@ -241,7 +239,6 @@ export const rating: Translations<{
     eyebrow: "Rating",
     title: "Club rating",
     lead: "Mirage players' places by iMafia league and season. Find yourself and see how much you need for the next place. Updated every day.",
-    tournamentsLink: "Upcoming tournaments of club members",
     leagueLabel: "League",
     seasonLabel: "Season",
     allTime: "All time",

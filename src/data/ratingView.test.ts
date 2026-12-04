@@ -17,6 +17,7 @@ import {
   monthTop,
   otherRoleWins,
   orderLeagues,
+  ratingPageLeagues,
   pickSelection,
   placeChange,
   podiumRows,
@@ -90,6 +91,13 @@ describe("orderLeagues", () => {
     const names = orderLeagues(LEAGUES).map((l) => l.name);
     expect(names.slice(0, 2)).toEqual(["Month Rating", expect.stringMatching(/^Годовой/)]);
     expect(names.slice(2)).toEqual(LEAGUES.map((l) => l.name).filter((n) => n !== "Month Rating" && !/^Годовой/.test(n)));
+  });
+});
+
+describe("ratingPageLeagues", () => {
+  it("keeps only the month and the annual rating, month first", () => {
+    const names = ratingPageLeagues(LEAGUES).map((l) => l.name);
+    expect(names).toEqual(["Month Rating", expect.stringMatching(/^Годовой/)]);
   });
 });
 

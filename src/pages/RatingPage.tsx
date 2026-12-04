@@ -15,6 +15,7 @@ import {
   leagueLabel,
   monthLabel,
   orderLeagues,
+  ratingPageLeagues,
   pickSelection,
   placeChange,
   rankMetric,
@@ -26,7 +27,7 @@ import { useLang, useT } from "../i18n/lang";
 import { rating as dict, type ColumnId } from "../i18n/rating";
 import { textLang } from "../i18n/translit";
 import { usePageData } from "../pageDataCache";
-import { localize, STATIC_PAGES } from "../routes";
+import { localize } from "../routes";
 import RatingPodium from "./RatingPodium";
 import RowDetails from "./RatingRowDetails";
 import "./rating.css";
@@ -105,9 +106,9 @@ function PlayerName({ row, avatar = false }: { row: Pick<RatingRow, "id" | "nick
 
 export default function RatingPage() {
   const t = useT(dict);
-  const { lang } = useLang();
   const { data, failed } = usePageData<StoredRating>("/data/rating.json");
-  const leagues = useMemo(() => (data ? orderLeagues(unpackRating(data)) : null), [data]);
+  const all = useMemo(() => (data ? orderLeagues(unpackRating(data)) : null), [data]);
+  const leagues = useMemo(() => (all ? ratingPageLeagues(all) : null), [all]);
 
   return (
     <section className="rating">
@@ -115,14 +116,11 @@ export default function RatingPage() {
         <p className="page__eyebrow">{t.eyebrow}</p>
         <h1 className="page__title">{t.title}</h1>
         <p className="page__lead">{t.lead}</p>
-        <Link className="rating__tournaments" to={localize(STATIC_PAGES.tournaments, lang)}>
-          {t.tournamentsLink} <span aria-hidden="true">→</span>
-        </Link>
       </header>
-      {leagues && data ? (
+      {all && leagues && data ? (
         <>
           <RatingTables leagues={leagues} updatedAt={data.updatedAt} />
-          <ClubRecords leagues={leagues} />
+          <ClubRecords leagues={all} />
         </>
       ) : (
         <p className="rating__empty" role="status">
