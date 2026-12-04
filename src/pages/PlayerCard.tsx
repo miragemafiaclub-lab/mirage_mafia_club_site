@@ -16,6 +16,15 @@ const ROLE_ORDER = ["don", "mafia", "civilian", "sheriff"] as const;
 const CHAMPION = "Чемпіон iMafia";
 
 /**
+ * Which championship a title was, where iMafia doesn't say: iMafia id → year → note shown after the year.
+ * Kept by hand (the club tells us).
+ */
+const CHAMPION_NOTES: Record<string, Record<number, string>> = {
+  "861": { 2025: "Online" }, // Логика
+  "2330": { 2025: "USA" }, // filister
+};
+
+/**
  * The profile's trading card: photo, the iMafia win rate as the "overall" number, the iMafia rank,
  * the four roles as attributes and the iMafia awards. Without a profile (or before the stats arrive)
  * it is the photo, the nick and the club group.
@@ -91,7 +100,14 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
           <img className="pcard__champion-cup" src={championCup} alt="" width={149} height={280} loading="lazy" decoding="async" />
           <div className="pcard__champion-text">
             <p className="pcard__champion-title">{t.playerCard.champion(championYears.length)}</p>
-            <p className="pcard__champion-years">{championYears.join(" · ")}</p>
+            <p className="pcard__champion-years">
+              {championYears
+                .map((year) => {
+                  const note = player.imafiaId ? CHAMPION_NOTES[player.imafiaId]?.[year] : undefined;
+                  return note ? `${year} (${note})` : String(year);
+                })
+                .join(" · ")}
+            </p>
           </div>
         </div>
       )}
