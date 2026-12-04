@@ -26,7 +26,7 @@ export const meta: Translations<{
         "Mirage Mafia Club — клуб спортивной мафии в Варшаве. Открытые игровые вечера по вторникам и пятницам, капитанский стол, день новичка. Ludna 2.",
     },
     players: {
-      title: "Игроки клуба — Mirage Mafia Club",
+      title: "Члены клуба — Mirage Mafia Club",
       description: "Члены Mirage Mafia Club: чемпионы клуба (ЧК) и кандидаты (КЧК), их звания, фото и профили со статистикой iMafia.",
     },
     rating: {
@@ -69,7 +69,7 @@ export const meta: Translations<{
         "Mirage Mafia Club is a sports mafia club in Warsaw. Open game nights on Tuesdays and Fridays, a captains' table and a newcomers' day. Ludna 2.",
     },
     players: {
-      title: "Club players — Mirage Mafia Club",
+      title: "Club members — Mirage Mafia Club",
       description: "Mirage Mafia Club members: club champions (ЧК) and candidates (КЧК), their ranks, photos and profiles with iMafia stats.",
     },
     rating: {

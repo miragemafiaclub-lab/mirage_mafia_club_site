@@ -326,6 +326,59 @@
   transform: rotate(-45deg);
 }
 
+/* Desktop: the menu sits exactly in the middle of the bar, the logo and the actions share the sides equally.
+   Where the actions are wider than their half (narrow laptops), the grid gives them room rather than overlap. */
+@media (min-width: 1101px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+
+  .header__brand {
+    justify-self: start;
+  }
+
+  .header__actions {
+    justify-self: end;
+  }
+}
+
+/* Desktop bar: the socials are plain icons, so the right side stays light next to the centred menu. */
+@media (min-width: 1101px) {
+  .header__actions > .header__social {
+    width: 34px;
+    border-color: transparent;
+    color: var(--text-2);
+  }
+
+  .header__actions > .header__social:hover {
+    border-color: transparent;
+    color: var(--color-orange);
+  }
+
+  .header__actions > .header__social + .header__social {
+    margin-left: -8px;
+  }
+}
+
+/* Narrow laptops: no room for the socials beside a centred menu; they stay in the footer. */
+@media (min-width: 1101px) and (max-width: 1299px) {
+  .header__actions > .header__social {
+    display: none;
+  }
+}
+
+/* Up to wide screens the button says just «Записаться», so the actions fit their half and the menu stays centred. */
+@media (min-width: 1101px) and (max-width: 1679px) {
+  .header__actions .header__cta-full {
+    display: none;
+  }
+
+  .header__actions .header__cta-short {
+    display: inline;
+  }
+}
+
 /* ---------- Mobile menu panel ---------- */
 .header__menu {
   display: none;
