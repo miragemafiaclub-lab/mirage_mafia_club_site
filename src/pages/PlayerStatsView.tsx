@@ -5,7 +5,7 @@ import { countsForCareer } from "../data/careerRules";
 import { careerStats, type CareerStats } from "../data/hallOfFame";
 import type { ClubPlayer } from "../data/playerDirectory";
 import { latestMonthPlace, totalGames, trophies, type PlayerPlace, type PlayerStats } from "../data/playerStats";
-import { formatDate, formatNumber } from "../data/ratingView";
+import { formatDate, formatNumber, isOnRatingPage } from "../data/ratingView";
 import { useLang, useT, type Lang } from "../i18n/lang";
 import { profile as dict } from "../i18n/profile";
 import { rating as ratingDict } from "../i18n/rating";
@@ -208,11 +208,19 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
                     <td
                       className={`rating-table__num player-stats__place${p.counted && p.place <= 3 ? ` player-stats__podium is-top-${p.place}` : ""}`}
                     >
-                      {/* The whole "3 / 25" is the link, padded to a 44px target. */}
-                      <Link className="rating-table__player player-stats__place-link" to={ratingHref(p, lang)}>
-                        {p.place}
-                        <span className="player-stats__of">&nbsp;/ {p.of}</span>
-                      </Link>
+                      {/* The whole "3 / 25" is the link, padded to a 44px target. Only the month and the annual
+                          rating have a tab on the rating page: a link to another league would open the month. */}
+                      {isOnRatingPage(p.leagueName) ? (
+                        <Link className="rating-table__player player-stats__place-link" to={ratingHref(p, lang)}>
+                          {p.place}
+                          <span className="player-stats__of">&nbsp;/ {p.of}</span>
+                        </Link>
+                      ) : (
+                        <span className="player-stats__place-link">
+                          {p.place}
+                          <span className="player-stats__of">&nbsp;/ {p.of}</span>
+                        </span>
+                      )}
                     </td>
                     <td className="rating-table__num player-stats__points" data-label={t.points}>
                       {formatNumber(p.points)}

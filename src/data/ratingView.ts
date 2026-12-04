@@ -16,9 +16,12 @@ export function orderLeagues(leagues: League[]): League[] {
   return leagues.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(({ l }) => l);
 }
 
+/** Whether the rating page has a tab for this league (only the month and the annual rating). */
+export const isOnRatingPage = (leagueName: string) => leagueName === MONTH_LEAGUE || DEFAULT_LEAGUE_NAME.test(leagueName);
+
 /** The rating page shows only the month and the annual rating; the other iMafia leagues are left out. */
 export function ratingPageLeagues(leagues: League[]): League[] {
-  return orderLeagues(leagues.filter((l) => l.name === MONTH_LEAGUE || DEFAULT_LEAGUE_NAME.test(l.name)));
+  return orderLeagues(leagues.filter((l) => isOnRatingPage(l.name)));
 }
 
 /** The club's annual table, if it has one. */
@@ -58,16 +61,22 @@ export function pickSelection(
   return { league, season };
 }
 
+/** Latin letters that look like Cyrillic ones: iMafia nicks mix them ("Физрyк" with a Latin y). */
+const LOOKALIKES: Record<string, string> = { a: "а", b: "в", c: "с", e: "е", h: "н", i: "і", k: "к", m: "м", o: "о", p: "р", t: "т", x: "х", y: "у" };
+
+/** For search only: nickKey, with ё read as е and Latin look-alikes as Cyrillic, so "мед" finds "Мёд". */
+const searchKey = (nick: string) => nickKey(nick).replace(/ё/g, "е").replace(/[abcehikmoptxy]/g, (c) => LOOKALIKES[c]);
+
 /**
  * "Find yourself": the rows whose nick matches the query, best first (the whole nick, then its start, then
  * anywhere in it), compared loosely (case, spaces, punctuation and emoji ignored). The table is not filtered:
  * the page jumps to the first match, wherever it is.
  */
 export function findRows(rows: RatingRow[], query: string): RatingRow[] {
-  const key = nickKey(query);
+  const key = searchKey(query);
   if (!key) return [];
   const rank = (row: RatingRow) => {
-    const nick = nickKey(row.nick);
+    const nick = searchKey(row.nick);
     if (nick === key) return 0;
     if (nick.startsWith(key)) return 1;
     return nick.includes(key) ? 2 : -1;

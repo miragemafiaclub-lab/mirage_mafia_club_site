@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import logo from "../assets/logo.jpeg";
 import { betterSide, COMPARE_ROWS, compareValues, type ComparePair } from "../data/compare";
-import { CLUB_PLAYERS, findPlayer, nickKey, type ClubPlayer } from "../data/playerDirectory";
+import { CLUB_PLAYERS, findByNick, findPlayer, type ClubPlayer } from "../data/playerDirectory";
 import type { PlayerStats } from "../data/playerStats";
 import { formatNumber } from "../data/ratingView";
 import { useHydrated } from "../hooks/useHydrated";
@@ -17,10 +17,7 @@ import "./compare.css";
 /** Players that have stats to compare: everyone linked to iMafia. */
 const COMPARABLE = CLUB_PLAYERS.filter((p) => p.imafiaId);
 
-function findByNick(nick: string): ClubPlayer | undefined {
-  const key = nickKey(nick);
-  return key ? COMPARABLE.find((p) => nickKey(p.nick) === key) : undefined;
-}
+const findComparable = (nick: string) => findByNick(COMPARABLE, nick);
 
 function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; onPick: (p: ClubPlayer) => void; listId: string }) {
   const t = useT(dict);
@@ -29,7 +26,7 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
   const [error, setError] = useState(false);
 
   const submit = (value: string) => {
-    const found = findByNick(value);
+    const found = findComparable(value);
     setError(!found && value.trim() !== "");
     if (found) onPick(found);
   };
@@ -48,7 +45,7 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
         onChange={(e) => {
           setText(e.target.value);
           // Picking from the suggestions fills the whole nick: compare straight away.
-          if (findByNick(e.target.value)) submit(e.target.value);
+          if (findComparable(e.target.value)) submit(e.target.value);
         }}
         onBlur={(e) => submit(e.target.value)}
       />
