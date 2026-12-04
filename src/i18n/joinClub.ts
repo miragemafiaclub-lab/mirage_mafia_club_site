@@ -114,7 +114,7 @@ export const joinClub: Translations<{
     ],
     newcomers: (zl) => `First time: Newcomers' day, ${zl}\u00a0zł.`,
     bot: "Open the bot",
-    botLabel: "Open the club bot on Telegram (opens in a new tab)",
+    botLabel: "Open the bot on Telegram (opens in a new tab)",
     group: "Club group",
     groupLabel: "The club group on Telegram (opens in a new tab)",
     statuses: [
