@@ -154,7 +154,8 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
         </>
       )}
 
-      {profile && <p className="pcard__source">{t.playerCard.source}</p>}
+      {/* Credit iMafia only for something it put on the card: an empty profile (no rank, no games) shows nothing of it. */}
+      {(hasOverall || hasRoles || championYears.length > 0 || awards.length > 0) && <p className="pcard__source">{t.playerCard.source}</p>}
     </section>
   );
 }
