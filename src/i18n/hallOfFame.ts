@@ -2,6 +2,10 @@ import type { NominationGroup } from "../data/hallOfFame";
 import type { Translations } from "./lang";
 import { ruPlural } from "./plural";
 
+/** "5,3" → a fraction (genitive singular: «5,3 года»), "5" → a whole number (ordinary plural). */
+const yearsForm = (n: string, fraction: string, forms: [string, string, string]) =>
+  /[.,]/.test(n) ? fraction : ruPlural(Number(n), forms);
+
 type Nomination = { name: string; about: string; unit: string };
 
 export const hallOfFame: Translations<{
@@ -49,7 +53,7 @@ export const hallOfFame: Translations<{
     shareUnit: "турниров",
     place: (n) => `${n} место`,
     tournaments30: (n) => `${ruPlural(n, ["турнир", "турнира", "турниров"])} 30+`,
-    yearsInMafia: () => "лет в мафии",
+    yearsInMafia: (n) => yearsForm(n, "года в мафии", ["год в мафии", "года в мафии", "лет в мафии"]),
     gamesCount: (n) => ruPlural(n, ["игра", "игры", "игр"]),
     outOf: (won, total, pct) => `${won} из ${total} · ${pct}%`,
     showAll: (n) => `Показать всех (${n})`,
@@ -98,7 +102,7 @@ export const hallOfFame: Translations<{
     shareUnit: "турнірів",
     place: (n) => `${n} місце`,
     tournaments30: (n) => `${ruPlural(n, ["турнір", "турніри", "турнірів"])} 30+`,
-    yearsInMafia: () => "років у мафії",
+    yearsInMafia: (n) => yearsForm(n, "року в мафії", ["рік у мафії", "роки в мафії", "років у мафії"]),
     gamesCount: (n) => ruPlural(n, ["гра", "гри", "ігор"]),
     outOf: (won, total, pct) => `${won} з ${total} · ${pct}%`,
     showAll: (n) => `Показати всіх (${n})`,

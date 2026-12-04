@@ -29,9 +29,13 @@ export function displayName(name: string, lang: Lang): string {
   return NAME_OVERRIDES[name] ?? transliterate(name);
 }
 
-/** "ru" for Cyrillic text, so the browser hyphenates it correctly even on the English page. */
-export function textLang(text: string): "ru" | undefined {
-  return /[а-яёіїєґ]/i.test(text) ? "ru" : undefined;
+/**
+ * The language of Cyrillic text, so the browser hyphenates (and screen readers pronounce) it correctly even on
+ * another language's page: "uk" when it has letters only Ukrainian uses (і, ї, є, ґ), else "ru".
+ */
+export function textLang(text: string): "ru" | "uk" | undefined {
+  if (/[іїєґ]/i.test(text)) return "uk";
+  return /[а-яё]/i.test(text) ? "ru" : undefined;
 }
 
 /** URL-safe Latin slug: "Логика" → "logika", "Mr. Waggi" → "mr-waggi". Empty for text with no letters or digits. */
