@@ -28,7 +28,7 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
   const statsText = useT(profileDict);
   const { data: stats, failed } = usePageData<PlayerStats>(pageDataUrl(route));
   const isGuest = player.group === "guest";
-  const title = playerTitle(player);
+  const title = playerTitle(player, lang);
   const name = player.name ? displayName(player.name, lang) : "";
   // Guests never wrote a bio, and the roster placeholder is written as if by a club member.
   const bio = player.bio?.length ? player.bio : isGuest ? [] : [PLACEHOLDER_BIO[lang]];

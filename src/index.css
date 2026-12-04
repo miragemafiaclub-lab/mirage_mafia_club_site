@@ -221,3 +221,32 @@ main:focus {
 .rank-title.rank-title--legendary {
   color: #5fd3f5;
 }
+
+/* Letter ranks (S, A, B, C): the letter in a round white badge, in iMafia's colours. */
+.rank-title__letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  background: #f7f7f9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.rank-title__letter > span {
+  font-family: var(--font-body);
+  font-size: 1.5em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  background: var(--rank-ink, linear-gradient(160deg, #eef1f4 15%, #9aa4ae 85%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rank-title.rank-title--s { --rank-ink: linear-gradient(135deg, #8fd3ff 15%, #c7a2ff 50%, #8ab4ff 85%); color: #b7a6ff; }
+.rank-title.rank-title--a { --rank-ink: linear-gradient(160deg, #ffd65c 20%, #eea70f 80%); color: #f5c046; }
+.rank-title.rank-title--b { --rank-ink: linear-gradient(160deg, #e3e7eb 15%, #8f99a3 85%); color: #c4ccd4; }
+.rank-title.rank-title--c { --rank-ink: linear-gradient(160deg, #f0a46c 15%, #b05a22 85%); color: #d98a52; }

@@ -1,4 +1,4 @@
-import type { Translations } from "../i18n/lang";
+import type { Lang, Translations } from "../i18n/lang";
 import alcyonePhoto from "../assets/players/alcyone.jpg";
 import aptahPhoto from "../assets/players/aptah.jpg";
 import arcticaPhoto from "../assets/players/arctica.jpg";
@@ -76,9 +76,11 @@ export type RosterPlayer = {
   bio?: string[];
 };
 
-// The letter ranks (S, A, B, C) are not shown on the site; the named titles are.
-export function playerTitle(player: { rank?: string }) {
-  return player.rank && player.rank.length > 1 ? player.rank : null;
+// Named titles (Immortal, Legendary) are shown as they are; the letter ranks (S, A, B, C) get a word in front.
+export function playerTitle(player: { rank?: string }, lang: Lang) {
+  const rank = player.rank?.trim();
+  if (!rank) return null;
+  return rank.length > 1 ? rank : `${lang === "en" ? "Rank" : "Ранг"} ${rank}`;
 }
 
 // Pulled from the club's official roster on iMafia: https://imafia.org/club/35#club-members
