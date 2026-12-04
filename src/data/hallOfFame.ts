@@ -1,0 +1,76 @@
+import data from "./hallOfFame.json";
+import { CLUB_PLAYERS, nickKey, type ClubPlayer } from "./playerDirectory";
+
+/** One club member's career numbers (markery.online export, see hallOfFame.json `source`). */
+export type CareerStats = (typeof data.players)[number];
+type StatKey = Exclude<keyof CareerStats, "nick">;
+
+export type NominationGroup = "tournaments" | "games" | "rating";
+export const NOMINATION_GROUPS: NominationGroup[] = ["tournaments", "games", "rating"];
+
+/**
+ * A ranked list: `key` is the number that ranks, `side` the number shown beside it.
+ * `minGames` keeps out players with too few games for a rate to mean much; `digits` is for decimals.
+ */
+export type Nomination = {
+  id: string;
+  group: NominationGroup;
+  key: StatKey;
+  side: StatKey;
+  icon: string;
+  minGames?: number;
+  digits?: number;
+};
+
+export const NOMINATIONS: Nomination[] = [
+  { id: "mvp", group: "tournaments", key: "mvp", side: "t30", icon: "🏆" },
+  { id: "gold", group: "tournaments", key: "gold", side: "t30", icon: "🥇" },
+  { id: "top3", group: "tournaments", key: "top3", side: "t30", icon: "🏅" },
+  { id: "finals", group: "tournaments", key: "finals", side: "t30", icon: "🎯" },
+  { id: "citizen", group: "tournaments", key: "citizen", side: "t30", icon: "❤️" },
+  { id: "sheriff", group: "tournaments", key: "sheriff", side: "t30", icon: "⭐" },
+  { id: "mafia", group: "tournaments", key: "mafia", side: "t30", icon: "🔫" },
+  { id: "don", group: "tournaments", key: "don", side: "t30", icon: "🎩" },
+  { id: "killed", group: "tournaments", key: "killed", side: "t30", icon: "💔" },
+  { id: "t30", group: "games", key: "t30", side: "years", icon: "🗓️" },
+  { id: "games", group: "games", key: "games", side: "t30", icon: "🃏" },
+  { id: "gameWins", group: "games", key: "gameWins", side: "games", icon: "✌️" },
+  { id: "winrate", group: "games", key: "winrate", side: "games", icon: "📈", minGames: 300, digits: 1 },
+  { id: "wrMafia", group: "games", key: "wrMafia", side: "games", icon: "🔫", minGames: 300, digits: 1 },
+  { id: "wrDon", group: "games", key: "wrDon", side: "games", icon: "🎩", minGames: 300, digits: 1 },
+  { id: "wrSheriff", group: "games", key: "wrSheriff", side: "games", icon: "⭐", minGames: 300, digits: 1 },
+  { id: "elo", group: "rating", key: "elo", side: "t30", icon: "⚡" },
+  { id: "maxElo", group: "rating", key: "maxElo", side: "t30", icon: "🚀" },
+  { id: "years", group: "rating", key: "years", side: "t30", icon: "⏳", digits: 1 },
+  { id: "cities", group: "rating", key: "cities", side: "t30", icon: "✈️" },
+];
+
+/** For the "% of tournaments" view: only players with at least this many 30+ tournaments. */
+export const MIN_TOURNAMENTS_FOR_SHARE = 20;
+
+export type HallRow = {
+  stats: CareerStats;
+  player?: ClubPlayer;
+  /** Shared places for ties: 1, 2, 2, 4. */
+  place: number;
+  /** The ranked number: the count, or the percentage of 30+ tournaments in the share view. */
+  value: number;
+};
+
+const BY_NICK = new Map(CLUB_PLAYERS.filter((p) => p.group !== "guest").map((p) => [nickKey(p.nick), p]));
+
+/** Rank club members for a nomination. `share` ranks tournament awards per 30+ tournament instead of the total. */
+export function rankNomination(nomination: Nomination, share = false, players: CareerStats[] = data.players): HallRow[] {
+  const perTournament = share && nomination.group === "tournaments";
+  const rows = players
+    .filter((s) => !nomination.minGames || s.games >= nomination.minGames)
+    .filter((s) => !perTournament || s.t30 >= MIN_TOURNAMENTS_FOR_SHARE)
+    .map((stats) => ({ stats, value: perTournament ? (stats[nomination.key] / stats.t30) * 100 : stats[nomination.key] }))
+    .filter((row) => row.value > 0)
+    .sort((a, b) => b.value - a.value || b.stats[nomination.side] - a.stats[nomination.side]);
+  let place = 1;
+  return rows.map((row, i) => {
+    if (i > 0 && row.value !== rows[i - 1].value) place = i + 1;
+    return { ...row, place, player: BY_NICK.get(nickKey(row.stats.nick)) };
+  });
+}

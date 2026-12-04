@@ -13,7 +13,7 @@ import "./Header.css";
 
 const INSTAGRAM_URL = "https://instagram.com/mirage_mafia_club";
 /** Menu items in order, each a page of its own; the newcomers' page sits last, next to the sign-up button. */
-const NAV: NavPage[] = ["players", "rating", "tournaments", "firstTime"];
+const NAV: NavPage[] = ["players", "rating", "tournaments", "hallOfFame", "firstTime"];
 /** Must match the burger breakpoint in Header.css. */
 const DESKTOP_QUERY = "(min-width: 1101px)";
 const MENU_ID = "header-menu";
