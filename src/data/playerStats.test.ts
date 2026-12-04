@@ -43,8 +43,10 @@ describe("buildPlayerStats", () => {
     ]);
   });
 
-  it("counts months as MVP, even one where the player was below the line", () => {
+  it("counts finished months as MVP, even one where the player was below the line", () => {
     expect(stats.mvpMonths).toBe(2);
+    // 23:30 on 31 October in Warsaw (22:30 UTC): October is still in progress.
+    expect(buildPlayerStats({ ...rating, updatedAt: "2026-10-31T22:30:00Z" }, {}, "63").mvpMonths).toBe(1);
     expect(buildPlayerStats(rating, {}, "5").mvpMonths).toBe(1);
   });
 

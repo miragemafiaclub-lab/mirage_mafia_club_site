@@ -40,7 +40,7 @@ export const videos: Translations<{
     title: "Смотрите наши игры",
     lead: "Трансляции и записи игр клуба: можно посмотреть, как играют опытные игроки, до первого визита.",
     channel: "Все видео на YouTube",
-    channelLabel: "YouTube-канал клуба (откроется в новой вкладке)",
+    channelLabel: "Все видео на YouTube, канал клуба (откроется в новой вкладке)",
     live: "Сейчас в эфире",
     liveWatch: "Смотреть трансляцию",
     upcoming: (iso) => {
@@ -60,7 +60,7 @@ export const videos: Translations<{
     title: "Дивіться наші ігри",
     lead: "Трансляції та записи ігор клубу: ще до першого візиту можна подивитися, як грають досвідчені гравці.",
     channel: "Усі відео на YouTube",
-    channelLabel: "YouTube-канал клубу (відкриється в новій вкладці)",
+    channelLabel: "Усі відео на YouTube, канал клубу (відкриється в новій вкладці)",
     live: "Зараз в ефірі",
     liveWatch: "Дивитися трансляцію",
     upcoming: (iso) => {
@@ -80,7 +80,7 @@ export const videos: Translations<{
     title: "Watch our games",
     lead: "Streams and recordings of club games: see how experienced players play before your first visit.",
     channel: "All videos on YouTube",
-    channelLabel: "The club's YouTube channel (opens in a new tab)",
+    channelLabel: "All videos on YouTube, the club's channel (opens in a new tab)",
     live: "Live now",
     liveWatch: "Watch the stream",
     upcoming: (iso) => {

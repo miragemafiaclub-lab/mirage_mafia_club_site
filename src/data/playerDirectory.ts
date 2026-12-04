@@ -31,6 +31,17 @@ type Source = { nick: string; group: ClubPlayer["group"]; imafiaId?: string } & 
 /** Nicks compared loosely: case, spaces, punctuation and emoji do not matter. */
 export const nickKey = (nick: string) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
+/**
+ * The player a typed or picked nick names: the exact nick first, then a loose match (nickKey). Loose keys collide
+ * ("Legion" and "Legion🇺🇦", "Bob" and "Bob_"), so a nick picked from the list must not land on its look-alike.
+ */
+export function findByNick<T extends { nick: string }>(players: T[], nick: string): T | undefined {
+  const exact = players.find((p) => p.nick === nick);
+  if (exact) return exact;
+  const key = nickKey(nick);
+  return key ? players.find((p) => nickKey(p.nick) === key) : undefined;
+}
+
 /** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1", "Гость 2.1"): no page for them. */
 export const isPlaceholderGuest = (nick: string) => /^(гость|guest)\s*(\d+([.,]\d+)*)?$/i.test(nick.trim());
 

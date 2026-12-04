@@ -1,4 +1,4 @@
-import { unpackSeason, type StoredRating } from "./rating";
+import { isMonthOver, unpackSeason, type StoredRating } from "./rating";
 
 type RoleStat = { wins: number; games: number };
 
@@ -68,7 +68,8 @@ export function buildPlayerStats(rating: StoredRating, profiles: Record<string, 
     for (const stored of league.seasons) {
       const season = unpackSeason(stored);
       const row = season.rows.find((r) => r.id === id);
-      if (league.name === MONTH_LEAGUE && season.mvp[0] === id) mvpMonths += 1;
+      // Only finished months: the month in progress can still change its MVP.
+      if (league.name === MONTH_LEAGUE && season.mvp[0] === id && isMonthOver(season, rating.updatedAt)) mvpMonths += 1;
       if (!row) continue;
       places.push({
         leagueId: league.id,

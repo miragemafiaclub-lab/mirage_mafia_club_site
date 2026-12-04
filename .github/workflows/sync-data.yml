@@ -34,8 +34,10 @@ jobs:
       - run: npm ci
       - run: npm run sync-rating
       # A few iMafia profiles per day (roles, prize places, guests' avatars): docs/decisions/0005-profile-sync.md
+      # When every profile fails the script keeps the old file and exits 1; continue-on-error lets the rating publish anyway.
       - run: npm run sync-profiles
         if: github.event.schedule != '30 23 * * *'
+        continue-on-error: true
       # Round photos for the rating table, for anyone new.
       - run: npm run thumbs
       # The podium writes its file only after both sites were read, so a failure leaves the previous file;

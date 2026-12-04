@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { slugify } from "../i18n/translit";
-import { buildDirectory, CLUB_PLAYERS, findPlayer, INDEXED_PLAYERS, isPlaceholderGuest, nickKey, playerByImafiaId } from "./playerDirectory";
+import { buildDirectory, CLUB_PLAYERS, findByNick, findPlayer, INDEXED_PLAYERS, isPlaceholderGuest, nickKey, playerByImafiaId } from "./playerDirectory";
 import { CHK_BASE, KCHK_BASE } from "./players";
 
 describe("slugify", () => {
@@ -86,5 +86,31 @@ describe("helpers", () => {
     expect(isPlaceholderGuest("ShotGuest1")).toBe(false);
     expect(isPlaceholderGuest("Гость Мира")).toBe(false);
     expect(findPlayer("gost-1-1")).toBeUndefined();
+  });
+});
+
+describe("findByNick", () => {
+  const players = [
+    { nick: "Bob_", id: "2042" },
+    { nick: "Legion", id: "2504" },
+    { nick: "Bob", id: "1067" },
+    { nick: "Legion🇺🇦", id: "4120" },
+  ];
+
+  it("takes the exact nick over a look-alike that comes first", () => {
+    expect(findByNick(players, "Bob")?.id).toBe("1067");
+    expect(findByNick(players, "Legion🇺🇦")?.id).toBe("4120");
+  });
+
+  it("still matches loosely typed nicks", () => {
+    expect(findByNick(players, "  legion ")?.id).toBe("2504");
+    expect(findByNick(players, "!!!")).toBeUndefined();
+  });
+
+  // The compare page's pickers offer these nicks: each must open that player, not a look-alike.
+  it("finds every player with an iMafia link by their own nick, unless two share it exactly", () => {
+    const linked = CLUB_PLAYERS.filter((p) => p.imafiaId);
+    const shared = (nick: string) => linked.filter((p) => p.nick === nick).length > 1;
+    for (const player of linked) if (!shared(player.nick)) expect(findByNick(linked, player.nick)).toBe(player);
   });
 });

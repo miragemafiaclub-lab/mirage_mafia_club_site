@@ -78,7 +78,7 @@
 }
 
 /* Desktop: the player card stays in view beside the long stats column instead of leaving an empty column. */
-@media (min-width: 761px) and (min-height: 760px) {
+@media (min-width: 901px) and (min-height: 760px) {
   .player-page__card {
     position: sticky;
     top: calc(var(--header-h) + 24px);

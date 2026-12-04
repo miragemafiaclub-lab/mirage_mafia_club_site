@@ -13,7 +13,7 @@ import {
 } from "../data/hallOfFame";
 import { playerTitle } from "../data/players";
 import { LOCALE, useLang, useT, type Lang } from "../i18n/lang";
-import { hallOfFame as dict } from "../i18n/hallOfFame";
+import { hallOfFame as dict, unitFor } from "../i18n/hallOfFame";
 import { displayName, textLang } from "../i18n/translit";
 import { localize } from "../routes";
 import "./hall-of-fame.css";
@@ -117,7 +117,8 @@ export default function HallOfFamePage() {
   const perTournament = share && nomination.group === "tournaments";
   const rows = rankNomination(nomination, perTournament);
   const text = t.nominations[nomination.id];
-  const unit = perTournament ? t.shareUnit : text.unit;
+  const unit = (row: HallRow) =>
+    perTournament ? t.shareUnit : unitFor(text.unit, row.value, lang, (nomination.digits ?? 0) > 0);
   const value = (row: HallRow) =>
     perTournament ? `${Math.round(row.value)}%` : format(row.value, lang, nomination.digits ?? 0);
 
@@ -213,7 +214,7 @@ export default function HallOfFamePage() {
               <div className="hof__block">
                 <span className="hof__place">{t.place(row.place)}</span>
                 <span className="hof__value">{value(row)}</span>
-                <span className="hof__unit">{unit}</span>
+                <span className="hof__unit">{unit(row)}</span>
               </div>
             </div>
           ))}
@@ -228,7 +229,7 @@ export default function HallOfFamePage() {
                 <Who row={row} lang={lang} />
                 <Stat row={row} nomination={nomination} t={t} lang={lang} />
                 <span className="hof__row-value">
-                  <span className="hof__value">{value(row)}</span> <span className="hof__unit">{unit}</span>
+                  <span className="hof__value">{value(row)}</span> <span className="hof__unit">{unit(row)}</span>
                 </span>
               </li>
             ))}

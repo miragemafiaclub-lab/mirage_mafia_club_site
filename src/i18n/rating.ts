@@ -1,6 +1,6 @@
 import type { RecordId } from "../data/records";
 import type { Translations } from "./lang";
-import { ruPlural } from "./plural";
+import { ruPlural, ukOrdinalNeuter } from "./plural";
 
 /**
  * Rating columns. The first eight are the table's, in order (most important first); the others are only in a
@@ -287,7 +287,7 @@ export const rating: Translations<{
       placeholder: "Ваш нік",
       submit: "Знайти",
       clear: "Очистити",
-      found: (nick, place, counted) => `${nick}: ${place}-е місце${counted ? "" : " (поза заліком)"}.`,
+      found: (nick, place, counted) => `${nick}: ${ukOrdinalNeuter(place)} місце${counted ? "" : " (поза заліком)"}.`,
       notFound: (query) => `«${query}» немає в цій таблиці. Перевірте нік або виберіть іншу лігу.`,
       more: "Ще збіги:",
     },

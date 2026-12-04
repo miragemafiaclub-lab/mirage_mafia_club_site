@@ -1,5 +1,6 @@
 import type { Award, TournamentFormat } from "../data/podium";
 import type { Translations } from "./lang";
+import { ukOrdinalNeuter } from "./plural";
 
 // Russian needs three plural forms ("1 место", "3 места", "8 мест"); English uses the first two.
 export type Forms = [one: string, few: string, many: string];
@@ -92,7 +93,7 @@ export const podiumText: Translations<{
     medals: ["золото", "срібло", "бронза"],
     placeLabel: (place) => `${place} місце`,
     awards: { mvp: "MVP", citizen: "Найкращий мирний", sheriff: "Найкращий шериф", mafia: "Найкраща мафія", don: "Найкращий дон" },
-    teamAlso: (team, place) => `команда «${team}» — ${place}-е місце`,
+    teamAlso: (team, place) => `команда «${team}» — ${ukOrdinalNeuter(place)} місце`,
     teamOnly: (team) => `у команді «${team}»`,
     carousel: "Турніри з призовими місцями",
     prev: "Попередні турніри",
