@@ -94,7 +94,7 @@ describe("header menu", () => {
   it("lists the four pages and marks the one being shown", () => {
     mount("/rating");
     const items = [...container.querySelectorAll(".header__nav a")].map((a) => `${a.textContent}:${a.getAttribute("href")}`);
-    expect(items).toEqual(["Новичкам:/first-time", "Игроки:/players", "Рейтинг:/rating", "Турниры:/tournaments"]);
+    expect(items).toEqual(["Игроки:/players", "Рейтинг:/rating", "Турниры:/tournaments", "Новичкам:/first-time"]);
     expect(current()).toEqual(["Рейтинг:page"]);
   });
 

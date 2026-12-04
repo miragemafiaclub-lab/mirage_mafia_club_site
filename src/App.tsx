@@ -4,6 +4,7 @@ import LangProvider from "./i18n/LangProvider";
 import { savedLang } from "./i18n/lang";
 import { applyHead, headTags, pageMeta } from "./meta";
 import Podium from "./components/Podium";
+import Videos from "./components/Videos";
 import Winners from "./components/Winners";
 import ComparePage from "./pages/ComparePage";
 import FirstTimePage from "./pages/FirstTimePage";
@@ -20,7 +21,8 @@ import { STATIC_PAGES, localize, resolveRoute, type Route } from "./routes";
 /** Home-page sections that moved to pages of their own: old "/#podium" or "/#schedule" links still find them. */
 const MOVED_SECTIONS: Record<string, string> = {
   "#podium": STATIC_PAGES.tournaments,
-  "#winners": STATIC_PAGES.tournaments,
+  "#winners": STATIC_PAGES.rating,
+  "#videos": STATIC_PAGES.rating,
   "#schedule": STATIC_PAGES.firstTime,
   "#join": STATIC_PAGES.firstTime,
   "#players": STATIC_PAGES.players,
@@ -38,7 +40,14 @@ function Page({ route }: { route: Route }) {
       );
     case "rating":
       return (
-        <PageLayout>
+        <PageLayout
+          after={
+            <>
+              <Winners />
+              <Videos />
+            </>
+          }
+        >
           <RatingPage />
         </PageLayout>
       );
@@ -58,14 +67,7 @@ function Page({ route }: { route: Route }) {
       return <PlayersPage />;
     case "tournaments":
       return (
-        <PageLayout
-          after={
-            <>
-              <Podium />
-              <Winners />
-            </>
-          }
-        >
+        <PageLayout after={<Podium />}>
           <TournamentsPage />
         </PageLayout>
       );
