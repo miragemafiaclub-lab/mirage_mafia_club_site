@@ -85,6 +85,11 @@ describe("other parsers", () => {
     expect(new Set(members.map((m) => m.id)).size).toBe(members.length);
   });
 
+  it("fails instead of returning no members when the member list is gone", () => {
+    expect(() => parseMembers(club.replace('id="club-members"', 'id="renamed"'))).toThrow(/no club members/);
+    expect(() => parseMembers(club.replaceAll("players__cards-item-content-name", "x"))).toThrow(/no club members/);
+  });
+
   it("reads avatar and rank from a profile", () => {
     const profile = parseProfile(fixture("profile.html"));
     expect(profile.photoPath).toMatch(/^\/uploads\/users\/middle\//);

@@ -135,15 +135,18 @@ export function parseMvp(nominations) {
     .map((nominee) => String(nominee.id));
 }
 
-/** Club members listed on /club/<id>: iMafia id and nick. */
+/**
+ * Club members listed on /club/<id>: iMafia id and nick. The club always has members, so finding none
+ * means the markup changed: throw rather than let the sync save an empty member list.
+ */
 export function parseMembers(clubHtml) {
   const at = clubHtml.indexOf('id="club-members"');
-  if (at === -1) return [];
-  const block = clubHtml.slice(at);
+  const block = at === -1 ? "" : clubHtml.slice(at);
   const members = new Map();
   for (const m of block.matchAll(/players__cards-item-content-name">\s*<a href="\/u\/(\d+)"><strong>(.*?)<\/strong>/gs)) {
     if (!members.has(m[1])) members.set(m[1], stripTags(m[2]));
   }
+  if (members.size === 0) throw new Error("iMafia: no club members on the club page");
   return [...members].map(([id, nick]) => ({ id, nick }));
 }
 
