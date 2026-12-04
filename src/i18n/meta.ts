@@ -28,7 +28,7 @@ export const meta: Translations<{
     },
     players: {
       title: "Члены клуба — Mirage Mafia Club",
-      description: "Члены Mirage Mafia Club: чемпионы клуба (ЧК) и кандидаты (КЧК), их звания, фото и профили со статистикой iMafia.",
+      description: "Члены Mirage Mafia Club (ЧК) и кандидаты в члены клуба (КЧК), их звания, фото и профили со статистикой iMafia.",
     },
     rating: {
       title: "Рейтинг клуба — Mirage Mafia Club",
@@ -75,7 +75,7 @@ export const meta: Translations<{
     },
     players: {
       title: "Члени клубу — Mirage Mafia Club",
-      description: "Члени Mirage Mafia Club: чемпіони клубу (ЧК) і кандидати (КЧК), їхні звання, фото та профілі зі статистикою iMafia.",
+      description: "Члени Mirage Mafia Club (ЧК) і кандидати в члени клубу (КЧК), їхні звання, фото та профілі зі статистикою iMafia.",
     },
     rating: {
       title: "Рейтинг клубу — Mirage Mafia Club",
@@ -122,7 +122,7 @@ export const meta: Translations<{
     },
     players: {
       title: "Club members — Mirage Mafia Club",
-      description: "Mirage Mafia Club members: club champions (ЧК) and candidates (КЧК), their ranks, photos and profiles with iMafia stats.",
+      description: "Mirage Mafia Club members (ЧК) and candidate members (КЧК), their ranks, photos and profiles with iMafia stats.",
     },
     rating: {
       title: "Club rating — Mirage Mafia Club",
