@@ -61,6 +61,10 @@ const MONTHS: Record<Lang, { long: string[]; short: string[] }> = {
     long: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
     short: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
   },
+  uk: {
+    long: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
+    short: ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"],
+  },
   en: {
     long: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     short: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -82,6 +86,7 @@ export function formatDateRange(start: string, end: string, lang: Lang): string 
 
 const WEEKDAYS: Record<Lang, string[]> = {
   ru: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
+  uk: ["нд", "пн", "вт", "ср", "чт", "пт", "сб"],
   en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
 };
 

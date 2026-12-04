@@ -23,9 +23,9 @@ export function transliterate(text: string): string {
     .join("");
 }
 
-/** A player's real name for display: as written in Russian, Latin letters in English. Nicks are never passed here. */
+/** A player's real name for display: as written (Cyrillic) in Russian and Ukrainian, Latin letters in English. Nicks are never passed here. */
 export function displayName(name: string, lang: Lang): string {
-  if (lang === "ru" || !name) return name;
+  if (lang !== "en" || !name) return name;
   return NAME_OVERRIDES[name] ?? transliterate(name);
 }
 

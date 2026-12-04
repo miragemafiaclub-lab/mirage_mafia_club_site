@@ -65,6 +65,53 @@ export const meta: Translations<{
     },
     defaultImageAlt: "Игроки Mirage Mafia Club",
   },
+  uk: {
+    siteName: "Mirage Mafia Club",
+    locale: "uk_UA",
+    home: {
+      title: "Mirage Mafia Club — спортивна мафія у Варшаві",
+      description:
+        "Mirage Mafia Club — клуб спортивної мафії у Варшаві. Відкриті ігрові вечори щовівторка та щоп’ятниці, «Капітанський стіл», «День новачка». Ludna 2.",
+    },
+    players: {
+      title: "Члени клубу — Mirage Mafia Club",
+      description: "Члени Mirage Mafia Club: чемпіони клубу (ЧК) і кандидати (КЧК), їхні звання, фото та профілі зі статистикою iMafia.",
+    },
+    rating: {
+      title: "Рейтинг клубу — Mirage Mafia Club",
+      description: "Рейтинг гравців Mirage Mafia Club за лігами та сезонами iMafia: місця, бали й зміни позицій.",
+    },
+    tournaments: {
+      title: "Турніри — Mirage Mafia Club",
+      description:
+        "Календар турнірів зі спортивної мафії, у яких грають члени Mirage Mafia Club: Європа й онлайн, на три місяці вперед. А ще призові місця гравців клубу та найкращий гравець кожного місяця.",
+    },
+    firstTime: {
+      title: "Уперше на мафії — Mirage Mafia Club",
+      description: "Як минає ігровий вечір у Mirage Mafia Club, скільки це коштує, де нас знайти та як записатися вперше.",
+    },
+    hallOfFame: {
+      title: "Зала слави — Mirage Mafia Club",
+      description: "Зала слави Mirage Mafia Club: хто з членів клубу найчастіше брав MVP, перемоги й номінації на турнірах, найбільше грав і стоїть найвище в рейтингу.",
+    },
+    compare: {
+      title: "Порівняння гравців — Mirage Mafia Club",
+      description: "Порівняйте двох гравців Mirage Mafia Club: місця в рейтингу, ігри, перемоги та ролі.",
+    },
+    notFound: {
+      title: "Сторінку не знайдено — Mirage Mafia Club",
+      description: "Такої сторінки немає. Поверніться на головну Mirage Mafia Club.",
+    },
+    player: {
+      title: (nick) => `${nick} — гравець Mirage Mafia Club`,
+      description: ({ name, title, joinedAt }) =>
+        joinedAt
+          ? [name, title, `у клубі з ${joinedAt}`].filter(Boolean).join(" · ") + ". Гравець Mirage Mafia Club, Варшава."
+          : "Гравець рейтингу Mirage Mafia Club, Варшава: місця та результати в лігах iMafia.",
+      imageAlt: (nick) => `${nick}, гравець Mirage Mafia Club`,
+    },
+    defaultImageAlt: "Гравці Mirage Mafia Club",
+  },
   en: {
     siteName: "Mirage Mafia Club",
     locale: "en_US",

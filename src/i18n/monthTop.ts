@@ -37,6 +37,23 @@ export const monthTop: Translations<{
     all: "Весь рейтинг",
     listLabel: (month) => `Пятёрка лучших, ${month}`,
   },
+  uk: {
+    months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
+    monthsOf: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
+    eyebrow: (month) => `Рейтинг місяця · ${month}`,
+    title: (month) => `Найкращі гравці ${month}`,
+    rankedByAvg: "Місце рахується за середнім балом за гру.",
+    rankedByPoints: "Місце рахується за сумою балів.",
+    counted: (games) => `У заліку ті, хто зіграв за місяць від ${games} ${ruPlural(games, ["гри", "ігор", "ігор"])}.`,
+    gamesWins: (games, wins) =>
+      `${games} ${ruPlural(games, ["гра", "гри", "ігор"])} · ${wins} ${ruPlural(wins, ["перемога", "перемоги", "перемог"])}`,
+    perGame: "за гру",
+    points: "балів",
+    place: (n) => `${n} місце`,
+    find: "Знайти своє місце",
+    all: "Увесь рейтинг",
+    listLabel: (month) => `П’ятірка найкращих, ${month}`,
+  },
   en: {
     months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     monthsOf: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],

@@ -22,6 +22,16 @@ export const closingCta: Translations<{
     signupLabel: "Записаться через бот клуба в Telegram (откроется в новой вкладке)",
     firstTime: "Первый раз?",
   },
+  uk: {
+    eyebrow: "Приходьте грати",
+    title: "Зіграємо разом?",
+    nextLabel: "Найближча гра",
+    place: "Ludna 2, 5 поверх",
+    fromPrice: (zl) => `від ${zl} zł`,
+    signup: "Записатися через бот",
+    signupLabel: "Записатися через бот клубу в Telegram (відкриється в новій вкладці)",
+    firstTime: "Перший раз?",
+  },
   en: {
     eyebrow: "Come and play",
     title: "Join a game?",

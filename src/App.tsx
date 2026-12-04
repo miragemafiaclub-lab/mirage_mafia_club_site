@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 import LangProvider from "./i18n/LangProvider";
-import { savedLang } from "./i18n/lang";
+import { browserPrefersUk, savedLang } from "./i18n/lang";
 import { applyHead, headTags, pageMeta } from "./meta";
 import Podium from "./components/Podium";
 import Videos from "./components/Videos";
@@ -97,11 +97,13 @@ export default function App() {
     applyHead(headTags(pageMeta(route)));
   }, [route]);
 
-  // Someone who switched to English earlier gets the English home page next time. Old links to
+  // Someone who switched language earlier gets that home page next time; a first visit from a Ukrainian
+  // browser gets the Ukrainian one. Old links to
   // home-page sections that moved to their own pages (MOVED_SECTIONS) are sent there.
   useEffect(() => {
     if (route.page !== "home") return;
-    const lang = route.lang === "ru" && savedLang() === "en" ? "en" : route.lang;
+    const saved = savedLang();
+    const lang = route.lang !== "ru" ? route.lang : (saved ?? (browserPrefersUk() ? "uk" : "ru"));
     const movedTo = Object.hasOwn(MOVED_SECTIONS, hash) ? MOVED_SECTIONS[hash] : undefined;
     if (movedTo) {
       // "#join" was the home page's joining band; on the newcomers page that block is "#ft-join".

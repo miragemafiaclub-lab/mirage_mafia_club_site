@@ -8,7 +8,7 @@ describe("prerender", () => {
     expect(page.html).toContain("<h1");
     expect(page.head).toContain("<title>");
     expect(page.head).toContain('rel="canonical"');
-    expect(page.lang).toBe(path.startsWith("/en") ? "en" : "ru");
+    expect(page.lang).toBe(path.startsWith("/en") ? "en" : path.startsWith("/ua") ? "uk" : "ru");
   });
 
   it("puts the real content into the HTML: the club on home, the schedule for newcomers, the members on /players", () => {
