@@ -5,8 +5,8 @@ export const DAILY_LIMIT = 25;
 export const MAX_AGE_DAYS = 14;
 const DAY_MS = 86_400_000;
 
-/** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1"). */
-export const isPlaceholderGuest = (nick) => /^(гость|guest)\s*\d*$/i.test(nick.trim());
+/** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1", "Гость 2.1"). Same rule as src/data/playerDirectory.ts. */
+export const isPlaceholderGuest = (nick) => /^(гость|guest)\s*(\d+([.,]\d+)*)?$/i.test(nick.trim());
 
 /** Everyone in the stored rating: id, latest nick, games across all tables, and whether they are a club member. */
 export function candidatesFrom(rating) {

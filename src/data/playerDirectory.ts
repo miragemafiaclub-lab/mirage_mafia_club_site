@@ -31,8 +31,8 @@ type Source = { nick: string; group: ClubPlayer["group"]; imafiaId?: string } & 
 /** Nicks compared loosely: case, spaces, punctuation and emoji do not matter. */
 export const nickKey = (nick: string) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
-/** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1"): no page for them. */
-export const isPlaceholderGuest = (nick: string) => /^(гость|guest)\s*\d*$/i.test(nick.trim());
+/** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1", "Гость 2.1"): no page for them. */
+export const isPlaceholderGuest = (nick: string) => /^(гость|guest)\s*(\d+([.,]\d+)*)?$/i.test(nick.trim());
 
 /**
  * Every player with a unique URL slug. Roster players come first and keep plain slugs ("walle", "walle-2"…);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isPlaceholderGuest } from "./playerDirectory";
 import { unpackRating, type RatingRow, type Season, type StoredRating } from "./rating";
 import ratingJson from "./rating.json";
 
@@ -190,7 +191,7 @@ describe("monthTop: the home page's best players of the month", () => {
     expect(top.seasonId).toBe(latest.id);
     expect(top.leagueId).toBe(month.id);
     expect(top.rows.length).toBeLessThanOrEqual(5);
-    const real = (x: { counted: boolean; nick: string }) => x.counted && !/^(гость|guest)\s*\d*$/i.test(x.nick.trim());
+    const real = (x: { counted: boolean; nick: string }) => x.counted && !isPlaceholderGuest(x.nick);
     expect(top.rows.map((x) => x.place)).toEqual(latest.rows.filter(real).slice(0, 5).map((x) => x.place));
   });
 
@@ -207,7 +208,7 @@ describe("monthTop: the home page's best players of the month", () => {
     const rows = latest.rows.map((x, i) => (i === 1 ? { ...x, nick: "Гость1" } : x));
     const top = monthTop([{ ...month, seasons: [{ ...latest, rows }] }])!;
     expect(top.rows.some((x) => x.nick === "Гость1")).toBe(false);
-    expect(top.rows.map((x) => x.place)).toEqual(rows.filter((x) => x.counted && !/^(гость|guest)\s*\d*$/i.test(x.nick.trim())).slice(0, 5).map((x) => x.place));
+    expect(top.rows.map((x) => x.place)).toEqual(rows.filter((x) => x.counted && !isPlaceholderGuest(x.nick)).slice(0, 5).map((x) => x.place));
   });
 
   it("is empty without a monthly league", () => {
