@@ -41,6 +41,7 @@ beforeEach(() => {
   document.body.appendChild(container);
   root = createRoot(container);
   window.scrollTo = vi.fn() as typeof window.scrollTo;
+  Element.prototype.scrollIntoView = vi.fn();
   window.matchMedia = vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as never;
   // The tournaments page carries the podium carousel, which watches its own size.
   vi.stubGlobal(
@@ -73,6 +74,31 @@ describe("language switch", () => {
     click(container.querySelector('.header__lang button[lang="en"]'));
     expect(current).toBe("/en/tournaments");
     expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe("old links to sections that left the home page", () => {
+  it.each([
+    ["/#podium", "/tournaments#podium"],
+    ["/#winners", "/tournaments#winners"],
+    ["/en#winners", "/en/tournaments#winners"],
+  ])("%s opens %s", (from, to) => {
+    mount([from]);
+    expect(current).toBe(to);
+    const section = container.querySelector(to.slice(to.indexOf("#")));
+    expect(section).not.toBeNull();
+    expect(section!.scrollIntoView).toHaveBeenCalled();
+  });
+
+  it("keeps the saved English choice", () => {
+    localStorage.setItem("mmc-lang", "en");
+    mount(["/#podium"]);
+    expect(current).toBe("/en/tournaments#podium");
+  });
+
+  it("leaves links to sections still on the home page alone", () => {
+    mount(["/#schedule"]);
+    expect(current).toBe("/#schedule");
   });
 });
 

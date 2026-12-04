@@ -15,7 +15,10 @@ import PlayerPage from "./pages/PlayerPage";
 import RatingPage from "./pages/RatingPage";
 import TournamentsPage from "./pages/TournamentsPage";
 import { RouteContext } from "./RouteContext";
-import { localize, resolveRoute, type Route } from "./routes";
+import { STATIC_PAGES, localize, resolveRoute, type Route } from "./routes";
+
+/** Home-page sections that moved to the tournaments page: old "/#podium" links still find them. */
+const MOVED_TO_TOURNAMENTS = ["#podium", "#winners"];
 
 function Page({ route }: { route: Route }) {
   switch (route.page) {
@@ -79,10 +82,15 @@ export default function App() {
     applyHead(headTags(pageMeta(route)));
   }, [route]);
 
-  // Someone who switched to English earlier gets the English home page next time.
+  // Someone who switched to English earlier gets the English home page next time. Old links to the podium and the
+  // month winners (once home-page sections, now on the tournaments page) are sent there.
   useEffect(() => {
-    if (route.page === "home" && route.lang === "ru" && savedLang() === "en") {
-      navigate(localize("/", "en") + hash, { replace: true });
+    if (route.page !== "home") return;
+    const lang = route.lang === "ru" && savedLang() === "en" ? "en" : route.lang;
+    if (MOVED_TO_TOURNAMENTS.includes(hash)) {
+      navigate(localize(STATIC_PAGES.tournaments, lang) + hash, { replace: true });
+    } else if (lang !== route.lang) {
+      navigate(localize("/", lang) + hash, { replace: true });
     }
     // Only on arrival: later switches go through the language switch itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
