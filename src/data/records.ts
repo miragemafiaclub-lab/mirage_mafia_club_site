@@ -21,12 +21,12 @@ function bestInAMonth(
   id: RecordId,
   months: Season[],
   value: (row: RatingRow) => number,
-  include: (row: RatingRow) => boolean = () => true,
+  include: (row: RatingRow, season: Season) => boolean = () => true,
 ): ClubRecord | null {
   let best: ClubRecord | null = null;
   for (const season of months) {
     for (const row of season.rows) {
-      if (!include(row)) continue;
+      if (!include(row, season)) continue;
       const v = round(value(row));
       if (v <= 0) continue;
       const holder = { id: row.id, nick: row.nick, month: season.month, year: season.year };
@@ -76,8 +76,14 @@ export function clubRecords(leagues: League[]): ClubRecord[] {
     games: bestInAMonth("games", months, (r) => r.games),
     points: bestInAMonth("points", months, (r) => r.points),
     extra: bestInAMonth("extra", months, (r) => r.extraSum),
-    // Only players above iMafia's "too few games" line: one lucky game is not a record.
-    extraPerGame: bestInAMonth("extraPerGame", months, (r) => r.extraSum / r.games, (r) => r.counted && r.games > 0),
+    // Only players above iMafia's "too few games" line: one lucky game is not a record. A month without the line
+    // (one just begun) counts everyone, so it has nobody above it yet.
+    extraPerGame: bestInAMonth(
+      "extraPerGame",
+      months,
+      (r) => r.extraSum / r.games,
+      (r, season) => season.cutoff !== null && r.counted && r.games > 0,
+    ),
     wins: bestInAMonth("wins", months, (r) => r.wins),
     mvp: mostMvp(months),
   };
