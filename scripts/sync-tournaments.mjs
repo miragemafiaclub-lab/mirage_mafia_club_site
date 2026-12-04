@@ -6,7 +6,7 @@
 // The file is rewritten only when the tournaments change, so a quiet day leaves no diff.
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { addDays, fetchText, IMAFIA, MAFGAME, MAFGAME_CLUB_ID, readRosterFile } from "./lib/sources.mjs";
+import { addDays, fetchText, IMAFIA, MAFGAME, MAFGAME_CLUB_ID, readRosterFile, warsawToday } from "./lib/sources.mjs";
 import {
   classify,
   countryOf,
@@ -28,12 +28,6 @@ const HORIZON_DAYS = 92;
 /** Which roster groups count. The club asked for ЧК (full members); add "КЧК" here to include candidates. */
 const GROUPS = new Set(["ЧК"]);
 const MAX_LIST_PAGES = 10;
-
-/** Today's date in Warsaw, whatever the machine's time zone. */
-function warsawToday() {
-  // en-CA writes dates as YYYY-MM-DD.
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-}
 
 const nickKey = (nick) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 

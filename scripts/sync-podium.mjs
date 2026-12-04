@@ -7,7 +7,7 @@ import {
   fetchText,
   IMAFIA,
   IMAFIA_CLUB_ID,
-  isoDate,
+  lastPeriod,
   MAFGAME,
   MAFGAME_CLUB_ID,
   normalizeNick,
@@ -24,16 +24,8 @@ function isPlace(place) {
   return Number.isInteger(place) && place > 0 && place < 65535;
 }
 
-// The podium covers the last two weeks up to yesterday, so a tournament that ended yesterday shows
-// up the next morning. (It used to wait for a fixed two-week period to close.)
-const PERIOD_DAYS = 14;
-
-function lastPeriod(now) {
-  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-  const start = new Date(yesterday);
-  start.setDate(yesterday.getDate() - (PERIOD_DAYS - 1));
-  return { start: isoDate(start), end: isoDate(yesterday) };
-}
+// The podium covers the last two weeks up to yesterday (Warsaw time: lastPeriod in lib/sources.mjs),
+// so a tournament that ended yesterday shows up the next morning.
 
 async function readRoster() {
   const roster = await readRosterFile();
