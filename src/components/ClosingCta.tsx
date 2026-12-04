@@ -17,7 +17,7 @@ export default function ClosingCta() {
   const { lang } = useLang();
   const game = nextGame(useClubNow());
 
-  const time = game && (game.event.time ?? (game.event.usualTime ? s.usually(game.event.usualTime) : s.timeTba));
+  const time = game && (game.event.time ?? game.event.usualTime ?? s.timeTba);
 
   return (
     <section className="closing-cta" aria-labelledby="closing-cta-title">
