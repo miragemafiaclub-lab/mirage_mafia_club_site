@@ -159,6 +159,8 @@
   container-type: inline-size;
   margin: var(--space-6) calc(-1 * var(--side-padding)) 0;
   overflow-x: auto;
+  /* Podium.tsx sets the height to the tallest card in view; a taller card off to the side is cut, not scrolled to. */
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--side-padding);
@@ -171,6 +173,12 @@
 
 .podium__scroller:focus-visible {
   outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .podium__scroller {
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .podium__track {

@@ -190,7 +190,9 @@ export default function Header() {
     if (menuOpen && next instanceof Node && !e.currentTarget.contains(next)) setMenuOpen(false);
   };
 
-  const navItems = (onClick?: () => void) =>
+  // The bar's menu marks the open page with a line (header__nav-line) that slides to the new item between pages
+  // (a View Transition, motion.css); the burger menu has no line, so the name stays unique.
+  const navItems = (onClick?: () => void, withLine = false) =>
     NAV.map((page) => (
       <li key={page}>
         <Link
@@ -199,6 +201,7 @@ export default function Header() {
           onClick={onClick}
         >
           {t.pages[page]}
+          {withLine && route.page === page && <span className="header__nav-line" aria-hidden="true" />}
         </Link>
       </li>
     ));
@@ -214,7 +217,7 @@ export default function Header() {
       </SectionLink>
 
       <nav className="header__nav" aria-label={t.navLabel}>
-        <ul>{navItems()}</ul>
+        <ul>{navItems(undefined, true)}</ul>
       </nav>
 
       <div className="header__actions">

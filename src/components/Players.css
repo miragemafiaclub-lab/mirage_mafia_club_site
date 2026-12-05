@@ -157,7 +157,8 @@
   --cols: 2;
   --gap: 20px;
   /* Room for the focus ring and the active outline, which the scrolling box would cut. */
-  --ring: 6px;
+  /* Room for the focus ring and the hover lift (motion.css); the negative margin keeps the layout. */
+  --ring: 10px;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
@@ -258,10 +259,6 @@
   border-color: var(--color-orange);
 }
 
-.players-card:hover .players-card__photo img {
-  transform: scale(1.04);
-}
-
 .players-card__photo {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -279,7 +276,6 @@
   object-fit: cover;
   /* Portraits: keep the face in frame when the box is wider than the photo. */
   object-position: center 20%;
-  transition: transform 0.4s ease;
 }
 
 .players-card__photo span {

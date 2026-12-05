@@ -46,9 +46,37 @@
         width: 100%;
         max-width: 1100px;
       }
+      .skip {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 1;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #0a0a0a;
+        font-weight: 600;
+        text-decoration: none;
+        transform: translateY(-200%);
+      }
+      .skip:focus-visible {
+        transform: none;
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      /* 44 px tall to tap; the line under it grows on hover, like the site's menu. */
+      main:focus {
+        outline: none;
+      }
       .logo {
-        display: inline-block;
-        margin-bottom: 24px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-bottom: 12px;
+        background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 calc(50% + 0.9em) / 0% 2px;
+        transition:
+          color 0.2s,
+          background-size 0.32s cubic-bezier(0.65, 0, 0.35, 1);
         font-family: Oswald, Impact, sans-serif;
         font-weight: 600;
         font-size: 14px;
@@ -57,8 +85,9 @@
         color: var(--text-2);
         text-decoration: none;
       }
-      .logo:hover {
-        color: var(--orange);
+      .logo:is(:hover, :focus-visible) {
+        color: #fff;
+        background-size: 100% 2px;
       }
       h1 {
         margin: 0 0 12px;
@@ -97,19 +126,44 @@
         text-decoration: none;
         transition:
           background 0.2s,
-          border-color 0.2s;
+          border-color 0.2s,
+          color 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
       }
-      .btn:hover {
+      .btn span {
+        display: inline-block;
+        transition: transform 0.2s;
+      }
+      /* Same as the site: the outline button floods orange, every button lifts and its arrow nudges forward. */
+      .btn:is(:hover, :focus-visible) {
         border-color: var(--orange);
+        background: var(--orange);
+        color: #0a0a0a;
+        transform: translateY(-1px);
+      }
+      .btn:is(:hover, :focus-visible) span {
+        transform: translateX(4px);
       }
       .btn--primary {
         border-color: var(--orange);
         background: var(--orange);
         color: #0a0a0a;
       }
-      .btn--primary:hover {
+      .btn--primary:is(:hover, :focus-visible) {
         border-color: var(--orange-hover);
         background: var(--orange-hover);
+        box-shadow: 0 10px 24px rgba(242, 96, 12, 0.28);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .btn span {
+          transition: none;
+        }
+        .btn:is(:hover, :focus-visible),
+        .btn:is(:hover, :focus-visible) span {
+          transform: none;
+        }
       }
       .btn:focus-visible,
       .logo:focus-visible {
@@ -174,7 +228,8 @@
     </style>
   </head>
   <body>
-    <main>
+    <a class="skip" href="#main">К содержанию</a>
+    <main id="main" tabindex="-1">
       <div>
         <a class="logo" href="/">Mirage Mafia Club</a>
         <h1>Этой страницы нет за столом</h1>

@@ -98,6 +98,16 @@ describe("header menu", () => {
     expect(current()).toEqual(["Рейтинг:page"]);
   });
 
+  it("draws one sliding line, under the open page in the bar, none in the burger menu", () => {
+    mount("/rating");
+    const lines = [...container.querySelectorAll(".header__nav-line")];
+    expect(lines).toHaveLength(1);
+    expect(lines[0].closest("a")?.textContent).toBe("Рейтинг");
+    expect(lines[0].closest(".header__nav")).not.toBeNull();
+    act(() => go("/tournaments"));
+    expect(container.querySelector(".header__nav-line")?.closest("a")?.textContent).toBe("Турниры");
+  });
+
   it("marks nothing on the home page, and sends the sign-up button to the schedule on the newcomers page", () => {
     mount("/");
     expect(current()).toEqual([]);

@@ -15,7 +15,6 @@ function VideoCard({ video }: { video: YoutubeVideo }) {
         href={videoUrl(video.id)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t.watchLabel(video.title)}
       >
         <span className="videos__thumb">
           <img src={video.thumb} alt="" width={480} height={360} loading="lazy" decoding="async" />
@@ -23,6 +22,7 @@ function VideoCard({ video }: { video: YoutubeVideo }) {
         </span>
         <span className="videos__name">{video.title}</span>
         {video.date && <span className="videos__date">{t.date(video.date)}</span>}
+        <span className="visually-hidden">{t.watchHint}</span>
       </a>
     </li>
   );
