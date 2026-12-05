@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "tournaments": [
     {
       "id": "imafia-1894",
@@ -38,6 +38,24 @@
         {
           "nick": "Lюц",
           "imafiaId": "2991",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "imafia-1777",
+      "source": "iMafia",
+      "title": "Last Chance Online 2026",
+      "url": "https://imafia.org/tournament/1777",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "city": "",
+      "country": null,
+      "kind": "online",
+      "players": [
+        {
+          "nick": "Космічна",
+          "imafiaId": "1233",
           "status": "confirmed"
         }
       ]
@@ -99,6 +117,11 @@
         {
           "nick": "Kamille",
           "imafiaId": "908",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Sirius ✨",
+          "imafiaId": "1142",
           "status": "confirmed"
         },
         {
