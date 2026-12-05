@@ -1,29 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import AwardIcon from "../components/AwardIcon";
+import HofPodium, { Photo, Stat, Who } from "../components/HofPodium";
 import NominationIcon from "../components/NominationIcon";
-import NoPhoto from "../components/NoPhoto";
-import RankTitle from "../components/RankTitle";
 import {
   MIN_TOURNAMENTS_FOR_SHARE,
   NOMINATION_GROUPS,
   NOMINATIONS,
   rankNomination,
   type HallRow,
-  type Nomination,
 } from "../data/hallOfFame";
-import { playerTitle } from "../data/players";
 import { LOCALE, useLang, useT, type Lang } from "../i18n/lang";
 import { hallOfFame as dict, unitFor } from "../i18n/hallOfFame";
-import { displayName, textLang } from "../i18n/translit";
-import { localize } from "../routes";
 import "./hall-of-fame.css";
-import { photoProps } from "../data/playerPhoto";
-
-/** Shown width of the photo, for picking the WebP copy. */
-const PHOTO_SIZES = "120px";
-
-type Dict = (typeof dict)["ru"];
 
 /** Rows shown next to the podium before "show all". */
 const LIST_PREVIEW = 6;
@@ -31,81 +19,11 @@ const LIST_PREVIEW = 6;
 const format = (n: number, lang: Lang, digits = 0) =>
   n.toLocaleString(LOCALE[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
-function Crown() {
-  return (
-    <svg className="hof__crown" viewBox="0 0 34 26" fill="currentColor" aria-hidden="true">
-      <path d="M2 8l7 6 8-12 8 12 7-6-3 16H5z" />
-    </svg>
-  );
-}
-
 function Arrow({ back }: { back?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={back ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
     </svg>
-  );
-}
-
-function Photo({ row }: { row: HallRow }) {
-  const photo = row.player?.photo;
-  return (
-    <span className="hof__photo">
-      {photo ? <img {...photoProps(photo, PHOTO_SIZES)} alt="" width={120} height={120} loading="lazy" decoding="async" /> : <NoPhoto />}
-    </span>
-  );
-}
-
-/** The highlighted 30+ tournaments (or games / years) and, for tournament awards, "N of M · X%". */
-function Stat({ row, nomination, t, lang }: { row: HallRow; nomination: Nomination; t: Dict; lang: Lang }) {
-  const { stats } = row;
-  const side = stats[nomination.side];
-  const label =
-    nomination.side === "t30"
-      ? t.tournaments30(side)
-      : nomination.side === "years"
-        ? t.yearsInMafia(format(side, lang, 1))
-        : t.gamesCount(side);
-  const won = stats[nomination.key];
-  return (
-    <span className="hof__stat">
-      <span className="hof__chip">
-        <b>{format(side, lang, nomination.side === "years" ? 1 : 0)}</b> {label}
-      </span>
-      {nomination.group === "tournaments" && stats.t30 > 0 && (
-        <span className="hof__share">{t.outOf(won, stats.t30, Math.round((won / stats.t30) * 100))}</span>
-      )}
-    </span>
-  );
-}
-
-function Who({ row, lang, big }: { row: HallRow; lang: Lang; big?: boolean }) {
-  const { player, stats } = row;
-  const title = player ? playerTitle(player, lang) : null;
-  const nick = player ? (
-    <Link className="hof__nick" to={localize(`/players/${player.slug}`, lang)} lang={textLang(stats.nick)}>
-      {stats.nick}
-    </Link>
-  ) : (
-    <span className="hof__nick" lang={textLang(stats.nick)}>
-      {stats.nick}
-    </span>
-  );
-  const name = player?.name ? displayName(player.name, lang) : "";
-  return big ? (
-    <>
-      {nick}
-      {name && <span className="hof__name">{name}</span>}
-      {title && <RankTitle className="hof__rank" title={title} />}
-    </>
-  ) : (
-    <span className="hof__who">
-      {nick}
-      <span className="hof__who-line">
-        {title && <RankTitle className="hof__rank" title={title} />}
-        {name && <span className="hof__name">{name}</span>}
-      </span>
-    </span>
   );
 }
 
@@ -133,7 +51,6 @@ export default function HallOfFamePage() {
   };
   const step = (by: number) => choose(inGroup[(index + by + inGroup.length) % inGroup.length].id);
 
-  const podium = [rows[1], rows[0], rows[2]].filter(Boolean);
   const rest = rows.slice(3);
   const shown = open ? rest : rest.slice(0, LIST_PREVIEW);
 
@@ -213,21 +130,7 @@ export default function HallOfFamePage() {
       )}
 
       <div className="hof__stage" key={`${nomination.id}-${perTournament}`}>
-        <div className="hof__steps">
-          {podium.map((row) => (
-            <div key={row.stats.nick} className={`hof__step is-${Math.min(row.place, 3)}`}>
-              {row.place === 1 && <Crown />}
-              <Photo row={row} />
-              <Who row={row} lang={lang} big />
-              <Stat row={row} nomination={nomination} t={t} lang={lang} />
-              <div className="hof__block">
-                <span className="hof__place">{t.place(row.place)}</span>
-                <span className="hof__value">{value(row)}</span>
-                <span className="hof__unit">{unit(row)}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <HofPodium rows={rows} nomination={nomination} perTournament={perTournament} />
 
         <div>
           <ol className="hof__list" start={4}>

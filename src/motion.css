@@ -5,11 +5,14 @@
 
 /* ---------- Page transitions (TransitionRouter.tsx) ----------
    The header stays put (its own snapshot, never moves) while its orange line slides to the new page's item.
-   Under it the old page sinks and fades over the dark background, and the new one rises into place a beat
-   behind. About 500 ms in all. */
+   Under it the new page wipes in from the side the line travels to, over the old one as it dims; then the new page's heading rises into place. About 650 ms in all. */
 
 .header {
   view-transition-name: site-header;
+}
+
+#main h1 {
+  view-transition-name: page-title;
 }
 
 ::view-transition-group(site-header) {
@@ -35,11 +38,28 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: page-dim 420ms ease-in both;
   }
 
   ::view-transition-new(root) {
-    animation: page-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    animation: page-wipe 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  :root[data-page-dir="back"]::view-transition-new(root) {
+    animation-name: page-wipe-back;
+  }
+
+  /* The headings do not travel between pages: the old one goes with its page, the new one rises after the wipe. */
+  ::view-transition-group(page-title) {
+    animation: none;
+  }
+
+  ::view-transition-old(page-title) {
+    display: none;
+  }
+
+  ::view-transition-new(page-title) {
+    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
   }
 
   /* The menu line: the browser moves and stretches it from the old item to the new one. */
@@ -52,17 +72,30 @@
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  @keyframes page-out {
+  @keyframes page-dim {
     to {
-      opacity: 0;
-      transform: translateY(-12px) scale(0.99);
+      opacity: 0.25;
+      transform: scale(0.985);
     }
   }
 
-  @keyframes page-in {
+  /* The new page uncovers from the right (forward along the menu) or from the left (back). */
+  @keyframes page-wipe {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
+  @keyframes page-wipe-back {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes title-rise {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(36px);
     }
   }
 }
@@ -134,7 +167,9 @@
     .rating__meta a,
     .player-page__link,
     .first-time__link,
-    .about__link
+    .about__link,
+    .about__stat-link,
+    .tpath__prize a
   )
   > span[aria-hidden="true"] {
   display: inline-block;
@@ -160,7 +195,10 @@
 }
 
 /* Arrows inside text links (↗) nudge up and out. */
-:is(.rating__meta a, .player-page__link, .first-time__link, .about__link):is(:hover, :focus-visible)
+:is(.rating__meta a, .player-page__link, .first-time__link, .about__link, .about__stat-link, .tpath__prize a):is(
+    :hover,
+    :focus-visible
+  )
   > span[aria-hidden="true"] {
   transform: translate(2px, -2px);
 }
@@ -333,4 +371,20 @@
   :is(.players-card, .roster-card):is(:hover, :focus-visible) :is(.players-card__arrow, .roster-card__arrow) {
     transform: none;
   }
+}
+
+/* ---------- Tournament names on a profile ----------
+   Up to three lines (clamped), so the line is a real underline: it fades in orange under every line. */
+
+.tpath__prize a {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 4px;
+  transition:
+    color var(--ease),
+    text-decoration-color var(--ease);
+}
+
+.tpath__prize a:is(:hover, :focus-visible) {
+  color: var(--color-orange-hover);
+  text-decoration-color: var(--color-orange);
 }

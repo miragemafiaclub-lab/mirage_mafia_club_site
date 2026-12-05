@@ -142,7 +142,8 @@
 
 .videos__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  /* At most three across: the feed has three videos, so a fourth column would stand empty. */
+  grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 300px), calc((100% - 2 * var(--space-5)) / 3)), 1fr));
   gap: var(--space-5);
   margin-top: var(--space-6);
   list-style: none;

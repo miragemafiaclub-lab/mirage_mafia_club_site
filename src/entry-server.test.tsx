@@ -26,6 +26,16 @@ describe("prerender", () => {
     expect(render("/en").pageData).toBe(null);
   });
 
+  it("shows the league on the home page: the Hall of Fame podium and the player of the month, in every language", () => {
+    const ru = render("/").html;
+    expect(ru).toContain("Лига клуба");
+    expect(ru).toContain('class="hof__steps"');
+    expect(ru).toContain('href="/hall-of-fame"');
+    expect(ru).toContain("Игрок месяца");
+    expect(render("/ua").html).toContain('href="/ua/hall-of-fame"');
+    expect(render("/en").html).toContain("Club league");
+  });
+
   it("shows the club records under the rating, in both languages", () => {
     expect(render("/rating").html).toContain("Рекорды клуба");
     expect(render("/en/rating").html).toContain("Club records");

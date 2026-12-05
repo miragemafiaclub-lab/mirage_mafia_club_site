@@ -14,6 +14,15 @@ function opensAnotherPage(from: Location, to: Location) {
   return splitLang(from.pathname).path !== splitLang(to.pathname).path;
 }
 
+/** The pages in the header menu's order (home first): the wipe follows the menu line, right for a page further along. */
+const PAGE_ORDER = ["/", "/players", "/rating", "/tournaments", "/hall-of-fame", "/first-time"];
+
+function pageIndex(location: Location) {
+  const path = splitLang(location.pathname).path;
+  const index = PAGE_ORDER.findIndex((page) => page !== "/" && (path === page || path.startsWith(`${page}/`)));
+  return index === -1 ? (path === "/" ? 0 : PAGE_ORDER.length) : index;
+}
+
 function canAnimate() {
   const doc = document as ViewTransitionDocument;
   return (
@@ -39,6 +48,8 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
         const from = shown.current;
         shown.current = next.location;
         if (opensAnotherPage(from, next.location) && canAnimate()) {
+          // Back towards the start of the menu wipes from the left (motion.css reads it).
+          document.documentElement.dataset.pageDir = pageIndex(next.location) < pageIndex(from) ? "back" : "forward";
           (document as ViewTransitionDocument).startViewTransition!(() => flushSync(() => setState(next)));
         } else {
           setState(next);

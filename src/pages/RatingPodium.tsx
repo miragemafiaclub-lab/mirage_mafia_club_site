@@ -36,7 +36,7 @@ export default function RatingPodium({ season, metric }: { season: Season; metri
         <span className="visually-hidden">{t.podium.place(row.place)}:</span>
       </span>
       <PlayerPhoto id={row.id} size={160} className="podium-card__photo" />
-      <span className="podium-card__nick" lang={textLang(row.nick)}>
+      <span className="podium-card__nick" lang={textLang(row.nick)} title={row.nick}>
         {row.nick}
         <MemberBadge id={row.id} />
       </span>
