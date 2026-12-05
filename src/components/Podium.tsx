@@ -209,10 +209,18 @@ function Arrow({ back }: { back?: boolean }) {
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Which cards are mostly on screen, and whether the strip is at either end; kept up to date on scroll and resize. */
+/** The strip's padding above and below the cards (Podium.css, .podium__track). */
+const TRACK_PAD = 12;
+
+/**
+ * Which cards are mostly on screen, whether the strip is at either end, and how tall the strip should be:
+ * as tall as the tallest card in view, so a short card is not left above a hole the size of the longest one.
+ * Kept up to date on scroll and resize.
+ */
 function useCarousel(count: number) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(() => Array.from({ length: count }, (_, i) => i < FIRST_VISIBLE));
+  const [height, setHeight] = useState<number>();
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(count <= FIRST_VISIBLE);
 
@@ -221,13 +229,14 @@ function useCarousel(count: number) {
     if (!scroller) return;
     const box = scroller.getBoundingClientRect();
     const cards = [...scroller.querySelectorAll<HTMLElement>(".podium-slide")];
-    setVisible(
-      cards.map((card) => {
-        const rect = card.getBoundingClientRect();
-        const shown = Math.min(rect.right, box.right) - Math.max(rect.left, box.left);
-        return shown / rect.width > 0.6;
-      }),
-    );
+    const inView = cards.map((card) => {
+      const rect = card.getBoundingClientRect();
+      const shown = Math.min(rect.right, box.right) - Math.max(rect.left, box.left);
+      return shown / rect.width > 0.6;
+    });
+    setVisible(inView);
+    const tallest = Math.max(0, ...cards.filter((_, i) => inView[i]).map((card) => card.offsetHeight));
+    setHeight(tallest > 0 ? Math.ceil(tallest) + TRACK_PAD : undefined);
     setAtStart(scroller.scrollLeft <= 2);
     setAtEnd(scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2);
   }, []);
@@ -244,6 +253,9 @@ function useCarousel(count: number) {
     scroller.addEventListener("scroll", onScroll, { passive: true });
     const resize = new ResizeObserver(onScroll);
     resize.observe(scroller);
+    // The cards' own size changes too (fonts arriving, a narrower window wrapping the names).
+    const track = scroller.firstElementChild;
+    if (track) resize.observe(track);
     return () => {
       cancelAnimationFrame(frame);
       scroller.removeEventListener("scroll", onScroll);
@@ -269,7 +281,7 @@ function useCarousel(count: number) {
     goTo(Math.max(0, Math.min(count - 1, from + direction)));
   };
 
-  return { scrollerRef, visible, atStart, atEnd, goTo, step };
+  return { scrollerRef, visible, height, atStart, atEnd, goTo, step };
 }
 
 export default function Podium() {
@@ -277,7 +289,7 @@ export default function Podium() {
   const t = useT(podiumText);
   const cards = podiumCards(PODIUM_TOURNAMENTS);
   const totals = podiumTotals(cards);
-  const { scrollerRef, visible, atStart, atEnd, goTo, step } = useCarousel(cards.length);
+  const { scrollerRef, visible, height, atStart, atEnd, goTo, step } = useCarousel(cards.length);
   const scrolls = !(atStart && atEnd);
   const medals = [totals.gold, totals.silver, totals.bronze];
 
@@ -328,7 +340,14 @@ export default function Podium() {
       ) : (
         <>
           {/* Focusable, so the arrow keys scroll it; touch swipes it natively. */}
-          <div className="podium__scroller" ref={scrollerRef} role="region" aria-label={t.carousel} tabIndex={0}>
+          <div
+            className="podium__scroller"
+            ref={scrollerRef}
+            role="region"
+            aria-label={t.carousel}
+            tabIndex={0}
+            style={height ? { height } : undefined}
+          >
             <ul className="podium__track">
               {cards.map((card) => (
                 <li className="podium-slide" key={card.tournament.url}>

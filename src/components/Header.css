@@ -111,9 +111,22 @@
   transform: scaleX(0.5);
 }
 
-.header__nav a[aria-current="true"]::after,
+/* The open page: a real element instead of ::after, so it can slide between items (motion.css). */
 .header__nav a[aria-current="page"]::after {
+  content: none;
+}
+
+.header__nav a[aria-current="true"]::after {
   transform: scaleX(1);
+}
+
+.header__nav-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--color-orange);
 }
 
 /* ---------- Actions ---------- */

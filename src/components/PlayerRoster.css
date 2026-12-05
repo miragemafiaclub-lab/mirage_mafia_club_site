@@ -114,7 +114,9 @@
   grid-auto-rows: max-content;
   align-content: start;
   overflow-y: auto;
-  padding-right: 14px;
+  /* The top padding is room for the hover lift (motion.css); the margin keeps the grid where it was. */
+  margin-top: -8px;
+  padding: 8px 14px 0 0;
   scrollbar-color: var(--color-orange) rgba(255, 255, 255, 0.08);
   scrollbar-width: thin;
   transition: grid-template-columns 0.2s ease;
