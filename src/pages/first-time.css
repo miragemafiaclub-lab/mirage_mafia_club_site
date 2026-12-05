@@ -364,8 +364,8 @@
 
 /* ---------- FAQ ---------- */
 
+/* Full width, like the rules above; the answers keep a readable line (68ch) inside it. */
 .first-time__faq {
-  max-width: 820px;
   margin-top: var(--space-5);
   border-top: 1px solid var(--color-line);
 }
