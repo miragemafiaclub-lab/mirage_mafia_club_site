@@ -51,7 +51,7 @@ function changeView(view: View, change: Change): View {
   };
 }
 
-// A swipe across the phone has to travel this far to turn the month.
+// A swipe across the card has to travel this far to turn the month.
 const SWIPE_MIN = 40;
 
 function reducedMotion() {
@@ -107,7 +107,7 @@ export default function Winners() {
     { value: String(MONTHLY_WINNERS), lines: t.stats.monthly },
     { value: CLUB_STATS.tournamentWins, lines: t.stats.wins },
     { value: CLUB_STATS.players, lines: t.stats.players },
-    { value: "3", lines: t.stats.years },
+    { value: "3+", lines: t.stats.years },
   ];
 
   function show(key: string, towards?: Direction) {
@@ -186,14 +186,15 @@ export default function Winners() {
 
 
             <div
-              className="winners__phone"
+              className="winners__card"
               onPointerDown={onSwipeStart}
               onPointerUp={onSwipeEnd}
               onPointerCancel={onSwipeCancel}
               onPointerLeave={onSwipeCancel}
             >
-              <span className="winners__phone-notch" aria-hidden="true" />
-
+              <svg className="winners__card-lines" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M-20 360 L380 100 M-20 400 L380 140 M-20 440 L380 180" />
+              </svg>
               <div className="winners__frame">
                 {leaving && (
                   <Shot month={leaving} onGone={() => change({ type: "gone" })} key={`out-${leaving.key}`} />
@@ -215,7 +216,6 @@ export default function Winners() {
                     <span aria-hidden="true">→</span>
                   </a>
                 )}
-                <span className="winners__frame-home" aria-hidden="true" />
               </div>
             </div>
 

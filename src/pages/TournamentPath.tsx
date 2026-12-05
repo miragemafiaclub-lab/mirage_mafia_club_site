@@ -75,7 +75,7 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
             </span>
             <span className="visually-hidden">{t.medal(prize.place)}: </span>
             <a href={`https://imafia.org/tournament/${prize.id}`} target="_blank" rel="noopener noreferrer">
-              {prize.name}
+              {prize.name} <span aria-hidden="true">↗</span>
             </a>
           </p>
           {meta.length > 0 && <p className="tpath__meta">{meta.join(" · ")}</p>}

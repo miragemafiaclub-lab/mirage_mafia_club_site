@@ -1,11 +1,12 @@
 .winners-page {
-  --phone-h: max(380px, calc(80vh - 250px));
-  --phone-w: calc((var(--phone-h) - 28px) * 0.4865 + 22px);
+  /* The month's card: a 3:4 photo inside a 10 px gold frame. */
+  --card-h: max(380px, calc(80vh - 250px));
+  --card-w: calc((var(--card-h) - 20px) * 0.75 + 20px);
 }
 
 .winners {
   position: relative;
-  /* One light tone for the whole section: dark type, the dark phone and orange on top of it. */
+  /* One light tone for the whole section: dark type, the dark card and orange on top of it. */
   background: var(--color-light);
   color: var(--color-bg);
   padding: 76px var(--side-padding) 20px;
@@ -131,11 +132,11 @@
 .winners__showcase {
   --word-gap: 20px;
   position: relative;
-  /* The phone stays in the middle; the month name stands up beside it, the arrows sit under it. */
+  /* The card stays in the middle; the month name stands up beside it, the arrows sit under it. */
   display: grid;
-  grid-template-columns: 1fr calc(var(--phone-w) / 2) calc(var(--phone-w) / 2) 1fr;
+  grid-template-columns: 1fr calc(var(--card-w) / 2) calc(var(--card-w) / 2) 1fr;
   grid-template-areas:
-    "word phone phone ."
+    "word card card ."
     ". prev next .";
   align-content: center;
   column-gap: 0;
@@ -144,7 +145,7 @@
   min-width: 0;
 }
 
-/* The month name, read bottom to top along the phone's left edge, never under it.
+/* The month name, read bottom to top along the card's left edge, never under it.
    During a change the old and the new name share one cell. */
 
 .winners__nav {
@@ -193,80 +194,51 @@
   transform: translateX(2px);
 }
 
-.winners__phone {
-  grid-area: phone;
+/* The month's winner as a gold trading card, like the player cards on the profiles. */
+.winners__card {
+  grid-area: card;
   align-self: center;
   justify-self: center;
   position: relative;
+  isolation: isolate;
   z-index: 1;
-  width: min(var(--phone-w), 100%);
-  padding: 14px 11px;
-  border-radius: 40px;
-  background: linear-gradient(160deg, #333333 0%, #0c0c0c 65%);
-  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.35), 0 0 46px rgba(242, 96, 12, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  width: min(var(--card-w), 100%);
+  padding: 10px;
+  border: 1px solid rgba(227, 179, 65, 0.8);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 60% at 90% 0%, rgba(227, 179, 65, 0.2), transparent 60%),
+    #15110e;
+  box-shadow:
+    0 0 0 6px rgba(227, 179, 65, 0.14),
+    0 0 46px rgba(227, 179, 65, 0.22),
+    0 30px 60px rgba(0, 0, 0, 0.35);
   /* A sideways swipe turns the month; vertical drags still scroll the page. */
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
 }
 
-.winners__phone::before,
-.winners__phone::after {
-  content: "";
+.winners__card-lines {
   position: absolute;
-  background: #1a1a1a;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-.winners__phone::before {
-  right: -3px;
-  top: 116px;
-  width: 4px;
-  height: 56px;
-  border-radius: 0 3px 3px 0;
-}
-
-.winners__phone::after {
-  left: -3px;
-  top: 86px;
-  width: 4px;
-  height: 68px;
-  border-radius: 3px 0 0 3px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 38px 0 0 #1a1a1a;
-}
-
-.winners__phone-notch {
-  position: absolute;
-  top: 23px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 74px;
-  height: 18px;
-  background: #050505;
-  border-radius: var(--radius-lg);
-  z-index: 3;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #e3b341;
+  stroke-width: 1;
+  opacity: 0.14;
 }
 
 .winners__frame {
   position: relative;
-  aspect-ratio: 9 / 18.5;
-  border-radius: 29px;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: radial-gradient(120% 120% at 30% 20%, rgba(242, 96, 12, 0.22), transparent 60%),
     linear-gradient(160deg, #2a1a12 0%, #14100e 70%);
-}
-
-.winners__frame-home {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  width: 94px;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.6);
 }
 
 /* One month's picture. It carries the frame's own background, so a month
@@ -327,14 +299,16 @@
   font-weight: 600;
   font-size: 18px;
   text-transform: uppercase;
-  color: var(--color-orange);
+  color: #f5c046;
   line-height: 1.08;
   margin-bottom: 6px;
 }
 
 .winners__frame-nick {
-  font-size: var(--fs-body);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
   letter-spacing: var(--ls-tight);
   text-transform: uppercase;
   color: var(--color-white);
@@ -454,7 +428,7 @@
     padding-top: 90px;
   }
 
-  /* The caption inside the phone names the month here. */
+  /* The caption inside the card names the month here. */
 
   .winners__layout {
     grid-template-columns: 1fr;
@@ -467,7 +441,7 @@
     height: auto;
   }
 
-  /* The phone's width is a share of the showcase; the photos inside are
+  /* The card's width is a share of the showcase; the photos inside are
      out of flow, so the showcase needs a width of its own here. */
   .winners__showcase {
     width: 100%;
@@ -513,7 +487,7 @@
   }
 
   .winners__showcase {
-    grid-template-areas: ". phone phone .";
+    grid-template-areas: ". card card .";
   }
 
   .winners__nav {
@@ -555,12 +529,12 @@
   }
 
   /* Entrance, once, when the showcase scrolls into view:
-     the phone comes from the right, the month name from the left. */
-  .winners__phone {
+     the card comes from the right, the month name from the left. */
+  .winners__card {
     transition: opacity 0.7s ease-out, transform 0.7s var(--winners-out);
   }
 
-  .js .winners__showcase:not(.is-in) .winners__phone {
+  .js .winners__showcase:not(.is-in) .winners__card {
     opacity: 0;
     transform: translateX(64px);
   }

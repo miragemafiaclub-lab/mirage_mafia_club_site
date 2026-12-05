@@ -261,7 +261,7 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
     <>
       <div className="rating__controls">
         <div
-          className={`rating__leagues${leagueEnds.start ? "" : " is-scrolled"}${leagueEnds.end ? " is-end" : ""}`}
+          className={`rating__leagues${LEAGUES.length <= 3 ? " is-few" : ""}${leagueEnds.start ? "" : " is-scrolled"}${leagueEnds.end ? " is-end" : ""}`}
           role="group"
           aria-label={t.leagueLabel}
           ref={leaguesRef}

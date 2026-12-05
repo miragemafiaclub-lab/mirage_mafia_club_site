@@ -465,6 +465,16 @@
     --fade-r: 0px;
   }
 
+  /* Two or three leagues: they wrap onto a second line instead of hiding one past the edge. */
+  .rating__leagues.is-few {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .rating__league {
     flex: none;
   }
@@ -616,15 +626,23 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
   height: 118px;
 }
 
+/* A square crop of any photo: in the grid cell height: 100% does not resolve, so a tall portrait showed only its top. */
 .podium-card__photo img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
+/* Long nicks stop at two lines with an ellipsis; the full one is the card's title and the link's name. */
 .podium-card__nick {
+  display: -webkit-box;
   max-width: 100%;
   margin-top: var(--space-1);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
@@ -1156,8 +1174,10 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
 
 /* ---------- Club records ---------- */
 
+/* The last block before the light winners band: room below it, like every other section's end. */
 .records {
   margin-top: var(--section-y);
+  padding-bottom: var(--section-y);
 }
 
 .records__title {

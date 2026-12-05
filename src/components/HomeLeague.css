@@ -1,0 +1,158 @@
+/* Home: the league block (HomeLeague.tsx). The podium uses hall-of-fame.css, the gold card Winners.css. */
+
+.league {
+  padding: var(--section-y) var(--side-padding);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(50% 60% at 85% 30%, rgba(227, 179, 65, 0.08), transparent 70%),
+    var(--color-bg);
+  color: var(--color-white);
+}
+
+.league__head {
+  max-width: 640px;
+}
+
+.league__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.league__eyebrow::after {
+  content: "";
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: var(--color-orange);
+}
+
+.league__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  text-transform: uppercase;
+}
+
+.league__lead {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+}
+
+.league__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: var(--space-7);
+}
+
+.league__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  text-transform: uppercase;
+}
+
+/* The podium is not sticky here: it is the whole block, not a column beside a list. */
+.league__hof .hof__steps {
+  position: static;
+}
+
+.league__more {
+  margin-top: var(--space-6);
+}
+
+.league__month {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.league__card {
+  display: block;
+  width: min(340px, 100%);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+.league__card .winners__frame,
+.league__card .winners__frame-overlay > span,
+.league__card .winners__frame-text > span {
+  display: block;
+}
+
+.league__card .winners__frame img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.league__card-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: var(--color-white);
+  transition:
+    background-color var(--ease),
+    border-color var(--ease),
+    color var(--ease),
+    transform var(--ease);
+}
+
+.league__card:is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 6px rgba(227, 179, 65, 0.2),
+    0 0 60px rgba(227, 179, 65, 0.3),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.league__card:is(:hover, :focus-visible) .winners__frame img {
+  transform: scale(1.05);
+}
+
+.league__card:is(:hover, :focus-visible) .league__card-arrow {
+  background: #f5c046;
+  border-color: #f5c046;
+  color: #1a1206;
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .league__card:is(:hover, :focus-visible),
+  .league__card:is(:hover, :focus-visible) .winners__frame img,
+  .league__card:is(:hover, :focus-visible) .league__card-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .league__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .league__month {
+    align-items: center;
+  }
+}

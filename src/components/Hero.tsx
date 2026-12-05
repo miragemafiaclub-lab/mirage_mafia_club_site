@@ -28,7 +28,7 @@ export default function Hero() {
     );
     const day = dayDiff === 0 ? t.today : dayDiff === 1 ? t.tomorrow : t.days[weekIndex(game.date)];
     // Street only: the floor in CLUB_PLACE.address is Russian-only.
-    gameLine = [day, game.event.time ?? (game.event.usualTime ? `~${game.event.usualTime}` : t.timeTbd), CLUB_PLACE.address.split(",")[0]].join(", ");
+    gameLine = [day, game.event.time ?? game.event.usualTime ?? t.timeTbd, CLUB_PLACE.address.split(",")[0]].join(", ");
   }
 
   return (
@@ -66,7 +66,7 @@ export default function Hero() {
             <span className="hero__next-dot" />
             {t.nextLabel}:{" "}
             <span className="hero__next-value">
-              {[t.tomorrow, "~18:30", CLUB_PLACE.address.split(",")[0]].join(", ")} · {t.fromPrice(MIN_PRICE_ZL)}
+              {[t.tomorrow, "18:30", CLUB_PLACE.address.split(",")[0]].join(", ")} · {t.fromPrice(MIN_PRICE_ZL)}
             </span>
           </p>
         )}
