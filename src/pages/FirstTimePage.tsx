@@ -44,6 +44,11 @@ function useWhen(): (kind: EveningKind) => string | null {
   };
 }
 
+/** Ludna 2 (OpenStreetMap geocode), on an OpenStreetMap embed: no cookies, no API key. */
+const CLUB_LAT = 52.2331;
+const CLUB_LON = 21.03788;
+const MAP_EMBED = `https://www.openstreetmap.org/export/embed.html?bbox=${CLUB_LON - 0.008},${CLUB_LAT - 0.0035},${CLUB_LON + 0.008},${CLUB_LAT + 0.0035}&layer=mapnik&marker=${CLUB_LAT},${CLUB_LON}`;
+
 export default function FirstTimePage() {
   const t = useT(firstTime);
   const { lang } = useLang();
@@ -162,6 +167,9 @@ export default function FirstTimePage() {
           <a className="page__btn first-time__map" href={MAP_URL} target="_blank" rel="noopener noreferrer" aria-label={t.mapLabel}>
             {t.map} <span aria-hidden="true">↗</span>
           </a>
+          <div className="first-time__map-frame">
+            <iframe src={MAP_EMBED} title={t.mapTitle} loading="lazy" referrerPolicy="no-referrer" />
+          </div>
         </div>
         <ol className="first-time__route">
           {t.route.map((line) => (
