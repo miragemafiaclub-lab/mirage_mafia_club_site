@@ -185,21 +185,30 @@
   background: var(--color-surface);
 }
 
+/* The newcomers' evening stands out quietly: a lighter border and a small orange label, no orange frame. */
 .first-time__evening.is-recommended {
-  border-color: var(--color-orange);
-  background: linear-gradient(160deg, var(--color-orange-soft), var(--color-surface) 70%);
+  border-color: var(--color-line-strong);
 }
 
 .first-time__badge {
   align-self: flex-start;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-orange);
-  color: var(--btn-primary-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-orange-hover);
+  white-space: nowrap;
   font-size: var(--fs-label);
   font-weight: 700;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
+}
+
+.first-time__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .first-time__evening h3 {
@@ -251,6 +260,24 @@
 
 .first-time__map {
   margin-top: var(--space-5);
+}
+
+/* The street map, darkened to sit in the page (OpenStreetMap tiles are light). */
+.first-time__map-frame {
+  margin-top: var(--space-6);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.first-time__map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.6) brightness(0.95);
 }
 
 .first-time__route {

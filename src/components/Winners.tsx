@@ -24,7 +24,7 @@ function latestWithWinner(months: WinnerMonth[]) {
 
 const MONTHLY_WINNERS = MONTHS.filter((month) => month.winner).length;
 
-// 1: a later month comes in from the right; -1: an earlier one from the left.
+// Which side the new month slides in from: 1 from the right (→, an earlier month), -1 from the left (←, a later one).
 type Direction = 1 | -1;
 
 type View = {
@@ -46,7 +46,7 @@ function changeView(view: View, change: Change): View {
   const to = MONTHS.findIndex((month) => month.key === change.key);
   return {
     key: change.key,
-    direction: change.towards ?? (to > from ? 1 : -1),
+    direction: change.towards ?? (to < from ? 1 : -1),
     leaving: change.still ? null : MONTHS[from],
   };
 }
@@ -114,9 +114,10 @@ export default function Winners() {
     change({ type: "show", key, towards, still: reducedMotion() });
   }
 
-  // The arrows and the swipe wrap around the list, so they say which way they go.
+  // The newest month is shown first, so → (and a swipe to the left) goes back in time and ← comes forward.
+  // Both wrap around the list, so they say which way the photo slides: in from the side of the arrow pressed.
   function step(towards: Direction) {
-    show(MONTHS[(activeIndex + towards + MONTHS.length) % MONTHS.length].key, towards);
+    show(MONTHS[(activeIndex - towards + MONTHS.length) % MONTHS.length].key, towards);
   }
 
   function onSwipeStart(event: PointerEvent) {
@@ -130,7 +131,7 @@ export default function Winners() {
     const x = event.clientX - start.x;
     const y = event.clientY - start.y;
     if (Math.abs(x) < SWIPE_MIN || Math.abs(x) < Math.abs(y)) return;
-    // Dragging the photo to the left brings the next month.
+    // Dragging the photo to the left does what → does: an earlier month.
     step(x < 0 ? 1 : -1);
   }
 
@@ -178,7 +179,7 @@ export default function Winners() {
               type="button"
               className="winners__nav winners__nav--prev"
               onClick={() => step(-1)}
-              aria-label={t.prev}
+              aria-label={t.next}
             >
               ←
             </button>
@@ -222,7 +223,7 @@ export default function Winners() {
               type="button"
               className="winners__nav winners__nav--next"
               onClick={() => step(1)}
-              aria-label={t.next}
+              aria-label={t.prev}
             >
               →
             </button>

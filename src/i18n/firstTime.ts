@@ -41,6 +41,8 @@ export const firstTime: Translations<{
   route: string[];
   map: string;
   mapLabel: string;
+  /** The embedded map's title, read out by screen readers. */
+  mapTitle: string;
 
   rulesTitle: string;
   rulesLead: string;
@@ -70,7 +72,7 @@ export const firstTime: Translations<{
       group: "Игроки Mirage с сертификатами после клубного вечера",
     },
     facts: {
-      price: (zl) => `от ${zl} zł`,
+      price: (zl) => `${zl} zł`,
       priceSub: "за вечер, оплата в боте",
       place: "Ludna 2",
       placeSub: "Wisla Plaza, 5 этаж",
@@ -124,6 +126,7 @@ export const firstTime: Translations<{
     ],
     map: "Открыть на карте",
     mapLabel: "Открыть на карте (Google Maps, в новой вкладке)",
+    mapTitle: "Карта: клуб Mirage на Ludna 2, Варшава",
 
     rulesTitle: "Правила клуба коротко",
     rulesLead: "Главное из регламента клуба и правил площадки. Остальное подскажет судья.",
@@ -177,7 +180,7 @@ export const firstTime: Translations<{
       group: "Гравці Mirage із сертифікатами після клубного вечора",
     },
     facts: {
-      price: (zl) => `від ${zl} zł`,
+      price: (zl) => `${zl} zł`,
       priceSub: "за вечір, оплата в боті",
       place: "Ludna 2",
       placeSub: "Wisla Plaza, 5 поверх",
@@ -231,6 +234,7 @@ export const firstTime: Translations<{
     ],
     map: "Відкрити на мапі",
     mapLabel: "Відкрити на мапі (Google Maps, у новій вкладці)",
+    mapTitle: "Мапа: клуб Mirage на Ludna 2, Варшава",
 
     rulesTitle: "Правила клубу коротко",
     rulesLead: "Головне з регламенту клубу та правил приміщення. Решту підкаже суддя.",
@@ -284,7 +288,7 @@ export const firstTime: Translations<{
       group: "Mirage players with their certificates after a club evening",
     },
     facts: {
-      price: (zl) => `from ${zl} zł`,
+      price: (zl) => `${zl} zł`,
       priceSub: "per night, paid in the bot",
       place: "Ludna 2",
       placeSub: "Wisla Plaza, 5th floor",
@@ -338,6 +342,7 @@ export const firstTime: Translations<{
     ],
     map: "Open the map",
     mapLabel: "Open the map (Google Maps, in a new tab)",
+    mapTitle: "Map: Mirage club at Ludna 2, Warsaw",
 
     rulesTitle: "Club rules in brief",
     rulesLead: "The essentials from the club regulation and the venue rules. The judge will help with the rest.",
