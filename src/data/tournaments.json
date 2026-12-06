@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "tournaments": [
     {
       "id": "imafia-1894",
@@ -79,6 +79,11 @@
         {
           "nick": "newkatenok",
           "imafiaId": "179",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Sima",
+          "imafiaId": "1243",
           "status": "confirmed"
         }
       ]
