@@ -324,18 +324,7 @@
   }
 }
 
+/* The line under it and its hover (an orange-coloured line drawing across) are in motion.css. */
 .about__stat-link {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  transition:
-    color var(--ease),
-    text-underline-offset var(--ease);
-}
-
-/* The underline lifts up to the text as it turns orange. */
-.about__stat-link:hover {
-  color: var(--color-orange);
-  text-underline-offset: 2px;
 }

@@ -212,7 +212,7 @@ function ScheduleView({ now }: { now: Date }) {
                       <>
                         <span className="schedule-week__kind">{t.events[day.event.kind]}</span>
                         <span className="schedule-week__time">
-                          {day.event.time ?? (day.event.usualTime ? `~${day.event.usualTime}` : t.timeTbaShort)}
+                          {day.event.time ?? day.event.usualTime ?? t.timeTbaShort}
                         </span>
                       </>
                     ) : (

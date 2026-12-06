@@ -20,8 +20,11 @@ const CHART_MIN_MONTHS = 3;
 /** The nominations shown in the awards strip, MVP first. */
 const CAREER_AWARDS = ["mvp", "citizen", "sheriff", "mafia", "don"] as const;
 
-/** Whole career across federations (markery.online export plus the iMafia finals): numbers, then the awards strip. */
-function CareerBlock({ career }: { career: CareerStats }) {
+/**
+ * Whole career across federations (markery.online export plus the iMafia finals): numbers, then the awards strip.
+ * The win rate is iMafia's when the profile has one, the same number as on the player card above.
+ */
+function CareerBlock({ career, imafiaWinRate }: { career: CareerStats; imafiaWinRate?: number | null }) {
   const t = useT(dict).career;
   const tiles: [string, string, string?][] = [
     [t.tournaments30, String(career.t30)],
@@ -29,7 +32,7 @@ function CareerBlock({ career }: { career: CareerStats }) {
     [t.top3, String(career.top3), "is-orange"],
     [t.finals, String(career.finals)],
     [t.games, String(career.games)],
-    [t.winrate, `${formatNumber(career.winrate)}%`],
+    [t.winrate, `${formatNumber(imafiaWinRate ?? career.winrate)}%`],
     [t.elo, String(career.elo)],
     [t.peakElo, String(career.maxElo)],
   ];
@@ -107,7 +110,7 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
 
   return (
     <div className="player-stats">
-      {career && <CareerBlock career={career} />}
+      {career && <CareerBlock career={career} imafiaWinRate={profile?.winRate} />}
       {profile && !career && (
         <section className="player-stats__block player-stats__block--first" aria-labelledby="alltime-title">
           <h2 className="player-stats__eyebrow" id="alltime-title">

@@ -250,13 +250,6 @@ a.hof__nick {
   margin-block: -12px;
 }
 
-a.hof__nick:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  color: var(--color-orange-hover);
-}
-
 /* The whole real name: it wraps under the rank when the row is narrow, never «Марі…». */
 .hof__name {
   min-width: 0;

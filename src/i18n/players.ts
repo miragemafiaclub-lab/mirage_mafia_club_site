@@ -11,13 +11,9 @@ export const players: Translations<{
   eyebrow: string;
   tabsLabel: string;
   groups: Record<"chk" | "kchk", GroupCopy>;
-  ctaLabel: string;
   joined: string;
-  prevPlayers: string;
-  nextPlayers: string;
   about: string;
   back: string;
-  footerCity: string;
 }> = {
   ru: {
     eyebrow: "Игроки",
@@ -38,13 +34,9 @@ export const players: Translations<{
           "Активные игроки клуба, которые создают атмосферу, развиваются и вносят важный вклад в жизнь Mirage.",
       },
     },
-    ctaLabel: "Все члены клуба",
     joined: "В клубе с",
-    prevPlayers: "Предыдущие игроки",
-    nextPlayers: "Следующие игроки",
     about: "О себе",
     back: "Назад",
-    footerCity: "Варшава · с 2023 года",
   },
   uk: {
     eyebrow: "Гравці",
@@ -65,13 +57,9 @@ export const players: Translations<{
           "Активні гравці клубу, які створюють атмосферу, розвиваються та роблять вагомий внесок у життя Mirage.",
       },
     },
-    ctaLabel: "Усі члени клубу",
     joined: "У клубі з",
-    prevPlayers: "Попередні гравці",
-    nextPlayers: "Наступні гравці",
     about: "Про себе",
     back: "Назад",
-    footerCity: "Варшава · з 2023 року",
   },
   en: {
     eyebrow: "Players",
@@ -92,12 +80,8 @@ export const players: Translations<{
           "Active players who set the atmosphere, keep improving and make a real contribution to life at Mirage.",
       },
     },
-    ctaLabel: "All club members",
     joined: "Member since",
-    prevPlayers: "Previous players",
-    nextPlayers: "Next players",
     about: "About",
     back: "Back",
-    footerCity: "Warsaw · Est. 2023",
   },
 };

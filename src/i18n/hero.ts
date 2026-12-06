@@ -16,7 +16,6 @@ export const hero: Translations<{
   fromPrice: (zl: number) => string;
   play: string;
   firstTime: string;
-  sideWords: string[];
   scroll: string;
 }> = {
   ru: {
@@ -33,7 +32,6 @@ export const hero: Translations<{
     fromPrice: (zl) => `от ${zl} zł`,
     play: "Играть с нами",
     firstTime: "Первый раз?",
-    sideWords: ["Люди", "Игра", "Эмоции", "Варшава"],
     scroll: "Листайте",
   },
   uk: {
@@ -50,7 +48,6 @@ export const hero: Translations<{
     fromPrice: (zl) => `від ${zl} zł`,
     play: "Грати з нами",
     firstTime: "Перший раз?",
-    sideWords: ["Люди", "Гра", "Емоції", "Варшава"],
     scroll: "Гортайте",
   },
   en: {
@@ -67,7 +64,6 @@ export const hero: Translations<{
     fromPrice: (zl) => `from ${zl} zł`,
     play: "Play with us",
     firstTime: "First time?",
-    sideWords: ["People", "Game", "Emotions", "Warsaw"],
     scroll: "Scroll",
   },
 };

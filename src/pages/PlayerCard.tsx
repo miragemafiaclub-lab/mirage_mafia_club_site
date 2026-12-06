@@ -79,7 +79,7 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
                   <span className="pcard__pct">%</span>
                 </span>
                 <span className="pcard__ovr-label" aria-hidden="true">
-                  {t.playerCard.winRateShort} · {formatNumber(profile.winRate)}%
+                  {t.playerCard.winRateShort}
                 </span>
                 <span className="visually-hidden">{t.playerCard.winRate(formatNumber(profile.winRate))}</span>
               </p>

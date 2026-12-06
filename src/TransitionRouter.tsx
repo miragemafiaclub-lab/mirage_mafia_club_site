@@ -6,7 +6,7 @@ import { splitLang } from "./routes";
 type HistoryState = { action: NavigationType; location: Location };
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => unknown;
+  startViewTransition?: (update: () => void | Promise<void>) => unknown;
 };
 
 /** A cross-fade only when another page opens: not for a #section jump or the language switch on the same page. */
@@ -21,6 +21,16 @@ function pageIndex(location: Location) {
   const path = splitLang(location.pathname).path;
   const index = PAGE_ORDER.findIndex((page) => page !== "/" && (path === page || path.startsWith(`${page}/`)));
   return index === -1 ? (path === "/" ? 0 : PAGE_ORDER.length) : index;
+}
+
+/**
+ * The new page's high-priority picture (the home hero photo), decoded before the browser takes its snapshot,
+ * so the page does not wipe in without it. Never waits longer than a beat: a slow network gets the page anyway.
+ */
+function firstImageReady(): Promise<void> {
+  const img = document.querySelector<HTMLImageElement>('#main img[fetchpriority="high"]');
+  if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+  return Promise.race([img.decode().catch(() => undefined), new Promise((done) => setTimeout(done, 350))]).then(() => undefined);
 }
 
 function canAnimate() {
@@ -50,7 +60,10 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
         if (opensAnotherPage(from, next.location) && canAnimate()) {
           // Back towards the start of the menu wipes from the left (motion.css reads it).
           document.documentElement.dataset.pageDir = pageIndex(next.location) < pageIndex(from) ? "back" : "forward";
-          (document as ViewTransitionDocument).startViewTransition!(() => flushSync(() => setState(next)));
+          (document as ViewTransitionDocument).startViewTransition!(() => {
+            flushSync(() => setState(next));
+            return firstImageReady();
+          });
         } else {
           setState(next);
         }
