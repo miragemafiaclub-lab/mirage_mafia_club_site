@@ -5,6 +5,7 @@ import { useClubNow, useHydrated } from "../hooks/useHydrated";
 import { hero } from "../i18n/hero";
 import { useLang, useT } from "../i18n/lang";
 import { STATIC_PAGES, localize, scheduleHref } from "../routes";
+import MonthWinnerCard from "./MonthWinnerCard";
 import "./Hero.css";
 import { HERO_IMAGE } from "./heroImage";
 
@@ -92,11 +93,10 @@ export default function Hero() {
         </div>
       </div>
 
-      <ul className="hero__side-words" aria-hidden="true">
-        {t.sideWords.map((word) => (
-          <li key={word}>{word}</li>
-        ))}
-      </ul>
+      {/* Last month's winner, on the photo's open side: the league is the first thing seen. */}
+      <div className="hero__card">
+        <MonthWinnerCard eager />
+      </div>
 
       <a className="hero__scroll" href="#about">
         <span className="hero__scroll-line" aria-hidden="true" />

@@ -5,7 +5,7 @@
 
 /* ---------- Page transitions (TransitionRouter.tsx) ----------
    The header stays put (its own snapshot, never moves) while its orange line slides to the new page's item.
-   Under it the new page wipes in from the side the line travels to, over the old one as it dims; then the new page's heading rises into place. About 650 ms in all. */
+   Under it the old page fades out while the new one wipes in from the side the line travels to; then the new page's heading rises into place. About 650 ms in all. */
 
 .header {
   view-transition-name: site-header;
@@ -38,7 +38,7 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-dim 420ms ease-in both;
+    animation: page-dim 240ms ease-in both;
   }
 
   ::view-transition-new(root) {
@@ -59,7 +59,7 @@
   }
 
   ::view-transition-new(page-title) {
-    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
   }
 
   /* The menu line: the browser moves and stretches it from the old item to the new one. */
@@ -72,9 +72,10 @@
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
+  /* Gone before the new heading rises, so the two pages' text never sits on top of each other. */
   @keyframes page-dim {
     to {
-      opacity: 0.25;
+      opacity: 0;
       transform: scale(0.985);
     }
   }
@@ -162,7 +163,6 @@
     .page__btn,
     .players__cta,
     .page__back,
-    .roster__back,
     .row-details__profile,
     .rating__meta a,
     .player-page__link,
@@ -190,7 +190,7 @@
   transform: translateX(4px);
 }
 
-:is(.page__back, .roster__back):is(:hover, :focus-visible) > span[aria-hidden="true"] {
+.page__back:is(:hover, :focus-visible) > span[aria-hidden="true"] {
   transform: translateX(-4px);
 }
 
@@ -219,6 +219,9 @@
     .player-stats__prize a,
     .player-stats__place-link,
     .about__link,
+    .about__stat-link,
+    a.hof__nick,
+    .tpath__prize a,
     .rating-table__name a .rating-table__nick
   ) {
   --line-w: 2px;
@@ -235,6 +238,9 @@
     .player-stats__prize a,
     .player-stats__place-link,
     .about__link,
+    .about__stat-link,
+    a.hof__nick,
+    .tpath__prize a,
     .rating-table__name a .rating-table__nick
   ) {
   text-decoration: none;
@@ -260,7 +266,10 @@
     .player-stats__tile dd a,
     .player-stats__prize a,
     .player-stats__place-link,
-    .about__link
+    .about__link,
+    .about__stat-link,
+    a.hof__nick,
+    .tpath__prize a
   ):is(:hover, :focus-visible),
 .rating-table__name a:is(:hover, :focus-visible) .rating-table__nick {
   background-size:
@@ -269,7 +278,33 @@
 }
 
 /* Inline (not flex) links: the line at the bottom of the text box. */
-:is(.player-stats__tile dd a, .player-stats__prize a) {
+:is(.player-stats__tile dd a, .player-stats__prize a, .tpath__prize a) {
+  --line-y: 100%;
+}
+
+/* Hall of Fame nicks: a clean name at rest, the orange line on hover; the big display nick gets a heavier one. */
+a.hof__nick {
+  --line-rest: transparent;
+}
+
+.hof__step a.hof__nick {
+  --line-w: 3px;
+}
+
+a.hof__nick:is(:hover, :focus-visible),
+.tpath__prize a:is(:hover, :focus-visible) {
+  color: var(--color-orange-hover);
+}
+
+/* On the light block the deeper orange keeps the big text readable. */
+.about__stat-link:is(:hover, :focus-visible) {
+  color: var(--color-orange);
+}
+
+/* Mafia School is big display type on the light About block: a heavier line in the text's own colour. */
+.about__stat-link {
+  --line-w: 3px;
+  --line-color: currentColor;
   --line-y: 100%;
 }
 
@@ -328,63 +363,47 @@
   }
 }
 
-/* ---------- Player cards (home carousel, players page) ----------
+/* ---------- Player cards (players page) ----------
    The card lifts with a soft orange glow, the photo leans in, and the round arrow fills orange. */
 
-:is(.players-card, .roster-card) {
+.players-card {
   transition:
     border-color var(--ease),
     box-shadow var(--ease),
     transform var(--ease);
 }
 
-:is(.players-card, .roster-card):is(:hover, :focus-visible) {
+.players-card:is(:hover, :focus-visible) {
   border-color: var(--color-orange);
   box-shadow: 0 14px 32px rgba(242, 96, 12, 0.18);
   transform: translateY(-4px);
 }
 
-:is(.players-card__photo, .roster-card__photo) img {
+.players-card__photo img {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:is(.players-card, .roster-card):is(:hover, :focus-visible) :is(.players-card__photo, .roster-card__photo) img {
+.players-card:is(:hover, :focus-visible) .players-card__photo img {
   transform: scale(1.06);
 }
 
-:is(.players-card__arrow, .roster-card__arrow) {
+.players-card__arrow {
   transition:
     background-color var(--ease),
     color var(--ease),
     transform var(--ease);
 }
 
-:is(.players-card, .roster-card):is(:hover, :focus-visible) :is(.players-card__arrow, .roster-card__arrow) {
+.players-card:is(:hover, :focus-visible) .players-card__arrow {
   background-color: var(--color-orange);
   color: var(--btn-primary-fg);
   transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.players-card, .roster-card):is(:hover, :focus-visible),
-  :is(.players-card, .roster-card):is(:hover, :focus-visible) :is(.players-card__photo, .roster-card__photo) img,
-  :is(.players-card, .roster-card):is(:hover, :focus-visible) :is(.players-card__arrow, .roster-card__arrow) {
+  .players-card:is(:hover, :focus-visible),
+  .players-card:is(:hover, :focus-visible) .players-card__photo img,
+  .players-card:is(:hover, :focus-visible) .players-card__arrow {
     transform: none;
   }
-}
-
-/* ---------- Tournament names on a profile ----------
-   Up to three lines (clamped), so the line is a real underline: it fades in orange under every line. */
-
-.tpath__prize a {
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 4px;
-  transition:
-    color var(--ease),
-    text-decoration-color var(--ease);
-}
-
-.tpath__prize a:is(:hover, :focus-visible) {
-  color: var(--color-orange-hover);
-  text-decoration-color: var(--color-orange);
 }

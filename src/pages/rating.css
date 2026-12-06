@@ -1285,3 +1285,22 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
   width: 18px;
   height: 18px;
 }
+
+/* Phones: the table's name column is narrow. The club lion steps aside (the podium and the profile show it)
+   and a nick may take two lines, so "Semero4ka" or "Бесконечность" read whole instead of "Semero…". */
+@media (max-width: 480px) {
+  .rating-table .rating-table__name .member-badge {
+    display: none;
+  }
+
+  .rating-table .rating-table__nick {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}

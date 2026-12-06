@@ -6,12 +6,11 @@
   overflow: hidden;
 }
 
+/* The intro on top (tabs, title, description), then the whole group as a grid. */
 .players__layout {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(240px, 300px) 1fr;
-  gap: 48px;
-  align-items: start;
+  gap: var(--space-7);
 }
 
 .players__intro {
@@ -82,7 +81,7 @@
 .players__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h1);
   line-height: 1.05;
   text-transform: uppercase;
   color: var(--color-white);
@@ -102,145 +101,17 @@
   font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--text-2);
-  max-width: 280px;
-  margin-bottom: 24px;
+  max-width: 560px;
 }
 
-.players__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  height: var(--btn-h);
-  padding: var(--btn-pad);
-  border: 1px solid var(--color-orange);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-orange);
-  font: inherit;
-  font-size: var(--fs-ui);
-  font-weight: 700;
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--ease),
-    color var(--ease),
-    transform var(--ease);
-  margin-bottom: 40px;
-}
-
-.players__cta:hover {
-  background: var(--color-orange);
-  color: var(--btn-primary-fg);
-  transform: translateY(-1px);
-}
-
-.players__main {
-  /* The card width is counted from this box. */
-  container: players-main / inline-size;
-  display: flex;
-  align-items: stretch;
-  gap: 24px;
-  min-width: 0;
-}
-
-.players__list {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* One row that scrolls sideways: the wheel over the cards moves the page,
-   not the list, so the next section is always one scroll away. */
+/* Every card of the group, as many across as fit (about 220 px each). */
 .players__grid {
-  --cols: 2;
-  --gap: 20px;
-  /* Room for the focus ring and the active outline, which the scrolling box would cut. */
-  /* Room for the focus ring and the hover lift (motion.css); the negative margin keeps the layout. */
-  --ring: 10px;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
-  gap: var(--gap);
-  margin: calc(var(--ring) * -1);
-  padding: var(--ring) var(--ring) 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--ring);
-  scrollbar-color: var(--color-orange) rgba(255, 255, 255, 0.08);
-  scrollbar-width: thin;
-}
-
-@container players-main (min-width: 640px) {
-  .players__grid {
-    --cols: 3;
-  }
-}
-
-@container players-main (min-width: 860px) {
-  .players__grid {
-    --cols: 4;
-  }
-}
-
-@container players-main (min-width: 1080px) {
-  .players__grid {
-    --cols: 5;
-  }
-}
-
-.players__grid::-webkit-scrollbar {
-  height: 6px;
-}
-
-.players__grid::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-pill);
-}
-
-.players__grid::-webkit-scrollbar-thumb {
-  background: var(--color-orange);
-  border-radius: var(--radius-pill);
-}
-
-.players__nav {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-.players__nav-btn {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-white);
-  font: inherit;
-  font-size: var(--fs-body);
-  cursor: pointer;
-  transition:
-    border-color var(--ease),
-    color var(--ease),
-    opacity var(--ease);
-}
-
-.players__nav-btn:hover:not(:disabled) {
-  border-color: var(--color-orange);
-  color: var(--color-orange);
-}
-
-.players__nav-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: var(--space-5);
 }
 
 .players-card {
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -365,27 +236,15 @@
   font-size: var(--fs-body);
 }
 
-@media (max-width: 1100px) {
-  .players__main {
-    flex-direction: column;
-  }
-
-  .players__list {
-    flex: none;
-  }
-}
-
 @media (max-width: 720px) {
   .players {
     padding: var(--section-y) 20px;
   }
 
-  .players__layout {
-    grid-template-columns: 1fr;
-  }
-
+  /* Two across on a phone. */
   .players__grid {
-    --gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 
 }

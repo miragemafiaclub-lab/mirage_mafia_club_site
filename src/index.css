@@ -165,6 +165,11 @@ main:focus {
 }
 
 /* Text for screen readers only. */
+/* A photo that failed to load (brokenImages.ts): its frame's dark backing shows instead of the broken-image icon. */
+img.is-broken {
+  visibility: hidden;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -202,7 +207,7 @@ main:focus {
 }
 
 /* Roster cards keep their own warm gradient; a smaller, quieter lion, so it reads as a mark rather than a photo. */
-:is(.players-card__photo, .roster-card__photo) > .no-photo {
+.players-card__photo > .no-photo {
   --no-photo-size: 44%;
   opacity: 0.55;
 }
