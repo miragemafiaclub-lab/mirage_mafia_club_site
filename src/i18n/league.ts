@@ -7,6 +7,7 @@ export const league: Translations<{
   lead: string;
   allHof: string;
   allMonths: string;
+  nominationsLabel: string;
 }> = {
   ru: {
     eyebrow: "Лига клуба",
@@ -14,6 +15,7 @@ export const league: Translations<{
     lead: "Зал славы за всю карьеру и игрок прошлого месяца. Каждый член клуба может сюда попасть.",
     allHof: "Весь Зал славы",
     allMonths: "Все победители месяцев",
+    nominationsLabel: "Номинации Зала славы",
   },
   uk: {
     eyebrow: "Ліга клубу",
@@ -21,6 +23,7 @@ export const league: Translations<{
     lead: "Зала слави за всю кар'єру й гравець минулого місяця. Кожен член клубу може сюди потрапити.",
     allHof: "Уся Зала слави",
     allMonths: "Усі переможці місяців",
+    nominationsLabel: "Номінації Зали слави",
   },
   en: {
     eyebrow: "Club league",
@@ -28,5 +31,6 @@ export const league: Translations<{
     lead: "The Hall of Fame across whole careers, and last month's player of the month. Any club member can get here.",
     allHof: "Full Hall of Fame",
     allMonths: "All monthly winners",
+    nominationsLabel: "Hall of Fame categories",
   },
 };

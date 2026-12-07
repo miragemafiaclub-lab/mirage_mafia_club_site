@@ -157,13 +157,15 @@
 }
 
 /* Last month's winner (MonthWinnerCard) on the right of the photo, desktop only. */
+/* Small, in the dark bottom-right corner (the overlay darkens the photo's lower edge), level with "Scroll":
+   it does not cover the people at the table. */
 .hero__card {
   position: absolute;
   z-index: 2;
-  top: 50%;
   right: var(--side-padding);
-  width: clamp(240px, 22vw, 320px);
-  transform: translateY(-42%) rotate(3deg);
+  bottom: 40px;
+  width: clamp(180px, 14vw, 220px);
+  transform: rotate(3deg);
 }
 
 .hero__card .month-card {
