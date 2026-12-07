@@ -53,16 +53,125 @@
   margin: var(--space-7) auto 0;
 }
 
-.league__sub {
+/* The nominations that take turns on the steps: pills, the current one orange with a bar that fills to the next. */
+.league__noms {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-h3);
+  gap: var(--space-2);
+}
+
+.league__nom {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--ease),
+    border-color var(--ease),
+    color var(--ease),
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+.league__nom:is(:hover, :focus-visible) {
+  border-color: var(--color-orange);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.league__nom.is-active {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--btn-primary-fg);
+}
+
+.league__nom.is-active:is(:hover, :focus-visible) {
+  background: var(--color-orange-hover);
+  box-shadow: 0 10px 24px rgba(242, 96, 12, 0.28);
+}
+
+/* The countdown: a dark bar across the bottom of the active pill, filling left to right. */
+.league__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(10, 10, 10, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: league-timer 4s linear forwards;
+}
+
+.league__timer.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes league-timer {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.league__about {
+  margin: var(--space-4) auto var(--space-6);
+  max-width: 52ch;
+  text-align: center;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+}
+
+/* A new nomination's steps rise into place one by one: 2nd, 1st, 3rd. */
+@media (prefers-reduced-motion: no-preference) {
+  .league__about {
+    animation: league-fade 0.5s ease both;
+  }
+
+  .league__stage .hof__step {
+    animation: league-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .league__stage .hof__step:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .league__stage .hof__step:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
+
+/* Reduced motion: no countdown, so the nominations change only when picked. */
+@media (prefers-reduced-motion: reduce) {
+  .league__timer {
+    display: none;
+  }
+}
+
+@keyframes league-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes league-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 /* The podium is not sticky here: it is the whole block, not a column beside a list. */
