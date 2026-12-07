@@ -6,14 +6,6 @@ export const hero: Translations<{
   script: string;
   leadTitle: string;
   leadText: string;
-  nextLabel: string;
-  today: string;
-  tomorrow: string;
-  // Short weekday names, Monday first (index from weekIndex()).
-  days: string[];
-  timeTbd: string;
-  /** "от 50 zł" next to the next game. */
-  fromPrice: (zl: number) => string;
   play: string;
   firstTime: string;
   scroll: string;
@@ -24,12 +16,6 @@ export const hero: Translations<{
     script: "Делай то, что любишь",
     leadTitle: "Командная игра на логику и блеф:",
     leadText: "10 игроков за столом, судья ведёт игру, опыт не нужен.",
-    nextLabel: "Следующая игра",
-    today: "сегодня",
-    tomorrow: "завтра",
-    days: ["пн", "вт", "ср", "чт", "пт", "сб", "вс"],
-    timeTbd: "время в Telegram",
-    fromPrice: (zl) => `от ${zl} zł`,
     play: "Играть с нами",
     firstTime: "Первый раз?",
     scroll: "Листайте",
@@ -40,12 +26,6 @@ export const hero: Translations<{
     script: "Роби те, що любиш",
     leadTitle: "Командна гра на логіку та блеф:",
     leadText: "10 гравців за столом, суддя веде гру, досвід не потрібен.",
-    nextLabel: "Наступна гра",
-    today: "сьогодні",
-    tomorrow: "завтра",
-    days: ["пн", "вт", "ср", "чт", "пт", "сб", "нд"],
-    timeTbd: "час у Telegram",
-    fromPrice: (zl) => `від ${zl} zł`,
     play: "Грати з нами",
     firstTime: "Перший раз?",
     scroll: "Гортайте",
@@ -56,12 +36,6 @@ export const hero: Translations<{
     script: "Do what makes you happy",
     leadTitle: "A team game of logic and bluff:",
     leadText: "10 players at the table, a judge runs the game, no experience needed.",
-    nextLabel: "Next game",
-    today: "today",
-    tomorrow: "tomorrow",
-    days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    timeTbd: "time in Telegram",
-    fromPrice: (zl) => `from ${zl} zł`,
     play: "Play with us",
     firstTime: "First time?",
     scroll: "Scroll",

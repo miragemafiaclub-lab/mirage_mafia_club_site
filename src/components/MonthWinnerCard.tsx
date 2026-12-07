@@ -15,16 +15,7 @@ import "./MonthWinnerCard.css";
  * player's page, or to the winners on the rating page for someone without one. The link's name is its visible
  * text: month, "Player of the month", nick.
  */
-export default function MonthWinnerCard({
-  className = "",
-  eager = false,
-  compact = false,
-}: {
-  className?: string;
-  eager?: boolean;
-  /** A slim gold strip (round photo, month, nick, arrow) for screens without room for the card. */
-  compact?: boolean;
-}) {
+export default function MonthWinnerCard({ className = "", eager = false }: { className?: string; eager?: boolean }) {
   const { lang } = useLang();
   const w = useT(winnersText);
   const month = LATEST_WINNER_MONTH;
@@ -32,29 +23,6 @@ export default function MonthWinnerCard({
   if (!month || !winner) return null;
   const page = playerByImafiaId(imafiaIdFrom(winner.profileUrl) ?? "");
   const href = page ? localize(`/players/${page.slug}`, lang) : `${localize("/rating", lang)}#winners`;
-
-  if (compact) {
-    return (
-      <Link className={`month-strip ${className}`} to={href}>
-        <span className="month-strip__photo">
-          {winner.photo && (
-            <img {...photoProps(winner.photo, "56px")} alt="" width={56} height={56} loading={eager ? "eager" : "lazy"} decoding="async" />
-          )}
-        </span>
-        <span className="month-strip__text">
-          <span className="month-strip__badge">
-            {w.badge} · {w.months[month.month]} {month.year}
-          </span>
-          <span className="month-strip__nick" lang={textLang(winner.nick)}>
-            {winner.nick}
-          </span>
-        </span>
-        <span className="month-strip__arrow" aria-hidden="true">
-          →
-        </span>
-      </Link>
-    );
-  }
 
   return (
     <Link className={`winners__card month-card ${className}`} to={href}>
