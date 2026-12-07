@@ -28,7 +28,7 @@ import { rating as dict, type ColumnId } from "../i18n/rating";
 import { textLang } from "../i18n/translit";
 import { usePageData } from "../pageDataCache";
 import { localize } from "../routes";
-import RatingPodium, { useTopVariant } from "./RatingPodium";
+import RatingPodium from "./RatingPodium";
 import RowDetails from "./RatingRowDetails";
 import "./rating.css";
 import NoPhoto from "../components/NoPhoto";
@@ -135,7 +135,6 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; updatedAt: string }) {
   const t = useT(dict);
-  const { variant: topVariant } = useTopVariant();
   const { lang } = useLang();
   const [params, setParams] = useSearchParams();
   // The prerendered page shows the default table; the address's choice applies once the page is live.
@@ -387,7 +386,7 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
           </details>
 
           <div className="rating-table__wrap rating-table__wrap--page">
-            <table className={`rating-table${topVariant === "table" ? " rating-table--top" : ""}`} ref={tableRef}>
+            <table className="rating-table" ref={tableRef}>
               <caption className="visually-hidden">
                 {leagueLabel(league, lang)} · {seasonLabel(season, lang)}
               </caption>
