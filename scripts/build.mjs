@@ -46,6 +46,16 @@ for (const path of paths) {
   if (!page.noindex) indexable.push(path);
 }
 
+// 3b. The page Vercel serves for any unknown address (/ua/… and /en/… too): the site's own 404 with its header
+// and menu, in Russian until the script runs. The address is not known here, so the browser draws it afresh
+// (data-fresh, see main.tsx) in the language of the address instead of taking over this HTML.
+{
+  const page = render("/404");
+  const html = fillTemplate(template, page).replace('<div id="root">', '<div id="root" data-fresh>');
+  if (!html.includes('<div id="root" data-fresh>')) throw new Error("404.html: #root is missing");
+  await writeFile(join(dist, "404.html"), html);
+}
+
 // 4. The same data as files, for moving between pages without a reload (src/pageData.tsx).
 for (const [url, data] of dataFiles) {
   const file = join(dist, url.slice(1));

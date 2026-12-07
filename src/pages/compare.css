@@ -169,13 +169,35 @@
   color: var(--color-white);
   transition:
     border-color var(--ease),
-    background var(--ease);
+    background var(--ease),
+    transform var(--ease),
+    box-shadow var(--ease);
 }
 
 .compare__chip:hover,
 .compare__chip:focus-visible {
   border-color: var(--color-orange);
   background: var(--color-orange-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(242, 96, 12, 0.16);
+}
+
+/* "vs" lights up and the label turns orange: the pair is about to face off. */
+.compare__chip-kind,
+.compare__chip-vs {
+  display: inline-block;
+  transition:
+    color var(--ease),
+    transform var(--ease);
+}
+
+.compare__chip:is(:hover, :focus-visible) .compare__chip-kind {
+  color: var(--color-orange-hover);
+}
+
+.compare__chip:is(:hover, :focus-visible) .compare__chip-vs {
+  color: var(--color-white);
+  transform: scale(1.25);
 }
 
 .compare__chip-kind {

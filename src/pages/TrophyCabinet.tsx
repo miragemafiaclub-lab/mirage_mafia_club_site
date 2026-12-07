@@ -74,7 +74,7 @@ export default function TrophyCabinet({ profile }: { profile: ProfileRecord }) {
                 rel="noopener noreferrer"
                 title={prize.name}
               >
-                {prize.name}
+                <span className="line-text">{prize.name}</span>
               </a>
               <p className="trophy__meta">
                 <span className="trophy__place">{t.medal(prize.place)}</span>

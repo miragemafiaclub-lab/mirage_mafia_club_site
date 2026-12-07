@@ -214,12 +214,23 @@
   color: var(--color-white);
   transition:
     border-color var(--ease),
-    background var(--ease);
+    background var(--ease),
+    transform var(--ease);
 }
 
-a.tournament__player:hover {
+/* A chip lifts and its photo leans in, like the player cards. */
+a.tournament__player:is(:hover, :focus-visible) {
   border-color: var(--color-orange);
   background: var(--color-orange-soft);
+  transform: translateY(-2px);
+}
+
+.tournament__avatar {
+  transition: transform var(--ease);
+}
+
+a.tournament__player:is(:hover, :focus-visible) .tournament__avatar {
+  transform: scale(1.12);
 }
 
 .tournament__avatar {
@@ -254,14 +265,26 @@ a.tournament__player:hover {
   color: var(--color-white);
   transition:
     border-color var(--ease),
-    color var(--ease);
+    background var(--ease),
+    color var(--ease),
+    transform var(--ease);
 }
 
 /* Outline buttons fill with orange under the pointer, like the site's other secondary buttons. */
-.tournament__source:hover {
+.tournament__source:is(:hover, :focus-visible) {
   border-color: var(--color-orange);
   background: var(--color-orange);
   color: var(--btn-primary-fg);
+  transform: translateY(-1px);
+}
+
+.tournament__source > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--ease);
+}
+
+.tournament__source:is(:hover, :focus-visible) > span[aria-hidden="true"] {
+  transform: translate(2px, -2px);
 }
 
 /* ---------- Empty state and the note ---------- */
@@ -303,10 +326,30 @@ a.tournament__player:hover {
     margin-top: var(--space-6);
   }
 
+  /* The date leaf sits beside the title only; the players and the source button take the card's full width,
+     so the chips wrap in rows instead of a narrow column. */
   .tournament {
     grid-template-columns: 64px minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: 0 var(--space-4);
     padding: var(--space-4);
+  }
+
+  .tournament__body {
+    display: contents;
+  }
+
+  .tournament__date {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .tournament__title,
+  .tournament__meta {
+    grid-column: 2;
+  }
+
+  .tournament__players {
+    grid-column: 1 / -1;
   }
 
   .tournament__day {
@@ -327,5 +370,6 @@ a.tournament__player:hover {
   .tournament__source {
     grid-column: 1 / -1;
     justify-self: start;
+    margin-top: var(--space-4);
   }
 }

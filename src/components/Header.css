@@ -229,6 +229,7 @@
 }
 
 .lang-switch__btn {
+  position: relative;
   cursor: pointer;
   min-width: 44px;
   min-height: 44px;
@@ -241,13 +242,36 @@
   transition: color var(--ease);
 }
 
-.lang-switch__btn:hover {
+/* The menu's line under the letters: grows on hover, stays under the current language. */
+.lang-switch__btn::after {
+  content: "";
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: 10px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.lang-switch__btn:is(:hover, :focus-visible) {
   color: var(--color-white);
+}
+
+.lang-switch__btn:is(:hover, :focus-visible)::after,
+.lang-switch__btn[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 
 .lang-switch__btn[aria-pressed="true"] {
   color: var(--color-orange);
   cursor: default;
+}
+
+.lang-switch__btn[aria-pressed="true"]:is(:hover, :focus-visible) {
+  color: var(--color-orange-hover);
 }
 
 .header__cta {
@@ -520,14 +544,14 @@
   }
 }
 
-/* The menu's language switch is only for narrow phones, where the bar has no room for RU · UA · EN. */
-@media (min-width: 390px) {
+/* Phones: RU · UA · EN move from the bar into the menu, so the logo, the CTA and the burger have room. */
+@media (min-width: 521px) {
   .header__menu-lang {
     display: none;
   }
 }
 
-@media (max-width: 389px) {
+@media (max-width: 520px) {
   .header__lang {
     display: none;
   }

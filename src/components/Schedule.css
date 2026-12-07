@@ -135,7 +135,7 @@
   height: var(--btn-h);
   margin-top: auto;
   padding: 0 22px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-orange);
   color: var(--btn-primary-fg);
   font-size: var(--fs-ui);
@@ -177,8 +177,6 @@
 .schedule-next__alt:hover,
 .schedule-week__hint:hover {
   color: var(--color-orange-hover);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Invite-only evening: no sign-up, a way on to the nearest open one. */
@@ -323,6 +321,22 @@ button.schedule-week__row:hover {
   box-shadow: inset 3px 0 0 rgba(242, 96, 12, 0.5);
 }
 
+/* The time slides in a touch, so a row answers the pointer even when it is the one already picked. */
+.schedule-week__event,
+.schedule-week__time {
+  transition:
+    transform var(--ease),
+    color var(--ease);
+}
+
+button.schedule-week__row:is(:hover, :focus-visible) .schedule-week__event {
+  transform: translateX(4px);
+}
+
+button.schedule-week__row:is(:hover, :focus-visible) .schedule-week__time {
+  color: var(--color-white);
+}
+
 button.schedule-week__row:focus-visible {
   /* The frame clips anything outside it. */
   outline-offset: -3px;
@@ -375,6 +389,11 @@ button.schedule-week__row:focus-visible {
 .schedule-week__item.is-selected .schedule-week__row:hover {
   background: var(--color-orange-soft);
   box-shadow: inset 3px 0 0 var(--color-orange);
+}
+
+.schedule-week__item.is-selected button.schedule-week__row:hover {
+  background: rgba(242, 96, 12, 0.24);
+  box-shadow: inset 6px 0 0 var(--color-orange);
 }
 
 .schedule-week__item.is-today .schedule-week__day,

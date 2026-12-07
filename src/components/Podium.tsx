@@ -177,7 +177,7 @@ function Card({ card }: { card: PodiumCard }) {
         </span>
       </div>
       <h3 className="podium-event__title" lang={textLang(tournament.title)}>
-        <a href={tournament.url} target="_blank" rel="noreferrer">
+        <a href={tournament.url} target="_blank" rel="noopener noreferrer">
           {tournament.title}
         </a>
       </h3>

@@ -203,6 +203,24 @@
   color: var(--color-orange-hover);
 }
 
+/* The channel handle: a 44 px tap target around the text without moving the line, and the orange line on hover. */
+.join__facts a {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 10px);
+  background-size: 0% 2px;
+  transition:
+    color var(--ease),
+    background-size 0.32s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.join__facts a:is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+}
+
 .join__more {
   display: inline-flex;
   align-items: center;

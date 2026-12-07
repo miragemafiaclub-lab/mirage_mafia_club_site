@@ -5,7 +5,8 @@
 
 /* ---------- Page transitions (TransitionRouter.tsx) ----------
    The header stays put (its own snapshot, never moves) while its orange line slides to the new page's item.
-   Under it the old page fades out while the new one wipes in from the side the line travels to; then the new page's heading rises into place. About 650 ms in all. */
+   Under it the old page slides back and fades while the new one wipes in from the side the line travels to,
+   led by an orange edge; the new page's heading rises into place while the wipe is still running. About 650 ms in all. */
 
 .header {
   view-transition-name: site-header;
@@ -13,6 +14,17 @@
 
 #main h1 {
   view-transition-name: page-title;
+}
+
+/* Below the header, the full height of the screen; it has no paint of its own (see ::view-transition-new(page-edge)). */
+.page-edge {
+  position: fixed;
+  top: var(--header-h);
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  pointer-events: none;
+  view-transition-name: page-edge;
 }
 
 ::view-transition-group(site-header) {
@@ -38,7 +50,11 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-dim 240ms ease-in both;
+    animation: page-dim 260ms ease-in both;
+  }
+
+  :root[data-page-dir="back"]::view-transition-old(root) {
+    animation-name: page-dim-back;
   }
 
   ::view-transition-new(root) {
@@ -49,17 +65,37 @@
     animation-name: page-wipe-back;
   }
 
-  /* The headings do not travel between pages: the old one goes with its page, the new one rises after the wipe. */
+  /* The headings do not travel between pages: the old one leaves with the start of the change, the new one rises as the wipe runs. */
   ::view-transition-group(page-title) {
     animation: none;
   }
 
+  /* Hidden, not faded: the group sits where the new heading is, so the old one would be drawn stretched there. */
   ::view-transition-old(page-title) {
     display: none;
   }
 
   ::view-transition-new(page-title) {
-    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  /* The wipe's leading edge: a thin orange line that runs with the clip, on the same curve. */
+  ::view-transition-group(page-edge) {
+    animation: none;
+  }
+
+  ::view-transition-old(page-edge) {
+    display: none;
+  }
+
+  ::view-transition-new(page-edge) {
+    background: var(--color-orange);
+    box-shadow: 0 0 28px 6px rgba(242, 96, 12, 0.55);
+    animation: edge-sweep 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  :root[data-page-dir="back"]::view-transition-new(page-edge) {
+    animation-name: edge-sweep-back;
   }
 
   /* The menu line: the browser moves and stretches it from the old item to the new one. */
@@ -72,11 +108,36 @@
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  /* Gone before the new heading rises, so the two pages' text never sits on top of each other. */
+  /* The old page backs away from the wipe and is all but gone by the time the new heading shows. */
   @keyframes page-dim {
     to {
       opacity: 0;
-      transform: scale(0.985);
+      transform: translateX(-4%) scale(0.985);
+    }
+  }
+
+  @keyframes page-dim-back {
+    to {
+      opacity: 0;
+      transform: translateX(4%) scale(0.985);
+    }
+  }
+
+  @keyframes edge-sweep {
+    from {
+      transform: translateX(100vw);
+    }
+    to {
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes edge-sweep-back {
+    from {
+      transform: translateX(-8px);
+    }
+    to {
+      transform: translateX(100vw);
     }
   }
 
@@ -406,4 +467,73 @@ a.hof__nick:is(:hover, :focus-visible),
   .players-card:is(:hover, :focus-visible) .players-card__arrow {
     transform: none;
   }
+}
+
+/* ---------- Selected pills ----------
+   A tab, filter or month that is already picked still answers the pointer: a lighter orange, a lift and a glow,
+   like the primary buttons. */
+
+:is(
+    .players__tab.is-active,
+    .rating__league.is-active,
+    .tournaments__filter.is-active,
+    .winners__month.is-active,
+    .hof__seg button[aria-pressed="true"]
+  ) {
+  transition:
+    background var(--ease),
+    border-color var(--ease),
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+:is(
+    .players__tab.is-active,
+    .rating__league.is-active,
+    .tournaments__filter.is-active,
+    .winners__month.is-active,
+    .hof__seg button[aria-pressed="true"]
+  ):is(:hover, :focus-visible) {
+  background: var(--color-orange-hover);
+  border-color: var(--color-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(242, 96, 12, 0.28);
+}
+
+.hof__group[aria-pressed="true"] {
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease);
+}
+
+.hof__group[aria-pressed="true"]:is(:hover, :focus-visible) {
+  border-color: var(--color-orange);
+  box-shadow:
+    inset 0 5px 0 var(--color-orange),
+    0 12px 28px rgba(242, 96, 12, 0.18);
+}
+
+/* ---------- Text that draws its line ----------
+   Wrapped text links (the schedule's "first time?" hints): the orange line grows under the words, line by line. */
+
+.line-text {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  transition: background-size 0.32s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) > .line-text {
+  background-size: 100% 2px;
+}
+
+:is(.schedule-next__more, .schedule-next__alt, .schedule-week__hint) > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--ease);
+}
+
+:is(.schedule-next__more, .schedule-next__alt, .schedule-week__hint):is(:hover, :focus-visible) > span[aria-hidden="true"] {
+  transform: translateX(4px);
 }

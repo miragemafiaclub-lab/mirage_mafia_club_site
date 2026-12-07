@@ -210,7 +210,7 @@ export default function Winners() {
                     className="winners__frame-link"
                     href={winner.profileUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={t.profile(winner.nick)}
                   >
                     <span aria-hidden="true">→</span>
