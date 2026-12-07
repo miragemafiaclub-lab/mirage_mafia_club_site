@@ -76,7 +76,7 @@ function Avatar({ id }: { id: string }) {
   const thumb = thumbFor(id);
   return (
     <span className="rating-avatar" aria-hidden="true">
-      {thumb ? <img src={thumb} alt="" width={32} height={32} loading="lazy" decoding="async" /> : <NoPhoto />}
+      {thumb ? <img src={thumb} alt="" width={38} height={38} loading="lazy" decoding="async" /> : <NoPhoto />}
     </span>
   );
 }

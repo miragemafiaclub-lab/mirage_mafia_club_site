@@ -194,10 +194,12 @@
   font-weight: 600;
 }
 
+/* The nick is what people look for in the table: a size up from the numbers around it. */
 .rating-table__nick {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: 18px;
 }
 
 .rating-table__player {
@@ -222,8 +224,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   overflow: hidden;
   border-radius: 50%;
   background: var(--color-line);
@@ -1338,7 +1340,14 @@ a.top-name:hover {
     line-clamp: 2;
     white-space: normal;
     overflow-wrap: anywhere;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.2;
+  }
+}
+
+/* Narrow phones: one size down, so a long one-word nick ("Бесконечность") still fits on one line. */
+@media (max-width: 374px) {
+  .rating-table .rating-table__nick {
+    font-size: 14px;
   }
 }
