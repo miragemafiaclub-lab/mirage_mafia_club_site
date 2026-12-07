@@ -31,7 +31,7 @@ describe("prerender", () => {
     expect(ru).toContain("Лига клуба");
     expect(ru).toContain('class="hof__steps"');
     // One nomination at a time, MVP first in the prerendered page; the next is not named in advance.
-    expect(ru).toContain('class="league__name league__slide is-in"');
+    expect(ru).toContain('class="league__name"');
     expect(ru).not.toContain("league__bar");
     // The podium photos lead to the players' pages.
     expect(ru).toMatch(/<a[^>]*class="hof__photo[^"]*"[^>]*href="\/players\//);

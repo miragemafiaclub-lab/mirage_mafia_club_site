@@ -25,6 +25,7 @@ const ANIMS = [
   { id: "zoom", label: "3 · Наплыв" },
   { id: "wipe", label: "4 · Шторка" },
   { id: "spot", label: "5 · Прожектор" },
+  { id: "page", label: "6 · Страница" },
 ] as const;
 
 /** Every nomination with a full podium. */
@@ -105,14 +106,12 @@ export default function HomeLeague() {
   const current = shown[turn.index % count];
   const before = turn.prev === null ? null : shown[turn.prev % count];
 
-  const name = ({ nomination }: Shown) => (
+  const slide = ({ nomination, rows }: Shown) => (
     <>
-      {nomination.award && <AwardIcon award={nomination.award} size={30} />}
-      {hof.nominations[nomination.id].name}
-    </>
-  );
-  const body = ({ nomination, rows }: Shown) => (
-    <>
+      <h3 className="league__name">
+        {nomination.award && <AwardIcon award={nomination.award} size={30} />}
+        {hof.nominations[nomination.id].name}
+      </h3>
       <p className="league__about">{hof.nominations[nomination.id].about}</p>
       <HofPodium rows={rows} nomination={nomination} />
     </>
@@ -149,32 +148,24 @@ export default function HomeLeague() {
             ))}
           </div>
         )}
-        <div className="league__now">
-          <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(turn.index - 1)}>
-            <Arrow back />
-          </button>
+        <div className="league__deck">
+          <div className="league__nav">
+            <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(turn.index - 1)}>
+              <Arrow back />
+            </button>
+            <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(turn.index + 1)}>
+              <Arrow />
+            </button>
+          </div>
           <div className="league__stack">
             {before && (
-              <h3 className="league__name league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true">
-                {name(before)}
-              </h3>
+              <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
+                {slide(before)}
+              </div>
             )}
-            <h3 className="league__name league__slide is-in" key={`in-${turn.seq}`}>
-              {name(current)}
-            </h3>
-          </div>
-          <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(turn.index + 1)}>
-            <Arrow />
-          </button>
-        </div>
-        <div className="league__stack league__stage">
-          {before && (
-            <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
-              {body(before)}
+            <div className="league__slide is-in" key={`in-${turn.seq}`}>
+              {slide(current)}
             </div>
-          )}
-          <div className="league__slide is-in" key={`in-${turn.seq}`}>
-            {body(current)}
           </div>
         </div>
         <div className="league__actions">

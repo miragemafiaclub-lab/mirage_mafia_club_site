@@ -53,12 +53,23 @@
   margin: var(--space-7) auto 0;
 }
 
-/* The current nomination only (the next one is a surprise): its name between two arrows. */
-.league__now {
+/* The current nomination only (the next one is a surprise): its name, with the arrows on either side of it. */
+.league__deck {
+  --deck-pad: 0px;
+  position: relative;
+}
+
+.league__nav {
+  position: absolute;
+  inset: var(--deck-pad) var(--deck-pad) auto;
+  z-index: 3;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.league__nav .league__arrow {
+  pointer-events: auto;
 }
 
 .league__name {
@@ -71,6 +82,8 @@
   font-weight: 600;
   font-size: var(--fs-h3);
   line-height: 1.1;
+  min-height: 44px;
+  padding-inline: 56px;
   text-align: center;
   text-transform: uppercase;
 }
@@ -126,8 +139,6 @@
    decoration, so it holds over index.css's reduced-motion rule. */
 .league__stack {
   display: grid;
-  flex: 0 1 auto;
-  min-width: 0;
 }
 
 .league__stack > .league__slide {
@@ -275,6 +286,98 @@
   100% {
     opacity: 0;
     filter: brightness(0.2);
+  }
+}
+
+/* 6. Page: the nomination is a card on a deck; the top card turns over to the left like a book page and the
+   next one, lying under it, lifts into the light. */
+[data-anim="page"] .league__deck {
+  --deck-pad: clamp(16px, 3vw, 32px);
+}
+
+[data-anim="page"] .league__stack {
+  position: relative;
+  perspective: 2200px;
+}
+
+/* The deck: two cards peeking out under the top one. */
+[data-anim="page"] .league__stack::before,
+[data-anim="page"] .league__stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: #141414;
+}
+
+[data-anim="page"] .league__stack::before {
+  transform: translate(10px, 10px) rotate(1.2deg);
+  opacity: 0.6;
+}
+
+[data-anim="page"] .league__stack::after {
+  transform: translate(5px, 5px) rotate(0.6deg);
+}
+
+[data-anim="page"] .league__slide {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: var(--deck-pad) var(--deck-pad) 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(227, 179, 65, 0.1), transparent 70%),
+    linear-gradient(180deg, #1c1a17, #111);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+[data-anim="page"] .league__slide.is-out {
+  z-index: 2;
+  animation-name: league-page-turn;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+[data-anim="page"] .league__slide.is-in {
+  animation-name: league-page-under;
+}
+
+/* The turning page darkens as it lifts off, like paper catching the shadow. */
+[data-anim="page"] .league__slide.is-out::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 60%);
+  animation: league-page-shade var(--league-fade, 1.4s) cubic-bezier(0.5, 0, 0.3, 1) both !important;
+}
+
+@keyframes league-page-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes league-page-shade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes league-page-under {
+  from {
+    filter: brightness(0.45);
+    transform: scale(0.97);
   }
 }
 
