@@ -34,8 +34,8 @@ type AboutStrings = {
 export const about: Translations<AboutStrings> = {
   ru: {
     eyebrow: "Больше, чем игра",
-    titleLine1: "Mirage — клуб спортивной",
-    titleLine2: "мафии в Варшаве",
+    titleLine1: "Клуб, где играют",
+    titleLine2: "на результат",
     founded: "Дата создания клуба — 28.08.2023 г.",
     awardAccent: "Лучший клуб 2025 года",
     awardRest: " по версии iMafia.",
@@ -65,8 +65,8 @@ export const about: Translations<AboutStrings> = {
   },
   uk: {
     eyebrow: "Більше, ніж гра",
-    titleLine1: "Mirage — клуб спортивної",
-    titleLine2: "мафії у Варшаві",
+    titleLine1: "Клуб, де грають",
+    titleLine2: "на результат",
     founded: "Дата заснування клубу — 28.08.2023.",
     awardAccent: "Найкращий клуб 2025 року",
     awardRest: " за версією iMafia.",
@@ -96,8 +96,8 @@ export const about: Translations<AboutStrings> = {
   },
   en: {
     eyebrow: "More than a game",
-    titleLine1: "Mirage — a competitive",
-    titleLine2: "mafia club in Warsaw",
+    titleLine1: "A club that",
+    titleLine2: "plays to win",
     founded: "Founded on 28 August 2023.",
     awardAccent: "Best club of 2025",
     awardRest: " according to iMafia.",

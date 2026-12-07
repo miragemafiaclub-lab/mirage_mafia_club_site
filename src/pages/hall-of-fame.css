@@ -610,13 +610,22 @@ a.hof__nick {
     font-size: 34px;
   }
 
-  /* A podium column is ~110px: let "99 tournaments 30+" wrap instead of spilling into the next one. */
+  /* Phones: three columns are too narrow, so 1st place takes the whole width and 2nd and 3rd stand
+     side by side under it, each column wide enough for "99 tournaments 30+" on one line. */
+  .hof__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-5);
+  }
+
+  .hof__step.is-1 {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
   .hof__step .hof__chip {
-    flex-wrap: wrap;
-    justify-content: center;
     max-width: 100%;
-    border-radius: 14px;
-    white-space: normal;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .hof__place {
@@ -624,15 +633,15 @@ a.hof__nick {
   }
 
   .is-1 .hof__block {
-    height: 140px;
+    height: 96px;
   }
 
   .is-2 .hof__block {
-    height: 104px;
+    height: 88px;
   }
 
   .is-3 .hof__block {
-    height: 80px;
+    height: 72px;
   }
 
   .hof__row {
