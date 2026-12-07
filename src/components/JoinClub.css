@@ -159,66 +159,14 @@
   transform: translateY(-1px);
 }
 
-.join__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  margin-top: var(--space-6);
-  font-size: var(--fs-body);
-  color: var(--text-2);
-  list-style: none;
-}
-
-.join__facts li {
-  position: relative;
-}
-
-/* A dot between the facts. */
-.join__facts li + li::before {
-  content: "";
-  position: absolute;
-  top: calc(50% - 2px);
-  left: calc(var(--space-6) / -2 - 2px);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text-3);
-}
-
-.join__facts abbr {
-  color: var(--color-white);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.join__facts a,
 .join__more {
   color: var(--color-orange);
   font-weight: 600;
   transition: color var(--ease);
 }
 
-.join__facts a:hover,
 .join__more:hover {
   color: var(--color-orange-hover);
-}
-
-/* The channel handle: a 44 px tap target around the text without moving the line, and the orange line on hover. */
-.join__facts a {
-  display: inline-block;
-  padding: 12px 0;
-  margin: -12px 0;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 calc(100% - 10px);
-  background-size: 0% 2px;
-  transition:
-    color var(--ease),
-    background-size 0.32s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.join__facts a:is(:hover, :focus-visible) {
-  background-size: 100% 2px;
 }
 
 .join__more {
@@ -278,14 +226,5 @@
 
   .join__actions > * {
     flex: 1 1 auto;
-  }
-
-  /* Stacked on phones: no dots between lines. */
-  .join__facts {
-    flex-direction: column;
-  }
-
-  .join__facts li + li::before {
-    display: none;
   }
 }

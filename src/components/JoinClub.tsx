@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { GROUP_URL, SIGNUP_URL, TELEGRAM_URL } from "../data/schedule";
+import { GROUP_URL, SIGNUP_URL } from "../data/schedule";
 import { PRICES_ZL } from "../data/visit";
 import { joinClub } from "../i18n/joinClub";
 import { useLang, useT } from "../i18n/lang";
@@ -9,7 +9,6 @@ import botChat from "../assets/join/bot-chat.webp";
 import "./JoinClub.css";
 
 /** The real bot chat (a screenshot from the club's Telegram bot; the user's name replaced with a sample one). */
-const CHANNEL_HANDLE = `@${TELEGRAM_URL.split("/").pop()}`;
 
 /**
  * "How to join the club": three steps and the two Telegram buttons, next to a phone with the bot chat (under the steps
@@ -75,20 +74,6 @@ export default function JoinClub({ id, band = false, more = false }: { id: strin
               {t.group}
             </a>
           </div>
-
-          <ul className="join__facts">
-            {t.statuses.map((status) => (
-              <li key={status.abbr}>
-                <abbr title={status.full}>{status.abbr}</abbr> {status.text}
-              </li>
-            ))}
-            <li>
-              {t.channel}{" "}
-              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t.channelLabel}>
-                {CHANNEL_HANDLE}
-              </a>
-            </li>
-          </ul>
 
           {more && (
             <Link className="join__more" to={localize(STATIC_PAGES.firstTime, lang)}>
