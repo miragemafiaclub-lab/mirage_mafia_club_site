@@ -26,13 +26,31 @@ function Crown() {
   );
 }
 
-export function Photo({ row }: { row: HallRow }) {
+/**
+ * The round photo. On the podium (`link`) it also leads to the player's page: a second way to the same place
+ * as the nick, so it is left out of the tab order and of the accessibility tree (the nick is the named link).
+ */
+export function Photo({ row, link = false }: { row: HallRow; link?: boolean }) {
+  const { lang } = useLang();
   const photo = row.player?.photo;
-  return (
-    <span className="hof__photo">
-      {photo ? <img {...photoProps(photo, PHOTO_SIZES)} alt="" width={120} height={120} loading="lazy" decoding="async" /> : <NoPhoto />}
-    </span>
+  const image = photo ? (
+    <img {...photoProps(photo, PHOTO_SIZES)} alt="" width={120} height={120} loading="lazy" decoding="async" />
+  ) : (
+    <NoPhoto />
   );
+  if (link && row.player) {
+    return (
+      <Link
+        className="hof__photo hof__photo--link"
+        to={localize(`/players/${row.player.slug}`, lang)}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {image}
+      </Link>
+    );
+  }
+  return <span className="hof__photo">{image}</span>;
 }
 
 /** The highlighted 30+ tournaments (or games / years) and, for tournament awards, "N of M · X%". */
@@ -108,7 +126,7 @@ export default function HofPodium({
       {podium.map((row) => (
         <div key={row.stats.nick} className={`hof__step is-${Math.min(row.place, 3)}`}>
           {row.place === 1 && <Crown />}
-          <Photo row={row} />
+          <Photo row={row} link />
           <Who row={row} lang={lang} big />
           <Stat row={row} nomination={nomination} t={t} lang={lang} />
           <div className="hof__block">
