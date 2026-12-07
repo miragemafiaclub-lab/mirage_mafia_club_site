@@ -195,14 +195,14 @@ img.is-broken {
 }
 
 /* The frame around the lion: a warm dark disc instead of the flat grey a letter sat on. */
-:is(.rating-avatar, .podium-card__photo, .month-top__photo):has(> .no-photo) {
+:is(.rating-avatar, .top3__photo, .month-top__photo):has(> .no-photo) {
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 50% 40%, #2a1c10 0%, #140f0b 70%);
 }
 
 /* On the podium the lion takes the medal's colour, like the ring around it. */
-.podium-card__photo > .no-photo {
+.top3__photo > .no-photo {
   --no-photo-color: var(--medal);
 }
 
