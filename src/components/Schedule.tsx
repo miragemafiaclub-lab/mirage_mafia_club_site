@@ -144,7 +144,7 @@ function ScheduleView({ now }: { now: Date }) {
 
               {selected.event.kind === "newcomers" && !onFirstTime && (
                 <Link className="schedule-next__more" to={localize(STATIC_PAGES.firstTime, lang)}>
-                  {t.firstTimeLink} <span aria-hidden="true">→</span>
+                  <span className="line-text">{t.firstTimeLink}</span> <span aria-hidden="true">→</span>
                 </Link>
               )}
             </div>
@@ -154,7 +154,8 @@ function ScheduleView({ now }: { now: Date }) {
                 <p className="schedule-next__closed-text">{t.inviteOnlyText}</p>
                 {next && (
                   <button type="button" className="schedule-next__alt" onClick={() => pickDay(next.date)}>
-                    {t.nearestOpen(dayLabel(next.date), t.fullDate(next.date))} <span aria-hidden="true">→</span>
+                    <span className="line-text">{t.nearestOpen(dayLabel(next.date), t.fullDate(next.date))}</span>{" "}
+                    <span aria-hidden="true">→</span>
                   </button>
                 )}
               </div>
@@ -250,7 +251,7 @@ function ScheduleView({ now }: { now: Date }) {
 
           {nextNewcomers && (
             <button type="button" className="schedule-week__hint" onClick={() => pickDay(nextNewcomers.date)}>
-              {t.newcomersHint} <span aria-hidden="true">→</span>
+              <span className="line-text">{t.newcomersHint}</span> <span aria-hidden="true">→</span>
             </button>
           )}
         </div>

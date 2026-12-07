@@ -325,6 +325,15 @@
 }
 
 /* The line under it and its hover (an orange-coloured line drawing across) are in motion.css. */
+/* "Mafia School ↗" is the longest stat: a touch smaller and on one line, so the arrow stays after the words
+   instead of dropping under them and making that column taller than the rest. */
 .about__stat-link {
   color: inherit;
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+
+.about__stat-link > span[aria-hidden="true"] {
+  font-size: 0.62em;
+  vertical-align: 0.35em;
 }

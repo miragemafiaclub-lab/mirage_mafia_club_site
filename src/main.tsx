@@ -23,6 +23,10 @@ const app = (
 )
 
 // Built pages arrive with their HTML already inside #root (scripts/build.mjs): React takes it over.
-// The dev server sends an empty #root, so there the app is drawn from scratch.
-if (root.firstElementChild) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// The dev server sends an empty #root, and the 404 page was drawn for no address in particular
+// (data-fresh): there the app is drawn from scratch.
+if (root.firstElementChild && !root.hasAttribute('data-fresh')) hydrateRoot(root, app)
+else {
+  root.replaceChildren()
+  createRoot(root).render(app)
+}

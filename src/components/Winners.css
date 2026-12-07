@@ -21,11 +21,13 @@
   pointer-events: none;
 }
 
+/* Behind the gold card, so its ring of letters frames the card instead of running under the heading and the lead. */
 .winners__watermark-logo {
   position: absolute;
-  top: -8%;
-  left: 14%;
-  width: min(38vw, 480px);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(40vw, 580px);
   border-radius: 50%;
   mix-blend-mode: multiply;
   opacity: 0.07;
@@ -376,7 +378,7 @@
 
 .winners__month {
   padding: 10px 16px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(10, 10, 10, 0.18);
   background: transparent;
   color: var(--ink-1);
@@ -386,7 +388,7 @@
   letter-spacing: var(--ls-tight);
   text-transform: uppercase;
   text-align: center;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .winners__month.is-active {
