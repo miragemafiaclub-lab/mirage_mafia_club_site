@@ -1,8 +1,6 @@
 import type { Translations } from "./lang";
 
 type Step = { title: string; text: string };
-/** A club status in the line under the steps: the abbreviation, its expansion for <abbr title>, and when. */
-type Status = { abbr: string; full: string; text: string };
 
 /** "How to join the club": the steps next to a phone with the bot chat, on the home page and the first-time page. */
 export const joinClub: Translations<{
@@ -18,10 +16,6 @@ export const joinClub: Translations<{
   botLabel: string;
   group: string;
   groupLabel: string;
-  statuses: [Status, Status];
-  /** "Анонсы в канале" before the channel handle. */
-  channel: string;
-  channelLabel: string;
   more: string;
 }> = {
   ru: {
@@ -47,16 +41,6 @@ export const joinClub: Translations<{
     botLabel: "Открыть бота клуба в Telegram (откроется в новой вкладке)",
     group: "Группа клуба",
     groupLabel: "Группа клуба в Telegram (откроется в новой вкладке)",
-    statuses: [
-      {
-        abbr: "КЧК",
-        full: "Кандидат в члены клуба",
-        text: "через 3 месяца регулярной игры",
-      },
-      { abbr: "ЧК", full: "Член клуба", text: "через 6 месяцев" },
-    ],
-    channel: "Анонсы в канале",
-    channelLabel: "Канал клуба @mirage_mafia_club в Telegram (откроется в новой вкладке)",
     more: "Подробнее для новичков",
   },
   uk: {
@@ -82,16 +66,6 @@ export const joinClub: Translations<{
     botLabel: "Відкрити бота клубу в Telegram (відкриється в новій вкладці)",
     group: "Група клубу",
     groupLabel: "Група клубу в Telegram (відкриється в новій вкладці)",
-    statuses: [
-      {
-        abbr: "КЧК",
-        full: "Кандидат у члени клубу",
-        text: "після 3 місяців регулярної гри",
-      },
-      { abbr: "ЧК", full: "Член клубу", text: "після 6 місяців" },
-    ],
-    channel: "Анонси в каналі",
-    channelLabel: "Канал клубу @mirage_mafia_club у Telegram (відкриється в новій вкладці)",
     more: "Докладніше для новачків",
   },
   en: {
@@ -117,16 +91,6 @@ export const joinClub: Translations<{
     botLabel: "Open the bot on Telegram (opens in a new tab)",
     group: "Club group",
     groupLabel: "The club group on Telegram (opens in a new tab)",
-    statuses: [
-      {
-        abbr: "KChK",
-        full: "Candidate member",
-        text: "after 3 months of regular play",
-      },
-      { abbr: "ChK", full: "Club member", text: "after 6 months" },
-    ],
-    channel: "News in the channel",
-    channelLabel: "The club channel @mirage_mafia_club on Telegram (opens in a new tab)",
     more: "More for newcomers",
   },
 };
