@@ -35,8 +35,9 @@
 @media (min-width: 1024px) {
   .first-time__intro {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    /* The facts row lines up with the bottom of the photos, so no empty band is left under the text. */
-    align-items: end;
+    /* The text starts level with the top of the photo, so no empty band sits above the heading;
+       the tilted group shot below the photo fills the space beside the facts. */
+    align-items: start;
     gap: clamp(40px, 5vw, 96px);
   }
 

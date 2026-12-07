@@ -212,9 +212,19 @@
 }
 
 /* Below this the text needs the width: the card would sit on it. */
+/* The strip is for screens where the card is hidden. */
+.hero__strip {
+  display: none;
+}
+
 @media (max-width: 1100px) {
   .hero__card {
     display: none;
+  }
+
+  .hero__strip {
+    display: flex;
+    margin-top: var(--space-6);
   }
 }
 

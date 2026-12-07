@@ -91,6 +91,9 @@ export default function Hero() {
             {t.firstTime}
           </Link>
         </div>
+
+        {/* Narrower screens have no room for the card beside the text: a gold strip under the buttons instead. */}
+        <MonthWinnerCard compact eager className="hero__strip" />
       </div>
 
       {/* Last month's winner, on the photo's open side: the league is the first thing seen. */}

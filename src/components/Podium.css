@@ -494,6 +494,10 @@
     background-color var(--ease);
 }
 
+.podium__dot.is-visible span {
+  background: rgba(255, 255, 255, 0.55);
+}
+
 /* Under the pointer a dot stretches towards the active pill; the active one lengthens and lightens. */
 .podium__dot:is(:hover, :focus-visible) span {
   width: 14px;

@@ -362,9 +362,10 @@ export default function Podium() {
               {cards.map((card, i) => (
                 <button
                   type="button"
-                  className={`podium__dot${visible[i] ? " is-active" : ""}`}
+                  // One orange dot: the first card in view. The others in view are only lighter.
+                  className={`podium__dot${visible.indexOf(true) === i ? " is-active" : visible[i] ? " is-visible" : ""}`}
                   aria-label={t.goTo(card.tournament.title)}
-                  aria-current={visible[i] && visible.indexOf(true) === i ? "true" : undefined}
+                  aria-current={visible.indexOf(true) === i ? "true" : undefined}
                   onClick={() => goTo(i)}
                   key={card.tournament.url}
                 >

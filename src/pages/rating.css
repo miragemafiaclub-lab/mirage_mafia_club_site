@@ -384,6 +384,28 @@
   color: var(--color-orange);
 }
 
+/* A "+" that turns into "×" when open, as in the FAQ: it says the line opens. */
+.rating__legend summary {
+  gap: var(--space-2);
+}
+
+.rating__legend summary::-webkit-details-marker {
+  display: none;
+}
+
+.rating__legend summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-orange);
+  transition: transform var(--ease);
+}
+
+.rating__legend[open] summary::after {
+  transform: rotate(45deg);
+}
+
 /* A compact run of "Abbr full name" pairs: a few lines above the table, not a block below it. */
 .rating__legend dl {
   display: flex;
@@ -648,6 +670,14 @@ a.podium-card__link:is(:hover, :focus-visible) .podium-card__nick {
   line-height: 1.25;
   overflow-wrap: anywhere;
   transition: color var(--ease);
+}
+
+/* A nick that is a whole sentence: smaller, up to three lines, so it is read to the end, not cut. */
+.podium-card__nick.is-long {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 .podium-card__score {
