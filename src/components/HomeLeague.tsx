@@ -26,6 +26,7 @@ const ANIMS = [
   { id: "wipe", label: "4 · Шторка" },
   { id: "spot", label: "5 · Прожектор" },
   { id: "page", label: "6 · Страница" },
+  { id: "flip", label: "7 · Переворот" },
 ] as const;
 
 /** Every nomination with a full podium. */
