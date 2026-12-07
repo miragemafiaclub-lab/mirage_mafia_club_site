@@ -13,11 +13,10 @@ import "./HomeLeague.css";
 
 type Shown = { nomination: Nomination; rows: HallRow[] };
 
-/** How many nominations take turns, and how long each stays (the bar under its name runs this long). */
+/** How many nominations take turns, how often the next one comes, and how long one dissolves into the next. */
 const COUNT = 12;
-const STAY_MS = 3300;
-/** The old podium steps down before the next one rises (the length of league-leave in HomeLeague.css). */
-const LEAVE_MS = 220;
+const STAY_MS = 4000;
+const FADE_MS = 1400;
 
 /** Every nomination with a full podium. */
 const ELIGIBLE: Shown[] = NOMINATIONS.map((nomination) => ({ nomination, rows: rankNomination(nomination, false) })).filter(
@@ -45,10 +44,9 @@ function Arrow({ back }: { back?: boolean }) {
 }
 
 /**
- * Home: the Hall of Fame as a show. A random set of nominations, a new one on every visit, takes turns on the
- * podium while the block is on screen. Only the current nomination's name is shown (what comes next is a
- * surprise): an orange bar fills under it, and when it is full the steps go down and the next nomination's
- * players rise onto them. The arrows step through by hand; the turns carry on from there.
+ * Home: the Hall of Fame as a show. A random set of nominations, a new one on every visit, takes turns while the
+ * block is on screen: every few seconds the card turns over and the next nomination is on its back.
+ * Only the current nomination's name is shown (what comes next is a surprise). The arrows step through by hand.
  */
 export default function HomeLeague() {
   const { lang } = useLang();
@@ -58,11 +56,13 @@ export default function HomeLeague() {
   const hydrated = useHydrated();
   const [random] = useState(randomSet);
   const shown = hydrated ? random : FIRST;
-  const [index, setIndex] = useState(0);
-  const [leaving, setLeaving] = useState(false);
+  // The turn counter: the current slide is keyed by it, so each turn mounts a fresh one that fades in, while
+  // the one before it (prev) stays on top of it, fading out, for FADE_MS.
+  const [turn, setTurn] = useState({ index: 0, seq: 0, prev: null as number | null });
   const [onScreen, setOnScreen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const leaveTimer = useRef<number | undefined>(undefined);
+  const fadeTimer = useRef<number | undefined>(undefined);
+  const count = shown.length;
 
   useEffect(() => {
     const el = root.current;
@@ -72,21 +72,37 @@ export default function HomeLeague() {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
-
-  if (shown.length === 0) return null;
-  const count = shown.length;
-  const { nomination, rows } = shown[index % count];
-
-  /** Steps down, then the given nomination rises. */
+  /** The given nomination comes; the current one dissolves under it. */
   const show = (next: number) => {
-    window.clearTimeout(leaveTimer.current);
-    setLeaving(true);
-    leaveTimer.current = window.setTimeout(() => {
-      setIndex(((next % count) + count) % count);
-      setLeaving(false);
-    }, LEAVE_MS);
+    window.clearTimeout(fadeTimer.current);
+    setTurn((cur) => ({ index: ((next % count) + count) % count, seq: cur.seq + 1, prev: cur.index }));
+    fadeTimer.current = window.setTimeout(() => setTurn((cur) => ({ ...cur, prev: null })), FADE_MS);
   };
+
+  // The next nomination after STAY_MS, counted again after every turn (by hand too) and only while on screen.
+  useEffect(() => {
+    if (!onScreen || !hydrated || count < 2) return;
+    const id = window.setTimeout(() => show((turn.index + 1) % count), STAY_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onScreen, hydrated, turn.seq, count]);
+
+  useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
+
+  if (count === 0) return null;
+  const current = shown[turn.index % count];
+  const before = turn.prev === null ? null : shown[turn.prev % count];
+
+  const slide = ({ nomination, rows }: Shown) => (
+    <>
+      <h3 className="league__name">
+        {nomination.award && <AwardIcon award={nomination.award} size={30} />}
+        {hof.nominations[nomination.id].name}
+      </h3>
+      <p className="league__about">{hof.nominations[nomination.id].about}</p>
+      <HofPodium rows={rows} nomination={nomination} />
+    </>
+  );
 
   return (
     <section className="league" aria-labelledby="league-title">
@@ -98,33 +114,30 @@ export default function HomeLeague() {
         <p className="league__lead">{t.lead}</p>
       </div>
 
-      <div ref={root} className="hof league__hof" style={{ "--league-stay": `${STAY_MS}ms` } as CSSProperties}>
-        <div className="league__now">
-          <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(index - 1)}>
-            <Arrow back />
-          </button>
-          <h3 className={`league__name${leaving ? " is-leaving" : ""}`} key={nomination.id}>
-            {nomination.award && <AwardIcon award={nomination.award} size={30} />}
-            {hof.nominations[nomination.id].name}
-          </h3>
-          <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(index + 1)}>
-            <Arrow />
-          </button>
-        </div>
-        <div className="league__track" aria-hidden="true">
-          {!leaving && (
-            <span
-              key={`${nomination.id}-${index}`}
-              className={`league__bar${onScreen ? "" : " is-paused"}`}
-              onAnimationEnd={() => show(index + 1)}
-            />
-          )}
-        </div>
-        <p className={`league__about${leaving ? " is-leaving" : ""}`} key={`about-${nomination.id}`}>
-          {hof.nominations[nomination.id].about}
-        </p>
-        <div className={`league__stage${leaving ? " is-leaving" : ""}`} key={`stage-${nomination.id}`}>
-          <HofPodium rows={rows} nomination={nomination} />
+      <div
+        ref={root}
+        className="hof league__hof"
+        style={{ "--league-fade": `${FADE_MS}ms` } as CSSProperties}
+      >
+        <div className="league__deck">
+          <div className="league__nav">
+            <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(turn.index - 1)}>
+              <Arrow back />
+            </button>
+            <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(turn.index + 1)}>
+              <Arrow />
+            </button>
+          </div>
+          <div className="league__stack">
+            {before && (
+              <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
+                {slide(before)}
+              </div>
+            )}
+            <div className="league__slide is-in" key={`in-${turn.seq}`}>
+              {slide(current)}
+            </div>
+          </div>
         </div>
         <div className="league__actions">
           <Link className="page__btn league__more" to={localize("/hall-of-fame", lang)}>
