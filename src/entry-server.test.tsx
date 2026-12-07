@@ -81,7 +81,7 @@ describe("prerender", () => {
     expect(ru).toContain('class="closing-cta"');
     expect(ru).toContain("Записаться через бот");
     expect(ru).toContain("от 50 zł");
-    expect(ru).toContain("Командная игра на логику и блеф");
+    expect(ru).toContain("Интеллектуальная игра на логику и психологию");
     expect(render("/en").html).toContain("from 50 zł");
     const guide = render("/first-time").html;
     expect(guide).toContain("Впервые? Приходите в воскресенье на День новичка");
