@@ -53,8 +53,7 @@
   margin: var(--space-7) auto 0;
 }
 
-/* The current nomination only (the next one is a surprise): its name between two arrows, and under it an
-   orange bar that fills while it is on; when the bar is full the next one comes. */
+/* The current nomination only (the next one is a surprise): its name between two arrows. */
 .league__now {
   display: flex;
   align-items: center;
@@ -74,11 +73,6 @@
   line-height: 1.1;
   text-align: center;
   text-transform: uppercase;
-  animation: league-name 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.league__name.is-leaving {
-  animation: league-name-out 0.22s ease-in forwards;
 }
 
 .league__arrow {
@@ -118,49 +112,6 @@
   height: 18px;
 }
 
-.league__track {
-  width: min(320px, 70%);
-  height: 3px;
-  margin: var(--space-4) auto 0;
-  overflow: hidden;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.league__bar {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #c94a05, var(--color-orange));
-  box-shadow: 0 0 10px rgba(242, 96, 12, 0.7);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: league-fill var(--league-stay, 3.3s) linear forwards;
-}
-
-.league__bar.is-paused {
-  animation-play-state: paused;
-}
-
-@keyframes league-fill {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes league-name {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@keyframes league-name-out {
-  to {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-
 .league__about {
   margin: var(--space-4) auto var(--space-6);
   max-width: 52ch;
@@ -168,130 +119,187 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--text-2);
-  animation: league-fade 0.35s ease both;
 }
 
-.league__about.is-leaving {
-  opacity: 0;
-  transition: opacity 0.18s ease;
+/* A turn: the old nomination (.is-out) lies on top of the new one (.is-in) in the same grid cell and dissolves
+   while the new one appears. The way it dissolves is the block's data-anim. The length is a pace, not
+   decoration, so it holds over index.css's reduced-motion rule. */
+.league__stack {
+  display: grid;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
-/* The show: the old players step down and fade, then the new podium builds from the bottom: the blocks grow,
-   3rd place first, then 2nd, then 1st; the photos pop in and the crown drops onto the winner. */
-.league__stage.is-leaving .hof__step {
-  animation: league-leave 0.22s ease-in forwards;
+.league__stack > .league__slide {
+  grid-area: 1 / 1;
+  animation-duration: var(--league-fade, 1.4s) !important;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
 }
 
-.league__stage:not(.is-leaving) .hof__block {
-  transform-origin: bottom;
-  animation: league-grow 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+.league__slide.is-out {
+  z-index: 1;
+  pointer-events: none;
 }
 
-.league__stage:not(.is-leaving) .hof__step > :not(.hof__block) {
-  animation: league-rise 0.37s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* 1. Dissolve: one fades out as the other fades in. */
+[data-anim="fade"] .league__slide.is-in {
+  animation-name: league-in-fade;
 }
 
-.league__stage:not(.is-leaving) .hof__photo {
-  animation-name: league-pop;
+[data-anim="fade"] .league__slide.is-out {
+  animation-name: league-out-fade;
 }
 
-.league__stage:not(.is-leaving) .hof__crown {
-  animation: league-crown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+/* 2. Defocus: the old one blurs away, the new one comes into focus. */
+[data-anim="blur"] .league__slide.is-in {
+  animation-name: league-in-blur;
 }
 
-/* Order of the reveal: 3rd (third child), 2nd (first child), 1st (middle). */
-.league__stage .hof__step:nth-child(3) > *,
-.league__stage .hof__step:nth-child(3) .hof__block {
-  animation-delay: 0s;
+[data-anim="blur"] .league__slide.is-out {
+  animation-name: league-out-blur;
 }
 
-.league__stage .hof__step:nth-child(1) > *,
-.league__stage .hof__step:nth-child(1) .hof__block {
-  animation-delay: 0.1s;
+/* 3. Drift: the old one drifts towards you and fades, the new one settles from slightly far away. */
+[data-anim="zoom"] .league__slide.is-in {
+  animation-name: league-in-zoom;
 }
 
-.league__stage .hof__step:nth-child(2) > *,
-.league__stage .hof__step:nth-child(2) .hof__block {
-  animation-delay: 0.2s;
+[data-anim="zoom"] .league__slide.is-out {
+  animation-name: league-out-zoom;
 }
 
-.league__stage:not(.is-leaving) .hof__step:nth-child(2) .hof__crown {
-  animation-delay: 0.5s;
+/* 4. Curtain: a soft edge sweeps left to right; behind it the new one, ahead of it the old one. */
+[data-anim="wipe"] .league__slide {
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  animation-name: league-wipe;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.league__stage.is-leaving .hof__step:nth-child(n) {
-  animation-delay: 0s;
+[data-anim="wipe"] .league__slide.is-in {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
 }
 
-@keyframes league-fade {
-  from {
+[data-anim="wipe"] .league__slide.is-out {
+  -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 40%, #000 60%);
+}
+
+/* 5. Spotlight: the old one dims to dark, the new one opens up as a circle of light from the winner. */
+[data-anim="spot"] .league__slide.is-in {
+  animation-name: league-in-spot;
+}
+
+[data-anim="spot"] .league__slide.is-out {
+  animation-name: league-out-spot;
+}
+
+/* The old one is gone by 60% and the new one starts at 40%, so the two names never read on top of each other. */
+@keyframes league-in-fade {
+  0%,
+  40% {
     opacity: 0;
   }
 }
 
-@keyframes league-leave {
-  to {
+@keyframes league-out-fade {
+  60%,
+  100% {
     opacity: 0;
-    transform: translateY(24px);
   }
 }
 
-@keyframes league-grow {
-  from {
-    transform: scaleY(0);
+@keyframes league-in-blur {
+  0%,
+  35% {
+    opacity: 0;
+    filter: blur(14px);
+  }
+
+  100% {
+    filter: blur(0);
   }
 }
 
-@keyframes league-rise {
-  from {
+@keyframes league-out-blur {
+  65%,
+  100% {
     opacity: 0;
-    transform: translateY(32px);
+    filter: blur(14px);
   }
 }
 
-@keyframes league-pop {
-  0% {
+@keyframes league-in-zoom {
+  0%,
+  40% {
     opacity: 0;
-    transform: scale(0.5);
+    transform: scale(0.92);
   }
+}
 
-  70% {
-    opacity: 1;
+@keyframes league-out-zoom {
+  60%,
+  100% {
+    opacity: 0;
     transform: scale(1.08);
   }
 }
 
-@keyframes league-crown {
+@keyframes league-wipe {
   from {
-    opacity: 0;
-    transform: translateY(-40px) rotate(-12deg);
-  }
-}
-
-/* Reduced motion: the nominations still take turns, but they only fade; nothing slides, grows or drops. */
-@media (prefers-reduced-motion: reduce) {
-  .league__stage:not(.is-leaving) .hof__block,
-  .league__stage:not(.is-leaving) .hof__step > :not(.hof__block),
-  .league__stage:not(.is-leaving) .hof__crown,
-  .league__stage:not(.is-leaving) .hof__photo {
-    animation: league-fade 0.27s ease both;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
   }
 
-  .league__stage.is-leaving .hof__step {
-    animation: league-fade-out 0.22s ease forwards;
-  }
-
-  /* The fill is a clock, not decoration: it keeps its length over index.css's reduced-motion rule, or the
-     nominations would flick by with no pause. */
-  .league__bar {
-    animation-duration: var(--league-stay, 3.3s) !important;
-  }
-}
-
-@keyframes league-fade-out {
   to {
-    opacity: 0;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
+}
+
+@keyframes league-in-spot {
+  0%,
+  30% {
+    clip-path: circle(0% at 50% 45%);
+  }
+
+  100% {
+    clip-path: circle(85% at 50% 45%);
+  }
+}
+
+@keyframes league-out-spot {
+  45%,
+  100% {
+    opacity: 0;
+    filter: brightness(0.2);
+  }
+}
+
+/* Choosing the animation on the preview (?anim=1..5); goes once one is picked. */
+.league__pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.league__pick-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.league__pick-btn.is-on {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--btn-primary-fg);
 }
 
 /* The podium is not sticky here: it is the whole block, not a column beside a list. */
