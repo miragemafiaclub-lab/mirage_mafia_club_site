@@ -55,7 +55,6 @@
 
 /* The current nomination only (the next one is a surprise): its name, with the arrows on either side of it. */
 .league__deck {
-  --deck-pad: 0px;
   position: relative;
 }
 
@@ -134,9 +133,8 @@
   color: var(--text-2);
 }
 
-/* A turn: the old nomination (.is-out) lies on top of the new one (.is-in) in the same grid cell and dissolves
-   while the new one appears. The way it dissolves is the block's data-anim. The length is a pace, not
-   decoration, so it holds over index.css's reduced-motion rule. */
+/* A turn: the old nomination (.is-out) lies on top of the new one (.is-in) in the same grid cell. The length
+   is a pace, not decoration, so it holds over index.css's reduced-motion rule. */
 .league__stack {
   display: grid;
 }
@@ -153,156 +151,19 @@
   pointer-events: none;
 }
 
-/* 1. Dissolve: one fades out as the other fades in. */
-[data-anim="fade"] .league__slide.is-in {
-  animation-name: league-in-fade;
-}
-
-[data-anim="fade"] .league__slide.is-out {
-  animation-name: league-out-fade;
-}
-
-/* 2. Defocus: the old one blurs away, the new one comes into focus. */
-[data-anim="blur"] .league__slide.is-in {
-  animation-name: league-in-blur;
-}
-
-[data-anim="blur"] .league__slide.is-out {
-  animation-name: league-out-blur;
-}
-
-/* 3. Drift: the old one drifts towards you and fades, the new one settles from slightly far away. */
-[data-anim="zoom"] .league__slide.is-in {
-  animation-name: league-in-zoom;
-}
-
-[data-anim="zoom"] .league__slide.is-out {
-  animation-name: league-out-zoom;
-}
-
-/* 4. Curtain: a soft edge sweeps left to right; behind it the new one, ahead of it the old one. */
-[data-anim="wipe"] .league__slide {
-  -webkit-mask-size: 250% 100%;
-  mask-size: 250% 100%;
-  animation-name: league-wipe;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-[data-anim="wipe"] .league__slide.is-in {
-  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-}
-
-[data-anim="wipe"] .league__slide.is-out {
-  -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 60%);
-  mask-image: linear-gradient(90deg, transparent 40%, #000 60%);
-}
-
-/* 5. Spotlight: the old one dims to dark, the new one opens up as a circle of light from the winner. */
-[data-anim="spot"] .league__slide.is-in {
-  animation-name: league-in-spot;
-}
-
-[data-anim="spot"] .league__slide.is-out {
-  animation-name: league-out-spot;
-}
-
-/* The old one is gone by 60% and the new one starts at 40%, so the two names never read on top of each other. */
-@keyframes league-in-fade {
-  0%,
-  40% {
-    opacity: 0;
-  }
-}
-
-@keyframes league-out-fade {
-  60%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes league-in-blur {
-  0%,
-  35% {
-    opacity: 0;
-    filter: blur(14px);
-  }
-
-  100% {
-    filter: blur(0);
-  }
-}
-
-@keyframes league-out-blur {
-  65%,
-  100% {
-    opacity: 0;
-    filter: blur(14px);
-  }
-}
-
-@keyframes league-in-zoom {
-  0%,
-  40% {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-}
-
-@keyframes league-out-zoom {
-  60%,
-  100% {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes league-wipe {
-  from {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-  }
-
-  to {
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-  }
-}
-
-@keyframes league-in-spot {
-  0%,
-  30% {
-    clip-path: circle(0% at 50% 45%);
-  }
-
-  100% {
-    clip-path: circle(85% at 50% 45%);
-  }
-}
-
-@keyframes league-out-spot {
-  45%,
-  100% {
-    opacity: 0;
-    filter: brightness(0.2);
-  }
-}
-
-/* 6. Page: the nomination is a card on a deck; the top card turns over to the left like a book page and the
-   next one, lying under it, lifts into the light. */
-:is([data-anim="page"], [data-anim="flip"]) .league__deck {
+/* The nomination is a card on a deck. */
+.league__deck {
   --deck-pad: clamp(16px, 3vw, 32px);
 }
 
-:is([data-anim="page"], [data-anim="flip"]) .league__stack {
+.league__stack {
   position: relative;
   perspective: 2200px;
 }
 
 /* The deck: two cards peeking out under the top one. */
-:is([data-anim="page"], [data-anim="flip"]) .league__stack::before,
-:is([data-anim="page"], [data-anim="flip"]) .league__stack::after {
+.league__stack::before,
+.league__stack::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -311,16 +172,16 @@
   background: #141414;
 }
 
-:is([data-anim="page"], [data-anim="flip"]) .league__stack::before {
+.league__stack::before {
   transform: translate(10px, 10px) rotate(1.2deg);
   opacity: 0.6;
 }
 
-:is([data-anim="page"], [data-anim="flip"]) .league__stack::after {
+.league__stack::after {
   transform: translate(5px, 5px) rotate(0.6deg);
 }
 
-:is([data-anim="page"], [data-anim="flip"]) .league__slide {
+.league__slide {
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -331,68 +192,21 @@
     radial-gradient(70% 50% at 50% 0%, rgba(227, 179, 65, 0.1), transparent 70%),
     linear-gradient(180deg, #1c1a17, #111);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-  transform-origin: left center;
   backface-visibility: hidden;
 }
 
-[data-anim="page"] .league__slide.is-out {
-  z-index: 2;
-  animation-name: league-page-turn;
-  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-}
-
-[data-anim="page"] .league__slide.is-in {
-  animation-name: league-page-under;
-}
-
-/* The turning page darkens as it lifts off, like paper catching the shadow. */
-[data-anim="page"] .league__slide.is-out::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 60%);
-  animation: league-page-shade var(--league-fade, 1.4s) cubic-bezier(0.5, 0, 0.3, 1) both !important;
-}
-
-@keyframes league-page-turn {
-  from {
-    transform: rotateY(0deg);
-  }
-
-  to {
-    transform: rotateY(-180deg);
-  }
-}
-
-@keyframes league-page-shade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes league-page-under {
-  from {
-    filter: brightness(0.45);
-    transform: scale(0.97);
-  }
-}
-
-/* 7. Flip: the card turns over on its middle like a playing card; the next nomination is on its back. The
-   front is the old slide turning away, the back is the new one turning in, each hidden while it faces away. */
-[data-anim="flip"] .league__slide {
+/* A turn: the card turns over on its middle like a playing card, and the next nomination is on its back.
+   The front is the old slide turning away, the back is the new one turning in, each hidden while it faces away. */
+.league__slide {
   transform-origin: center;
   animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-[data-anim="flip"] .league__slide.is-out {
+.league__slide.is-out {
   animation-name: league-flip-front;
 }
 
-[data-anim="flip"] .league__slide.is-in {
+.league__slide.is-in {
   animation-name: league-flip-back;
 }
 
@@ -428,30 +242,6 @@
     transform: rotateY(0deg) scale(1);
     filter: brightness(1);
   }
-}
-
-/* Choosing the animation on the preview (?anim=1..5); goes once one is picked. */
-.league__pick {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-5);
-}
-
-.league__pick-btn {
-  padding: 8px 14px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 999px;
-  font-size: var(--fs-ui);
-  font-weight: 700;
-  color: var(--text-2);
-}
-
-.league__pick-btn.is-on {
-  border-color: var(--color-orange);
-  background: var(--color-orange);
-  color: var(--btn-primary-fg);
 }
 
 /* The podium is not sticky here: it is the whole block, not a column beside a list. */

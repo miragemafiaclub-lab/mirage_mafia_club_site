@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { NOMINATIONS, rankNomination, type HallRow, type Nomination } from "../data/hallOfFame";
 import { LATEST_WINNER_MONTH } from "../data/latestWinner";
 import { useHydrated } from "../hooks/useHydrated";
@@ -17,17 +17,6 @@ type Shown = { nomination: Nomination; rows: HallRow[] };
 const COUNT = 12;
 const STAY_MS = 4000;
 const FADE_MS = 1400;
-
-/** The ways one nomination can turn into the next; the preview picks one with ?anim=1..5 while we choose. */
-const ANIMS = [
-  { id: "fade", label: "1 · Растворение" },
-  { id: "blur", label: "2 · Расфокус" },
-  { id: "zoom", label: "3 · Наплыв" },
-  { id: "wipe", label: "4 · Шторка" },
-  { id: "spot", label: "5 · Прожектор" },
-  { id: "page", label: "6 · Страница" },
-  { id: "flip", label: "7 · Переворот" },
-] as const;
 
 /** Every nomination with a full podium. */
 const ELIGIBLE: Shown[] = NOMINATIONS.map((nomination) => ({ nomination, rows: rankNomination(nomination, false) })).filter(
@@ -56,20 +45,17 @@ function Arrow({ back }: { back?: boolean }) {
 
 /**
  * Home: the Hall of Fame as a show. A random set of nominations, a new one on every visit, takes turns while the
- * block is on screen: every few seconds the current podium slowly dissolves and the next one appears through it.
+ * block is on screen: every few seconds the card turns over and the next nomination is on its back.
  * Only the current nomination's name is shown (what comes next is a surprise). The arrows step through by hand.
  */
 export default function HomeLeague() {
   const { lang } = useLang();
   const t = useT(dict);
   const hof = useT(hallOfFame);
-  const [params] = useSearchParams();
   // A random set for this visit, shown once the page is live (the server HTML and the first render agree on FIRST).
   const hydrated = useHydrated();
   const [random] = useState(randomSet);
   const shown = hydrated ? random : FIRST;
-  const pick = hydrated ? Number(params.get("anim")) : 0;
-  const anim = ANIMS[pick >= 1 && pick <= ANIMS.length ? pick - 1 : 0].id;
   // The turn counter: the current slide is keyed by it, so each turn mounts a fresh one that fades in, while
   // the one before it (prev) stays on top of it, fading out, for FADE_MS.
   const [turn, setTurn] = useState({ index: 0, seq: 0, prev: null as number | null });
@@ -131,24 +117,8 @@ export default function HomeLeague() {
       <div
         ref={root}
         className="hof league__hof"
-        data-anim={anim}
         style={{ "--league-fade": `${FADE_MS}ms` } as CSSProperties}
       >
-        {hydrated && params.has("anim") && (
-          <div className="league__pick" role="group" aria-label="Анимация">
-            {ANIMS.map((a, i) => (
-              <Link
-                key={a.id}
-                className={`league__pick-btn${a.id === anim ? " is-on" : ""}`}
-                to={`?anim=${i + 1}`}
-                replace
-                preventScrollReset
-              >
-                {a.label}
-              </Link>
-            ))}
-          </div>
-        )}
         <div className="league__deck">
           <div className="league__nav">
             <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(turn.index - 1)}>
