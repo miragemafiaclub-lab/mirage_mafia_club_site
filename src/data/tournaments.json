@@ -1,47 +1,6 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "tournaments": [
-    {
-      "id": "imafia-1894",
-      "source": "iMafia",
-      "title": "St. Nicholas Cup",
-      "url": "https://imafia.org/tournament/1894",
-      "start": "2026-12-05",
-      "end": "2026-12-06",
-      "city": "Chicago",
-      "country": null,
-      "kind": "other",
-      "players": [
-        {
-          "nick": "filister",
-          "imafiaId": "2330",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "mafgame-726",
-      "source": "MafGame",
-      "title": "Prague Cup",
-      "url": "https://mafgame.org/tournaments/726/view",
-      "start": "2026-12-05",
-      "end": "2026-12-06",
-      "city": "Prague",
-      "country": "Czech Republic",
-      "kind": "europe",
-      "players": [
-        {
-          "nick": "aptah",
-          "imafiaId": "3265",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Lюц",
-          "imafiaId": "2991",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "imafia-1777",
       "source": "iMafia",
