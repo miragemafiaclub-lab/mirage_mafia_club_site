@@ -40,7 +40,6 @@ export default function About() {
     { key: "perWeek", value: CLUB_STATS.gamesPerWeek, ...t.stats.perWeek },
     { key: "wins", value: CLUB_STATS.tournamentWins, ...t.stats.wins },
     { key: "venue", value: CLUB_STATS.venue, ...t.stats.venue },
-    { key: "school", ...t.stats.school, href: MAFIA_SCHOOL_URL },
   ];
 
   return (
@@ -98,6 +97,15 @@ export default function About() {
             >
               {t.imafiaLink} <span aria-hidden="true">↗</span>
             </a>
+            <a
+              className="about__link"
+              href={MAFIA_SCHOOL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.schoolLinkLabel}
+            >
+              {t.stats.school.value} <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 
@@ -130,15 +138,7 @@ export default function About() {
       <dl className="about__stats">
         {stats.map((stat) => (
           <div className="about__stat" key={stat.key}>
-            <dt>
-              {"href" in stat ? (
-                <a className="about__stat-link" href={stat.href} target="_blank" rel="noopener noreferrer" aria-label={t.schoolLinkLabel}>
-                  {stat.value} <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                stat.value
-              )}
-            </dt>
+            <dt>{stat.value}</dt>
             <dd className="about__stat-label">{stat.label}</dd>
             <dd className="about__stat-sub">{stat.sub}</dd>
           </div>

@@ -28,7 +28,7 @@ function Crown() {
 
 /**
  * The round photo. On the podium (`link`) it also leads to the player's page: a second way to the same place
- * as the nick, so it is left out of the tab order and of the accessibility tree (the nick is the named link).
+ * as the nick, so it is left out of the tab order; it carries the nick as its name, so no link is nameless.
  */
 export function Photo({ row, link = false }: { row: HallRow; link?: boolean }) {
   const { lang } = useLang();
@@ -44,7 +44,7 @@ export function Photo({ row, link = false }: { row: HallRow; link?: boolean }) {
         className="hof__photo hof__photo--link"
         to={localize(`/players/${row.player.slug}`, lang)}
         tabIndex={-1}
-        aria-hidden="true"
+        aria-label={row.stats.nick}
       >
         {image}
       </Link>

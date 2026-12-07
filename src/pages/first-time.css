@@ -45,11 +45,12 @@
     padding-bottom: var(--space-8);
   }
 
+  /* Square, not portrait: the photos end about where the facts do, so no empty column is left beside them. */
   .first-time__photo--main {
     width: 82%;
     margin-left: auto;
-    aspect-ratio: 4 / 5;
-    max-height: 68svh;
+    aspect-ratio: 1 / 1;
+    max-height: 56svh;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   }
 

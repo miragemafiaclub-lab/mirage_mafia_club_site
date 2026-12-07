@@ -98,21 +98,6 @@
   color: var(--text-2);
 }
 
-.pcard__rank {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(21, 17, 14, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(242, 96, 12, 0.45);
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-orange-hover);
-  text-shadow: none;
-}
-
 .pcard__nick {
   position: relative;
   margin-top: -6px;
@@ -822,20 +807,25 @@
   font-size: 72px;
 }
 
+/* The link is a 44 px tap target even for a one-line name; the negative margins keep the text where it was.
+   The clamp sits on the text inside it, so the padding never shows a third line. */
 .trophy__name {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  /* At least 24 px to tap, even for a one-line name. */
-  margin-top: 8px;
-  padding: 4px 0;
+  display: block;
+  margin: 2px 0 -6px;
+  padding: 10px 0;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-white);
   overflow-wrap: anywhere;
   transition: color var(--ease);
+}
+
+.trophy__name > .line-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .trophy__name:is(:hover, :focus-visible) {
@@ -914,13 +904,6 @@
     0 0 0 6px rgba(227, 179, 65, 0.1),
     0 0 46px rgba(227, 179, 65, 0.18),
     0 30px 60px rgba(0, 0, 0, 0.6);
-}
-
-.pcard.is-immortal .pcard__rank {
-  background: #e3b341;
-  box-shadow: none;
-  color: #1a1206;
-  font-weight: 600;
 }
 
 /* iMafia champions: the award's own trophy, the title and the years. */

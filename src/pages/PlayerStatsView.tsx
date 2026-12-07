@@ -14,9 +14,9 @@ const CAREER_AWARDS = ["mvp", "citizen", "sheriff", "mafia", "don"] as const;
 
 /**
  * Whole career across federations (markery.online export plus the iMafia finals): numbers, then the awards strip.
- * The win rate is iMafia's when the profile has one, the same number as on the player card above.
+ * No win rate here: the player card above already shows it.
  */
-function CareerBlock({ career, imafiaWinRate }: { career: CareerStats; imafiaWinRate?: number | null }) {
+function CareerBlock({ career }: { career: CareerStats }) {
   const t = useT(dict).career;
   const tiles: [string, string, string?][] = [
     [t.tournaments30, String(career.t30)],
@@ -24,7 +24,7 @@ function CareerBlock({ career, imafiaWinRate }: { career: CareerStats; imafiaWin
     [t.top3, String(career.top3), "is-orange"],
     [t.finals, String(career.finals)],
     [t.games, String(career.games)],
-    [t.winrate, `${formatNumber(imafiaWinRate ?? career.winrate)}%`],
+    [t.years, formatNumber(career.years)],
     [t.elo, String(career.elo)],
     [t.peakElo, String(career.maxElo)],
   ];
@@ -72,7 +72,7 @@ export default function PlayerStatsView({ stats, player }: { stats: PlayerStats;
 
   return (
     <div className="player-stats">
-      {career && <CareerBlock career={career} imafiaWinRate={profile?.winRate} />}
+      {career && <CareerBlock career={career} />}
       {profile && !career && (
         <section className="player-stats__block player-stats__block--first" aria-labelledby="alltime-title">
           <h2 className="player-stats__eyebrow" id="alltime-title">

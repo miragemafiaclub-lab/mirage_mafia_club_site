@@ -6,7 +6,7 @@
 /* ---------- Page transitions (TransitionRouter.tsx) ----------
    The header stays put (its own snapshot, never moves) while its orange line slides to the new page's item.
    Under it the old page slides back and fades while the new one wipes in from the side the line travels to,
-   led by an orange edge; the new page's heading rises into place while the wipe is still running. About 650 ms in all. */
+   led by an orange edge; the new page's heading rises into place as the wipe finishes. About 800 ms in all. */
 
 .header {
   view-transition-name: site-header;
@@ -65,7 +65,8 @@
     animation-name: page-wipe-back;
   }
 
-  /* The headings do not travel between pages: the old one leaves with the start of the change, the new one rises as the wipe runs. */
+  /* The headings do not travel between pages: the old one leaves with the start of the change, the new one rises
+     once the wipe has passed over it (it is drawn above the page, so rising earlier it would float over the old one). */
   ::view-transition-group(page-title) {
     animation: none;
   }
@@ -76,7 +77,7 @@
   }
 
   ::view-transition-new(page-title) {
-    animation: title-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+    animation: title-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
   }
 
   /* The wipe's leading edge: a thin orange line that runs with the clip, on the same curve. */

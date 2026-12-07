@@ -84,12 +84,6 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
                 <span className="visually-hidden">{t.playerCard.winRate(formatNumber(profile.winRate))}</span>
               </p>
             )}
-            {profile.rank && (
-              <p className="pcard__rank" title={t.playerCard.rank}>
-                <span className="visually-hidden">{t.playerCard.rank}: </span>
-                {profile.rank}
-              </p>
-            )}
           </div>
         )}
       </div>

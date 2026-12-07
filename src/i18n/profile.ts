@@ -34,6 +34,7 @@ export const profile: Translations<{
     finals: string;
     games: string;
     winrate: string;
+    years: string;
     elo: string;
     peakElo: string;
     awardsTitle: string;
@@ -150,6 +151,7 @@ export const profile: Translations<{
       finals: "Финалов",
       games: "Игр",
       winrate: "Винрейт",
+      years: "Лет в игре",
       elo: "ELO",
       peakElo: "Пик ELO",
       awardsTitle: "Награды на турнирах",
@@ -278,6 +280,7 @@ export const profile: Translations<{
       finals: "Фіналів",
       games: "Ігор",
       winrate: "Вінрейт",
+      years: "Років у грі",
       elo: "ELO",
       peakElo: "Пік ELO",
       awardsTitle: "Нагороди на турнірах",
@@ -400,6 +403,7 @@ export const profile: Translations<{
       finals: "Finals",
       games: "Games",
       winrate: "Win rate",
+      years: "Years playing",
       elo: "ELO",
       peakElo: "Peak ELO",
       awardsTitle: "Tournament awards",
