@@ -7,6 +7,21 @@
   margin-top: var(--space-7);
 }
 
+/* Wide screens: the league tabs and the season on one line, so the podium starts inside the first screen. */
+@media (min-width: 900px) {
+  .rating__controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: var(--space-6);
+  }
+
+  .rating__controls .rating__field {
+    align-self: auto;
+  }
+}
+
 .rating__leagues {
   display: flex;
   flex-wrap: wrap;
@@ -90,7 +105,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   font-size: var(--fs-ui);
   color: var(--text-3);
 }
@@ -557,7 +572,7 @@
    Steps of different heights, 2 · 1 · 3; above each the photo, the nick and the numbers, all one size. */
 
 .top3 {
-  margin: var(--space-6) 0 var(--space-8);
+  margin: var(--space-5) 0 var(--space-8);
 }
 
 .top3 .is-1 {
@@ -606,8 +621,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 120px;
-  height: 120px;
+  width: 104px;
+  height: 104px;
   overflow: hidden;
   border: 3px solid var(--medal);
   border-radius: 50%;
@@ -616,8 +631,8 @@
 }
 
 .top3__item.is-1 .top3__photo {
-  width: 150px;
-  height: 150px;
+  width: 132px;
+  height: 132px;
 }
 
 /* A square crop: in a grid cell height: 100% does not resolve, so a tall portrait would show only its top. */
@@ -657,16 +672,11 @@ a.top-name:hover {
   color: var(--color-orange);
 }
 
-/* Long nicks: two lines at most, a little smaller; the whole one is the title. */
+/* One line, so a long nick does not tip the podium; it ends in "…", the whole one is the title. */
 .top-name__text {
-  display: -webkit-box;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.top-name.is-long {
-  font-size: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .top-name .member-badge__lion {
@@ -711,7 +721,7 @@ a.top-name:hover {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 90px;
+  height: 76px;
   border-radius: 16px 16px 0 0;
   background: linear-gradient(180deg, color-mix(in srgb, var(--medal) 40%, #15110e), #121010);
   font-family: var(--font-display);
@@ -721,11 +731,11 @@ a.top-name:hover {
 }
 
 .top3__item.is-1 .top3__step {
-  height: 140px;
+  height: 112px;
 }
 
 .top3__item.is-3 .top3__step {
-  height: 64px;
+  height: 56px;
   font-size: 44px;
 }
 

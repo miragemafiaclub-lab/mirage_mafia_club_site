@@ -172,9 +172,13 @@ function Suggestions({ pairs }: { pairs: ComparePair[] }) {
             >
               <span className="compare__chip-kind">{t.pairKinds[pair.kind]}</span>
               <span className="compare__chip-pair">
-                <span lang={textLang(pair.pa.nick)}>{pair.pa.nick}</span>
+                <span className="compare__chip-nick" lang={textLang(pair.pa.nick)} title={pair.pa.nick}>
+                  {pair.pa.nick}
+                </span>
                 <span className="compare__chip-vs"> vs </span>
-                <span lang={textLang(pair.pb.nick)}>{pair.pb.nick}</span>
+                <span className="compare__chip-nick" lang={textLang(pair.pb.nick)} title={pair.pb.nick}>
+                  {pair.pb.nick}
+                </span>
               </span>
             </Link>
           </li>

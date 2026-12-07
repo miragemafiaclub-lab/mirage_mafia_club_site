@@ -200,6 +200,25 @@
   transform: scale(1.25);
 }
 
+/* A long nick ends in "…" so every pair stays one line (the full nick is the title). */
+.compare__chips > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.compare__chip {
+  max-width: 100%;
+}
+
+.compare__chip-nick {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .compare__chip-kind {
   font-size: var(--fs-label);
   color: var(--text-3);
@@ -207,7 +226,7 @@
 
 .compare__chip-pair {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
   gap: 6px;
   font-size: var(--fs-body);

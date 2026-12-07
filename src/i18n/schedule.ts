@@ -122,7 +122,7 @@ export const schedule: Translations<ScheduleStrings> = {
     signup: "Записаться в Telegram",
     signupLabel: "Записаться в Telegram через бот клуба (откроется в новой вкладке)",
     price: (zl) => `${zl} zł · оплата в боте`,
-    firstTimeLink: "Для первого раза — как это проходит",
+    firstTimeLink: "Первый раз? Как это проходит",
     newcomersHint: "Впервые? Приходите в воскресенье на День новичка",
     inviteOnlyText: "Стол по приглашению",
     nearestOpen: (day, date) => `Ближайший открытый вечер: ${day.toLowerCase()}, ${date}`,

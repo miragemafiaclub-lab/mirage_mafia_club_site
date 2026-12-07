@@ -483,6 +483,11 @@
 }
 
 /* The game schedule, the same block the home page used to carry: here it sits inside the page's own column. */
+/* The schedule follows the intro closely: the tilted photo already leaves air under the facts. */
+.first-time__section.first-time__schedule {
+  margin-top: var(--space-7);
+}
+
 .first-time__schedule .schedule {
   padding: 0;
   border-top: 0;
