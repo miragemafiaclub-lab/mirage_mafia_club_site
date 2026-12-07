@@ -35,16 +35,15 @@ const stats: PlayerStats = {
   updatedAt: "2026-12-01T00:00:00Z",
 };
 
-describe("PlayerStatsView: every rating", () => {
-  it("links only the tables the rating page has a tab for", () => {
+describe("PlayerStatsView", () => {
+  it("leaves out the monthly chart and the table of every rating", () => {
     const html = renderToStaticMarkup(
       <MemoryRouter>
         <PlayerStatsView stats={stats} player={player} />
       </MemoryRouter>,
     );
-    // The rating page shows the month and the annual rating only: a link to For Fun would open the month instead.
-    expect(html).toContain('href="/rating?league=1&amp;season=9"');
-    expect(html).not.toContain("league=2");
-    expect(html).not.toContain("league=3");
+    expect(html).not.toContain("places-title");
+    expect(html).not.toContain("chart-title");
+    expect(html).not.toContain("/rating?league=");
   });
 });
