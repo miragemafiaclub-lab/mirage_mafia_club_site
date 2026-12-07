@@ -75,6 +75,8 @@ export const rating: Translations<{
     games: (n: number) => string;
     wins: (n: number) => string;
     winRate: string;
+    /** The top three's numbers, all one size: labels. */
+    stats: { avg: string; points: string; games: string; wins: string; winRate: string };
   };
   details: {
     column: string;
@@ -185,6 +187,7 @@ export const rating: Translations<{
       games: (n) => `${n} ${ruPlural(n, ["игра", "игры", "игр"])}`,
       wins: (n) => `${n} ${ruPlural(n, ["победа", "победы", "побед"])}`,
       winRate: "побед",
+      stats: { avg: "Ср. балл", points: "Баллы", games: "Игры", wins: "Победы", winRate: "Винрейт" },
     },
     details: {
       column: "Подробнее",
@@ -299,6 +302,7 @@ export const rating: Translations<{
       games: (n) => `${n} ${ruPlural(n, ["гра", "гри", "ігор"])}`,
       wins: (n) => `${n} ${ruPlural(n, ["перемога", "перемоги", "перемог"])}`,
       winRate: "перемог",
+      stats: { avg: "Сер. бал", points: "Бали", games: "Ігри", wins: "Перемоги", winRate: "Вінрейт" },
     },
     details: {
       column: "Докладніше",
@@ -411,6 +415,7 @@ export const rating: Translations<{
       games: (n) => `${n} ${enPlural(n, "game", "games")}`,
       wins: (n) => `${n} ${enPlural(n, "win", "wins")}`,
       winRate: "won",
+      stats: { avg: "Avg", points: "Points", games: "Games", wins: "Wins", winRate: "Win rate" },
     },
     details: {
       column: "Details",
