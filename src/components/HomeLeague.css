@@ -53,84 +53,111 @@
   margin: var(--space-7) auto 0;
 }
 
-/* The nominations that take turns on the steps. The current one fills with orange from the left while it
-   is on (league__fill); when the fill is full the next one comes. A picked one is plain solid orange. */
-.league__noms {
+/* The current nomination only (the next one is a surprise): its name between two arrows, and under it an
+   orange bar that fills while it is on; when the bar is full the next one comes. */
+.league__now {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
-.league__nom {
-  position: relative;
-  display: inline-flex;
+.league__name {
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-2);
-  font-size: var(--fs-ui);
-  font-weight: 700;
-  letter-spacing: var(--ls-caps);
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  text-align: center;
   text-transform: uppercase;
+  animation: league-name 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.league__name.is-leaving {
+  animation: league-name-out 0.22s ease-in forwards;
+}
+
+.league__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-white);
   cursor: pointer;
   transition:
-    background var(--ease),
     border-color var(--ease),
+    background var(--ease),
     color var(--ease),
-    transform var(--ease),
-    box-shadow var(--ease);
+    transform var(--ease);
 }
 
-.league__nom-text {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.league__nom:is(:hover, :focus-visible) {
-  border-color: var(--color-orange);
-  color: var(--color-white);
-  transform: translateY(-1px);
-}
-
-.league__nom.is-active {
+.league__arrow:is(:hover, :focus-visible) {
   border-color: var(--color-orange);
   background: var(--color-orange);
   color: var(--btn-primary-fg);
-  box-shadow: 0 10px 26px rgba(242, 96, 12, 0.3);
 }
 
-/* Counting down: an orange outline with the orange flooding in from the left; the text stays white over it. */
-.league__nom.is-counting {
-  background: rgba(242, 96, 12, 0.14);
-  color: var(--color-white);
+.league__arrow:first-child:is(:hover, :focus-visible) {
+  transform: translateX(-2px);
 }
 
-.league__fill {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.league__arrow:last-child:is(:hover, :focus-visible) {
+  transform: translateX(2px);
+}
+
+.league__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.league__track {
+  width: min(320px, 70%);
+  height: 3px;
+  margin: var(--space-4) auto 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.league__bar {
+  display: block;
+  height: 100%;
   background: linear-gradient(90deg, #c94a05, var(--color-orange));
+  box-shadow: 0 0 10px rgba(242, 96, 12, 0.7);
   transform: scaleX(0);
   transform-origin: left;
-  animation: league-fill var(--league-stay, 5s) linear forwards;
+  animation: league-fill var(--league-stay, 3.3s) linear forwards;
 }
 
-.league__fill.is-paused {
+.league__bar.is-paused {
   animation-play-state: paused;
 }
 
 @keyframes league-fill {
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes league-name {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes league-name-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
   }
 }
 
@@ -141,27 +168,27 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--text-2);
-  animation: league-fade 0.5s ease both;
+  animation: league-fade 0.35s ease both;
 }
 
 .league__about.is-leaving {
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.18s ease;
 }
 
 /* The show: the old players step down and fade, then the new podium builds from the bottom: the blocks grow,
    3rd place first, then 2nd, then 1st; the photos pop in and the crown drops onto the winner. */
 .league__stage.is-leaving .hof__step {
-  animation: league-leave 0.32s ease-in forwards;
+  animation: league-leave 0.22s ease-in forwards;
 }
 
 .league__stage:not(.is-leaving) .hof__block {
   transform-origin: bottom;
-  animation: league-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: league-grow 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .league__stage:not(.is-leaving) .hof__step > :not(.hof__block) {
-  animation: league-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: league-rise 0.37s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .league__stage:not(.is-leaving) .hof__photo {
@@ -169,7 +196,7 @@
 }
 
 .league__stage:not(.is-leaving) .hof__crown {
-  animation: league-crown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: league-crown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* Order of the reveal: 3rd (third child), 2nd (first child), 1st (middle). */
@@ -180,16 +207,16 @@
 
 .league__stage .hof__step:nth-child(1) > *,
 .league__stage .hof__step:nth-child(1) .hof__block {
-  animation-delay: 0.15s;
+  animation-delay: 0.1s;
 }
 
 .league__stage .hof__step:nth-child(2) > *,
 .league__stage .hof__step:nth-child(2) .hof__block {
-  animation-delay: 0.3s;
+  animation-delay: 0.2s;
 }
 
 .league__stage:not(.is-leaving) .hof__step:nth-child(2) .hof__crown {
-  animation-delay: 0.75s;
+  animation-delay: 0.5s;
 }
 
 .league__stage.is-leaving .hof__step:nth-child(n) {
@@ -247,17 +274,17 @@
   .league__stage:not(.is-leaving) .hof__step > :not(.hof__block),
   .league__stage:not(.is-leaving) .hof__crown,
   .league__stage:not(.is-leaving) .hof__photo {
-    animation: league-fade 0.4s ease both;
+    animation: league-fade 0.27s ease both;
   }
 
   .league__stage.is-leaving .hof__step {
-    animation: league-fade-out 0.32s ease forwards;
+    animation: league-fade-out 0.22s ease forwards;
   }
 
   /* The fill is a clock, not decoration: it keeps its length over index.css's reduced-motion rule, or the
      nominations would flick by with no pause. */
-  .league__fill {
-    animation-duration: var(--league-stay, 5s) !important;
+  .league__bar {
+    animation-duration: var(--league-stay, 3.3s) !important;
   }
 }
 

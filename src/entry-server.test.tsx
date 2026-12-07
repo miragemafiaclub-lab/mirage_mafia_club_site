@@ -30,9 +30,11 @@ describe("prerender", () => {
     const ru = render("/").html;
     expect(ru).toContain("Лига клуба");
     expect(ru).toContain('class="hof__steps"');
-    // Six nominations take turns on the steps; the prerendered page starts with MVP.
-    expect(ru.match(/class="league__nom[ "]/g)?.length ?? 0).toBe(6);
-    expect(ru).toContain('class="league__nom is-active is-counting"');
+    // One nomination at a time, MVP first in the prerendered page; the next is not named in advance.
+    expect(ru).toContain('class="league__name"');
+    expect(ru).toContain('class="league__bar is-paused"');
+    // The podium photos lead to the players' pages.
+    expect(ru).toMatch(/<a[^>]*class="hof__photo[^"]*"[^>]*href="\/players\//);
     expect(ru).toContain('<h2 class="league__title" id="league-title">Зал славы</h2>');
     expect(ru).toContain('href="/hall-of-fame"');
     expect(ru).toContain("Игрок месяца");

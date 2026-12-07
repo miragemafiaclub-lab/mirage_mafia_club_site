@@ -674,3 +674,26 @@ a.hof__nick {
     padding-left: 40px;
   }
 }
+
+/* A podium photo is a link to the player's page: it lifts, the frame turns orange and the face leans in. */
+.hof__photo--link {
+  cursor: pointer;
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease),
+    transform var(--ease);
+}
+
+.hof__photo--link img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hof__step .hof__photo--link:hover {
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 4px rgba(242, 96, 12, 0.25), 0 14px 30px rgba(242, 96, 12, 0.25);
+  transform: translateY(-3px);
+}
+
+.hof__step .hof__photo--link:hover img {
+  transform: scale(1.08);
+}
