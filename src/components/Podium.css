@@ -135,11 +135,13 @@
   border-color: var(--color-orange-hover);
 }
 
+/* Nothing further back: plainly off, not just quiet. */
 .podium__arrow:disabled {
   background: none;
   border-color: var(--color-line);
   color: var(--text-3);
-  cursor: default;
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .podium__empty {
@@ -498,10 +500,10 @@
   background: rgba(255, 255, 255, 0.55);
 }
 
-/* Under the pointer a dot stretches towards the active pill; the active one lengthens and lightens. */
+/* Under the pointer a dot grows into the active one's orange bar (a little paler); the active one lengthens. */
 .podium__dot:is(:hover, :focus-visible) span {
-  width: 14px;
-  background: rgba(255, 255, 255, 0.75);
+  width: 22px;
+  background: rgba(242, 96, 12, 0.7);
 }
 
 .podium__dot.is-active span {

@@ -42,11 +42,11 @@ function TopStats({ row, metric }: { row: RatingRow; metric: RankMetric | null }
   );
 }
 
-/** The nick, linking to the player's page when there is one; long ones stop at two lines (the title has it whole). */
+/** The nick, linking to the player's page when there is one; a long one ends in "…" (the title has it whole). */
 function TopName({ row }: { row: RatingRow }) {
   const { lang } = useLang();
   const player = playerByImafiaId(row.id);
-  const className = `top-name${row.nick.length > 28 ? " is-long" : ""}`;
+  const className = "top-name";
   const nick = (
     <>
       <span className="top-name__text" lang={textLang(row.nick)}>

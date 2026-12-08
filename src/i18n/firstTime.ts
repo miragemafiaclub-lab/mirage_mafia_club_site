@@ -61,7 +61,7 @@ export const firstTime: Translations<{
   ctaText: string;
 }> = {
   ru: {
-    eyebrow: "Первый раз?",
+    eyebrow: "Гид для новичка",
     title: "Первый раз на мафии",
     lead: "Опыт не нужен. Для первого раза есть День новичка: без регистрации на iMafia и без подготовки. Ниже всё, что стоит знать до прихода.",
     signup: "Записаться через бот",
@@ -169,7 +169,7 @@ export const firstTime: Translations<{
     ctaText: "Зарегистрируйтесь в боте и записывайтесь на ближайший вечер.",
   },
   uk: {
-    eyebrow: "Перший раз?",
+    eyebrow: "Гід для новачка",
     title: "Уперше на мафії",
     lead: "Досвід не потрібен. Для першого разу є «День новачка»: без реєстрації на iMafia і без підготовки. Нижче все, що варто знати до приходу.",
     signup: "Записатися через бот",
@@ -241,8 +241,8 @@ export const firstTime: Translations<{
     rules: [
       { icon: "phone", title: "Телефони ховаємо", text: "Під час гри телефони ховаємо: на столі їх теж не має бути." },
       { icon: "hand", title: "Без підказок", text: "Вибули з гри? Можна лишитися в залі, але без підказок: жести й міміка теж рахуються." },
-      { icon: "gavel", title: "Правила iMafia", text: "Рейтингові ігри йдуть суворо за правилами iMafia. Не згодні з рішенням — подайте апеляцію судді після гри." },
-      { icon: "ban", title: "Змова: бан", text: "За нечесну гру, змови й підстави — бан без права на апеляцію." },
+      { icon: "gavel", title: "Правила iMafia", text: "Рейтингові ігри йдуть суворо за правилами iMafia. Не згодні з рішенням? Подайте апеляцію судді після гри." },
+      { icon: "ban", title: "Змова: бан", text: "За нечесну гру, змови й підстави дають бан без права на апеляцію." },
       { icon: "smoke", title: "Не куримо, їмо на кухні", text: "Не куримо, їжа тільки на кухні." },
       { icon: "chair", title: "Не гойдаємося", text: "На стільцях не гойдаємося." },
     ],
@@ -267,7 +267,7 @@ export const firstTime: Translations<{
       },
       {
         q: "Як стати гравцем клубу?",
-        a: "У клубі є кандидати в члени клубу (КЧК) і члени клубу (ЧК). Кандидатом можна стати після 3 місяців у клубі, членом клубу — після 6 місяців.",
+        a: "У клубі є кандидати в члени клубу (КЧК) і члени клубу (ЧК). Кандидатом можна стати після 3 місяців у клубі, членом клубу можна стати після 6 місяців.",
       },
     ],
     school: "Mafia School",
@@ -277,7 +277,7 @@ export const firstTime: Translations<{
     ctaText: "Зареєструйтеся в боті й записуйтеся на найближчий вечір.",
   },
   en: {
-    eyebrow: "First time?",
+    eyebrow: "Newcomer's guide",
     title: "Your first game of mafia",
     lead: "No experience needed. Newcomers' day is made for a first visit: no iMafia account needed, nothing to prepare. Here is everything worth knowing before you come.",
     signup: "Sign up via the bot",

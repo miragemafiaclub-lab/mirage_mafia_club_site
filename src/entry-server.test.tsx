@@ -67,13 +67,13 @@ describe("prerender", () => {
 
   it("leads every sign-up to the club bot and keeps the channel as news", () => {
     const ru = render("/").html;
-    expect(ru).toContain("Запись на игры — бот в Telegram");
-    expect(ru).toContain("Telegram-канал — новости клуба");
+    expect(ru).toContain("Запись на игры: бот в Telegram");
+    expect(ru).toContain("Telegram-канал: новости клуба");
     expect(ru).toContain('href="https://t.me/mirage_mafia_club"');
     expect(ru).not.toContain("Telegram — запись на игры");
     const en = render("/en").html;
-    expect(en).toContain("Sign up for games — Telegram bot");
-    expect(en).toContain("Telegram channel — club news");
+    expect(en).toContain("Sign up for games: Telegram bot");
+    expect(en).toContain("Telegram channel: club news");
   });
 
   it("closes the home page with the next game, the price and a sign-up through the bot", () => {

@@ -56,9 +56,11 @@ export default function HallOfFamePage() {
 
   return (
     <div className="hof">
-      <p className="page__eyebrow">{t.eyebrow}</p>
-      <h1 className="page__title">{t.title}</h1>
-      <p className="page__lead">{t.lead}</p>
+      <div className="hof__head">
+        <p className="page__eyebrow">{t.eyebrow}</p>
+        <h1 className="page__title">{t.title}</h1>
+        <p className="page__lead">{t.lead}</p>
+      </div>
 
       <div className="hof__groups" role="group" aria-label={t.pick}>
         {NOMINATION_GROUPS.map((group) => (

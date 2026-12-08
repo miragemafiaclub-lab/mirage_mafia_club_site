@@ -7,11 +7,30 @@
 }
 
 /* Three groups as tabs sitting on the picker. */
+/* Wide screens: the lead beside the title, not under it, so the podium starts inside the first screen. */
+@media (min-width: 1024px) {
+  .hof__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .hof__head .page__eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .hof__head .page__lead {
+    margin-top: 0;
+    padding-bottom: 6px;
+  }
+}
+
 .hof__groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  margin-top: var(--space-6, 40px);
+  margin-top: var(--space-5, 32px);
 }
 
 .hof__group {
@@ -19,8 +38,8 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  min-height: 56px;
-  padding: 14px 16px;
+  min-height: 50px;
+  padding: 11px 16px;
   border: 1px solid var(--color-line);
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
@@ -201,7 +220,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 28px;
   align-items: start;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
