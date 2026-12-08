@@ -660,7 +660,7 @@
   max-width: 100%;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--color-white);
@@ -672,11 +672,15 @@ a.top-name:hover {
   color: var(--color-orange);
 }
 
-/* One line, so a long nick does not tip the podium; it ends in "…", the whole one is the title. */
+/* At most two lines: a long nick wraps instead of being cut; past two lines it ends in "…" (the whole one is the title). */
 .top-name__text {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: normal;
+  text-wrap: balance;
 }
 
 .top-name .member-badge__lion {
@@ -770,14 +774,17 @@ a.top-name:hover {
     gap: var(--space-1);
   }
 
+  /* The lion drops under the nick when they do not fit side by side, so a long word is never cut. */
   .top-name {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 3px;
-    font-size: 14px;
+    font-size: 13px;
   }
 
-  /* The member lion stays in the table below: in a third of a phone screen the nick needs the room. */
-  .top-name .member-badge {
-    display: none;
+  .top-name .member-badge__lion {
+    width: 12px;
+    height: 12px;
   }
 
   .top-stats__item:not(:first-child) {
