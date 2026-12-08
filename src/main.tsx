@@ -1,5 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+// Fonts served from the site itself (woff2, split by alphabet: a page downloads only the scripts it shows).
+import '@fontsource/oswald/500.css'
+import '@fontsource/oswald/600.css'
+import '@fontsource/golos-text/400.css'
+import '@fontsource/golos-text/500.css'
+import '@fontsource/golos-text/600.css'
+import '@fontsource/golos-text/700.css'
+import '@fontsource/caveat/700.css'
 import './index.css'
 import App from './App.tsx'
 // After every component's styles, so the shared hover and page-transition rules win ties.

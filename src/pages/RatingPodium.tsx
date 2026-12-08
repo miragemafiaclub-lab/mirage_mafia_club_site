@@ -42,7 +42,7 @@ function TopStats({ row, metric }: { row: RatingRow; metric: RankMetric | null }
   );
 }
 
-/** The nick, linking to the player's page when there is one; a long one ends in "…" (the title has it whole). */
+/** The nick, linking to the player's page when there is one; a long one wraps to two lines (the title has it whole). */
 function TopName({ row }: { row: RatingRow }) {
   const { lang } = useLang();
   const player = playerByImafiaId(row.id);
