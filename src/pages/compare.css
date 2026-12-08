@@ -380,3 +380,8 @@
     font-size: var(--fs-body);
   }
 }
+
+/* Before a pair is chosen the page is short: let the footer follow it instead of leaving a dead band above it. */
+.page:has(.compare.is-empty) {
+  min-height: 0;
+}

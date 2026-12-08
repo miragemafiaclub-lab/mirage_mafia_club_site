@@ -455,10 +455,26 @@
 /* ---------- Final call ---------- */
 
 .first-time__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--color-orange);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, var(--color-orange-soft), transparent 70%);
+}
+
+/* The ticket sits on the box's own dark fill, so its notches take that colour. */
+.first-time__ticket {
+  margin-right: var(--space-5);
+}
+
+@media (max-width: 760px) {
+  .first-time__ticket {
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 760px) {

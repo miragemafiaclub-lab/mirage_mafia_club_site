@@ -210,37 +210,76 @@
   animation-name: league-flip-back;
 }
 
+/* No filter here: a filter makes the browser paint the card as a bitmap and the text smears while it turns.
+   The darkening is a shade layer on top instead, and a card at rest has no transform at all, so its text is sharp. */
 @keyframes league-flip-front {
   0% {
-    transform: rotateY(0deg) scale(1);
-    filter: brightness(1);
+    transform: none;
   }
 
   50% {
     transform: rotateY(90deg) scale(0.94);
-    filter: brightness(0.5);
   }
 
   100% {
     transform: rotateY(180deg) scale(1);
-    filter: brightness(0.5);
   }
 }
 
 @keyframes league-flip-back {
   0% {
     transform: rotateY(-180deg) scale(1);
-    filter: brightness(0.5);
   }
 
   50% {
     transform: rotateY(-90deg) scale(0.94);
-    filter: brightness(0.5);
   }
 
   100% {
-    transform: rotateY(0deg) scale(1);
-    filter: brightness(1);
+    transform: none;
+  }
+}
+
+.league__stack > .league__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  animation-duration: var(--league-fade, 1.4s) !important;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  animation-fill-mode: both;
+}
+
+.league__slide.is-out::after {
+  animation-name: league-shade-out;
+}
+
+.league__slide.is-in::after {
+  animation-name: league-shade-in;
+}
+
+@keyframes league-shade-out {
+  0% {
+    opacity: 0;
+  }
+
+  50%,
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes league-shade-in {
+  0%,
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
 

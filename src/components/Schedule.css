@@ -381,6 +381,7 @@ button.schedule-week__row:focus-visible {
 }
 
 .schedule-week__rest {
+  font-size: var(--fs-label);
   color: var(--text-3);
 }
 

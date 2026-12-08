@@ -19,6 +19,7 @@ import { STATIC_PAGES, localize } from "../routes";
 import groupPhoto from "../assets/web/about-main-640.webp";
 import { HERO_IMAGE as tableSrc } from "../components/heroImage";
 import RuleIcon from "./RuleIcon";
+import NextGameTicket from "../components/NextGameTicket";
 import "./first-time.css";
 
 function SignupLink({ className }: { className: string }) {
@@ -243,13 +244,16 @@ export default function FirstTimePage() {
       </section>
 
       <section className="first-time__cta" aria-labelledby="ft-cta">
-        <h2 className="first-time__h2" id="ft-cta">
-          {t.ctaTitle}
-        </h2>
-        <p className="first-time__lead">{t.ctaText}</p>
-        <div className="page__actions">
-          <SignupLink className="page__btn page__btn--primary" />
+        <div>
+          <h2 className="first-time__h2" id="ft-cta">
+            {t.ctaTitle}
+          </h2>
+          <p className="first-time__lead">{t.ctaText}</p>
+          <div className="page__actions">
+            <SignupLink className="page__btn page__btn--primary" />
+          </div>
         </div>
+        <NextGameTicket className="first-time__ticket" />
       </section>
     </article>
   );

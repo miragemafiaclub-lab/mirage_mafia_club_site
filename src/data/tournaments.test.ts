@@ -3,6 +3,7 @@ import {
   dateBadge,
   filterTournaments,
   formatDateRange,
+  tidyTitle,
   parseFilter,
   playerPage,
   TOURNAMENTS,
@@ -61,5 +62,16 @@ describe("tournaments.json", () => {
       expect(tournament.players.length).toBeGreaterThan(0);
       for (const player of tournament.players) expect(playerPage(player), player.nick).toBeDefined();
     }
+  });
+});
+
+describe("tidyTitle", () => {
+  it("turns a spaced hyphen or dash into a colon, once", () => {
+    expect(tidyTitle("Капитанский стол - Newkatenok. Series 1 (4s)")).toBe("Капитанский стол: Newkatenok. Series 1 (4s)");
+    expect(tidyTitle("Cup — Final")).toBe("Cup: Final");
+  });
+
+  it("keeps hyphens inside words", () => {
+    expect(tidyTitle("Wrocław-Cup 2026")).toBe("Wrocław-Cup 2026");
   });
 });

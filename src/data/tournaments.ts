@@ -31,7 +31,13 @@ export type Tournament = {
 
 const DATA = data as { updated: string | null; tournaments: Tournament[] };
 
-export const TOURNAMENTS: Tournament[] = DATA.tournaments;
+/** Organisers write "Капитанский стол - Newkatenok. Series 1": a spaced hyphen or dash between the series and the event
+ * reads as a typo on the page, so it becomes a colon. Hyphens inside words ("Wrocław-Cup") stay. */
+export function tidyTitle(title: string): string {
+  return title.replace(/\s+[-–—]\s+/, ": ");
+}
+
+export const TOURNAMENTS: Tournament[] = DATA.tournaments.map((t) => ({ ...t, title: tidyTitle(t.title) }));
 /** The day the list last changed (YYYY-MM-DD), or null before the first sync. */
 export const TOURNAMENTS_UPDATED: string | null = DATA.updated;
 

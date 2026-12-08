@@ -217,9 +217,7 @@ function ScheduleView({ now }: { now: Date }) {
                         </span>
                       </>
                     ) : (
-                      <span className="schedule-week__rest" aria-label={t.noGame}>
-                        —
-                      </span>
+                      <span className="schedule-week__rest">{t.noGame}</span>
                     )}
                   </span>
                 </>
