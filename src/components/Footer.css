@@ -67,6 +67,22 @@
   color: var(--color-orange-hover);
 }
 
+/* On hover an underline fades in under the label, so the link reads as a link, not only a colour change. */
+.footer__link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--ease),
+    text-decoration-color var(--ease);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 .footer__sr {
   position: absolute;
   width: 1px;
