@@ -24,16 +24,16 @@ const t = (id: string, kind: Tournament["kind"]): Tournament => ({
 });
 
 describe("tournament filters", () => {
-  it("reads ?f= and falls back to Europe", () => {
+  it("reads ?f= and falls back to offline", () => {
     expect(parseFilter("online")).toBe("online");
     expect(parseFilter("all")).toBe("all");
-    expect(parseFilter(null)).toBe("europe");
-    expect(parseFilter("mars")).toBe("europe");
+    expect(parseFilter(null)).toBe("offline");
+    expect(parseFilter("mars")).toBe("offline");
   });
 
   it("shows unknown places only under «Все»", () => {
     const list = [t("a", "europe"), t("b", "online"), t("c", "other")];
-    expect(filterTournaments(list, "europe").map((x) => x.id)).toEqual(["a"]);
+    expect(filterTournaments(list, "offline").map((x) => x.id)).toEqual(["a", "c"]);
     expect(filterTournaments(list, "online").map((x) => x.id)).toEqual(["b"]);
     expect(filterTournaments(list, "all").map((x) => x.id)).toEqual(["a", "b", "c"]);
   });

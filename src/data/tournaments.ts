@@ -41,10 +41,10 @@ export const TOURNAMENTS: Tournament[] = DATA.tournaments.map((t) => ({ ...t, ti
 /** The day the list last changed (YYYY-MM-DD), or null before the first sync. */
 export const TOURNAMENTS_UPDATED: string | null = DATA.updated;
 
-/** The page's filters, in tab order. «Европа» is the default and has no ?f= in the address. */
-export const FILTERS = ["europe", "online", "all"] as const;
+/** The page's filters, in tab order. «Офлайн» (anywhere in the world) is the default and has no ?f= in the address. */
+export const FILTERS = ["all", "offline", "online"] as const;
 export type TournamentFilter = (typeof FILTERS)[number];
-export const DEFAULT_FILTER: TournamentFilter = "europe";
+export const DEFAULT_FILTER: TournamentFilter = "offline";
 
 /** ?f=online → "online"; anything missing or unknown → the default. */
 export function parseFilter(value: string | null): TournamentFilter {
@@ -52,7 +52,8 @@ export function parseFilter(value: string | null): TournamentFilter {
 }
 
 export function filterTournaments(list: Tournament[], filter: TournamentFilter): Tournament[] {
-  return filter === "all" ? list : list.filter((t) => t.kind === filter);
+  if (filter === "all") return list;
+  return list.filter((t) => (filter === "online" ? t.kind === "online" : t.kind !== "online"));
 }
 
 /** The player's page on the site, if they have one: by iMafia id first, then by roster nick. */
