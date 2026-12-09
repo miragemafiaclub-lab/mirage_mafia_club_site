@@ -60,7 +60,7 @@
 .pcard__photo.is-empty {
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 55% 45%, #2e1e11 0%, transparent 68%);
+  background: radial-gradient(circle at 55% 45%, #520410 0%, transparent 70%);
   --no-photo-size: 58%;
 }
 

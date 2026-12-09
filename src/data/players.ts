@@ -1,32 +1,27 @@
 import type { Lang, Translations } from "../i18n/lang";
 import alcyonePhoto from "../assets/players/alcyone.jpg";
 import aptahPhoto from "../assets/players/aptah.jpg";
-import arcticaPhoto from "../assets/players/arctica.jpg";
 import asePhoto from "../assets/players/ase.jpg";
 import bartenderPhoto from "../assets/players/bartender.jpg";
 import batonPhoto from "../assets/players/baton.jpg";
-import beskonechnostPhoto from "../assets/players/beskonechnost.jpg";
 import blinkPhoto from "../assets/players/blink.jpg";
 import bobPhoto from "../assets/players/bob.jpg";
 import calypsoPhoto from "../assets/players/calypso.jpg";
 import dreamerPhoto from "../assets/players/dreamer.jpg";
 import elviPhoto from "../assets/players/elvi.jpg";
-import erinPhoto from "../assets/players/erin.jpg";
 import fenkePhoto from "../assets/players/fenke.jpg";
 import filisterPhoto from "../assets/players/filister.jpg";
 import fortunaPhoto from "../assets/players/fortuna.jpg";
-import ftrkPhoto from "../assets/players/ftrk.png";
+import ftrkPhoto from "../assets/players/ftrk.jpg";
 import helPhoto from "../assets/players/hel.jpg";
 import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
 import irynkaPhoto from "../assets/players/irynka.jpg";
 import joePeckPhoto from "../assets/players/joe-peck.jpg";
-import kamillePhoto from "../assets/players/kamille.jpg";
 import kanenPhoto from "../assets/players/kanen.jpg";
 import komarPhoto from "../assets/players/komar.jpeg";
 import kosmichnaPhoto from "../assets/players/kosmichna.jpg";
 import kuklaPhoto from "../assets/players/kukla.jpg";
-import kusokPhoto from "../assets/players/kusok.jpg";
 import logikaPhoto from "../assets/players/logika.jpg";
 import loskuPhoto from "../assets/players/losku.jpeg";
 import lyutsPhoto from "../assets/players/lyuts.jpg";
@@ -47,7 +42,6 @@ import nieKaPhoto from "../assets/players/nie-ka.jpg";
 import nskPhoto from "../assets/players/nsk.jpg";
 import pevitsaPhoto from "../assets/players/pevitsa.jpg";
 import phoenixPhoto from "../assets/players/phoenix.jpg";
-import prostiiPhoto from "../assets/players/prostii.jpg";
 import prozevalPhoto from "../assets/players/prozeval.jpg";
 import sashkoPhoto from "../assets/players/sashko.jpg";
 import semero4kaPhoto from "../assets/players/semero4ka.jpg";
@@ -279,7 +273,6 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Камилла Сарваровская",
     rank: "A",
     joinedAt: "08.07.2024",
-    photo: kamillePhoto,
     bio: [
       "Шериф по призванию, судья по профессии, \"кепчик\" по любви.",
       "В мафии с 2021 года и с тех пор не пропускала ни одной возможности попросить в себя проверку. Любимая роль — шериф, потому что «я и так все знаю».",
@@ -414,7 +407,6 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Uladzimir Karaliou",
     rank: "B",
     joinedAt: "09.04.2025",
-    photo: kusokPhoto,
     bio: [
       "Начал играть в 2020 году. С друзьями задались вопросом, есть ли вообще мафия в интернете. Нашли, попробовали. После этого загорелся этой игрой",
       "Больше всего в Аймафии люблю играть на Доне, потому что по каким-то причинам у меня винрейт ужасно низкий, а мне эта роль нравится. Я не понимаю, почему винрейт такой, и поэтому всё время прошу ведущего подложить мне Дона, чтобы у меня была хоть бы попытка исправить это недоразумение",
@@ -625,7 +617,6 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Marharyta Marharyta",
     rank: "B",
     joinedAt: "03.06.2025",
-    photo: arcticaPhoto,
     bio: [
       "В 2021 году, чтобы не работать в свой выходной нужно было найти чем заниматься, вспомнила что в универе играла в городскую мафию и решила попробовать в Варшаве поиграть",
       "Любимая карта - Шериф, люблю страдать (шучу, люблю как страдают другие). Мои шерифские любит красный город, особенно получать минуса от 1 и больше.",
@@ -715,7 +706,6 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Дмитро Нестеров",
     rank: "A",
     joinedAt: "07.07.2025",
-    photo: prostiiPhoto,
     bio: [
       "Начал играть в турнирную мафию в феврале 2020, поехал на командный турик в Днепре, где занял 111 место из 120. Подумал, что так дела не делаются и всё-таки было бы неплохо заработать пару кубков, поэтому решил продолжить свою карьеру.",
       "По поводу любимой карты - непринципиально, кайфую за любую роль.",
@@ -850,7 +840,6 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Кирилл Данилейко",
     rank: "B",
     joinedAt: "15.08.2025",
-    photo: beskonechnostPhoto,
     bio: [
       "Узнал про мафию в 2к14 в лагере, когда собиралась балаганка. Сел сыграть пару раз и сильно понравилось. В классику играл 4 месяца онлайн в 2к15 (Да, я олд), потом пришёл в клуб у себя в городе и понеслось (:)",
       "Больше всего нравится играть шерифом, хоть и не сильно получается. Шериф может затащить в одиночку и должен уметь считать, мне и то, и то по душе.",
@@ -870,7 +859,6 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Veranika Sazonava",
     rank: "B",
     joinedAt: "26.07.2026",
-    photo: erinPhoto,
     bio: [
       "Начала играть в далёком 2020 году (до этого пару раз пробовала, поняла, что хочу познать эту игру основательно) и потом уже было не вытянуть :)",
       "Любимая карта - мирная. Люблю разбираться и искать мафию больше, чем всё остальное.",

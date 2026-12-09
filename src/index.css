@@ -194,11 +194,11 @@ img.is-broken {
   mask: var(--lion) center / contain no-repeat;
 }
 
-/* The frame around the lion: a warm dark disc instead of the flat grey a letter sat on. */
+/* The frame around the lion: the same red studio backdrop as the players' portraits. */
 :is(.rating-avatar, .top3__photo, .month-top__photo):has(> .no-photo) {
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 40%, #2a1c10 0%, #140f0b 70%);
+  background: radial-gradient(circle at 50% 40%, #520410 0%, #260106 80%);
 }
 
 /* On the podium the lion takes the medal's colour, like the ring around it. */
@@ -206,10 +206,10 @@ img.is-broken {
   --no-photo-color: var(--medal);
 }
 
-/* Roster cards keep their own warm gradient; a smaller, quieter lion, so it reads as a mark rather than a photo. */
+/* Roster cards: the club's lion on the red backdrop, a mark in the photo's place. */
 .players-card__photo > .no-photo {
-  --no-photo-size: 44%;
-  opacity: 0.55;
+  --no-photo-size: 52%;
+  opacity: 0.9;
 }
 
 /* A player's iMafia title (components/RankTitle.tsx): Immortal and Legendary get their gem and its colour. */

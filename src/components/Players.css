@@ -137,8 +137,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(120% 120% at 30% 20%, rgba(242, 96, 12, 0.22), transparent 60%),
-    linear-gradient(160deg, #2a1a12 0%, #14100e 70%);
+  /* The red studio backdrop the club's portraits are shot on (and the cut-out photos are set on). */
+  background: radial-gradient(75% 60% at 50% 35%, #520410 0%, #260106 100%);
 }
 
 .players-card__photo img {
