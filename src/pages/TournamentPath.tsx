@@ -1,9 +1,10 @@
-import { useId, useState, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { tournamentPath, type ProfileRecord } from "../data/playerStats";
 import { formatDate } from "../data/ratingView";
 import { awardName } from "../i18n/awards";
 import { useLang, useT } from "../i18n/lang";
 import { profile as dict } from "../i18n/profile";
+import { useRemembered } from "../pageMemory";
 
 /**
  * "Tournament path": a button that opens every title and prize place as a timeline. Desktop: a horizontal
@@ -16,10 +17,10 @@ const PHONE_FIRST = 8;
 export default function TournamentPath({ profile }: { profile: ProfileRecord }) {
   const t = useT(dict);
   const { lang } = useLang();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useRemembered("path-open", false);
   // Phones show the path as one long list: the newest part first, the rest behind "Show more" (CSS hides the button
   // on wider screens, where the path scrolls sideways instead).
-  const [more, setMore] = useState(false);
+  const [more, setMore] = useRemembered("path-more", false);
   const id = useId();
   const events = tournamentPath(profile);
   if (events.length === 0) return null;
