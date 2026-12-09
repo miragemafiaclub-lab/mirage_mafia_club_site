@@ -80,6 +80,93 @@ function LangSwitch({ className }: { className: string }) {
   );
 }
 
+function GlobeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </svg>
+  );
+}
+
+/**
+ * The bar's language picker: one button with the current language, which opens the list of all three.
+ * Closes on a pick, on Escape (focus back on the button), and on a click or focus anywhere else.
+ */
+function LangMenu({ className }: { className: string }) {
+  const { lang, setLang } = useLang();
+  const t = useT(header);
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const listId = "lang-menu-list";
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+
+  return (
+    <div className={`lang-menu ${className}`} ref={root}>
+      <button
+        ref={button}
+        type="button"
+        className="lang-menu__toggle"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={`${t.langLabel}: ${t.langNames[lang]}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <GlobeIcon />
+        <span lang={lang}>{LANG_LABEL[lang]}</span>
+        <svg className="lang-menu__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <ul className="lang-menu__list" id={listId} hidden={!open}>
+        {LANGS.map((code) => (
+          <li key={code}>
+            <button
+              type="button"
+              className="lang-menu__item"
+              lang={code}
+              aria-pressed={lang === code}
+              onClick={() => {
+                setLang(code);
+                setOpen(false);
+              }}
+            >
+              <b>{LANG_LABEL[code]}</b>
+              <span>{t.langNames[code]}</span>
+              {lang === code && (
+                <svg className="lang-menu__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function SocialLinks({ className }: { className: string }) {
   const t = useT(header);
   const v = useT(videos);
@@ -223,7 +310,7 @@ export default function Header() {
       <div className="header__actions">
         <LiveBadge />
         <SocialLinks className="header__social" />
-        <LangSwitch className="header__lang" />
+        <LangMenu className="header__lang" />
         <Link className="header__cta" to={scheduleHref(route.lang)} onClick={closeMenu}>
           <span className="header__cta-full">{t.cta}</span>
           <span className="header__cta-short">{t.ctaShort}</span>
