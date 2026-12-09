@@ -30,11 +30,11 @@ export const TELEGRAM_URL = "https://t.me/mirage_mafia_club";
 export const WEEK: { day: string; name: string; event: ScheduleEvent | null }[] = [
   { day: "Mon", name: "Понедельник", event: null },
   { day: "Tue", name: "Вторник", event: { kind: "open", title: "Открытый игровой вечер", time: "18:30" } },
-  { day: "Wed", name: "Среда", event: { kind: "captains", title: "Капитанский стол", time: "18:30", inviteOnly: true } },
-  { day: "Thu", name: "Четверг", event: null },
+  { day: "Wed", name: "Среда", event: null },
+  { day: "Thu", name: "Четверг", event: { kind: "captains", title: "Капитанский стол", time: "18:30", inviteOnly: true } },
   { day: "Fri", name: "Пятница", event: { kind: "open", title: "Открытый игровой вечер", time: "18:30" } },
   { day: "Sat", name: "Суббота", event: null },
-  { day: "Sun", name: "Воскресенье", event: { kind: "newcomers", title: "День новичка", time: null, usualTime: "18:30" } },
+  { day: "Sun", name: "Воскресенье", event: null },
 ];
 
 // 0 = Monday … 6 = Sunday.

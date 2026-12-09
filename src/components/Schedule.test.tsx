@@ -45,7 +45,7 @@ describe("schedule card", () => {
   });
 
   it("on the invite-only captains' table, offers the nearest open evening instead of sign-up", () => {
-    click(dayRow("Ср"));
+    click(dayRow("Чт"));
     expect(card().textContent).toContain("Стол по приглашению");
     expect(card().querySelector("a.schedule-next__cta")).toBeNull();
     const alt = card().querySelector("button.schedule-next__alt");
@@ -55,9 +55,7 @@ describe("schedule card", () => {
     expect(card().querySelector("a.schedule-next__cta")).not.toBeNull();
   });
 
-  it("picks the next Newcomers' day from the line under the week, with a link to the first-visit guide", () => {
-    click(container.querySelector(".schedule-week__hint"));
-    expect(card().querySelector(".schedule-next__date")?.textContent).toBe("22 ноября");
-    expect(card().querySelector(".schedule-next__more")?.getAttribute("href")).toBe("/first-time");
+  it("has no Newcomers' day line under the week while there is no weekly Newcomers' day", () => {
+    expect(container.querySelector(".schedule-week__hint")).toBeNull();
   });
 });

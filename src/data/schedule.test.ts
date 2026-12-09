@@ -12,15 +12,17 @@ describe("next game", () => {
   });
 
   it("still shows the captains' table as a game on its day", () => {
-    expect(gameOn(new Date(2026, 10, 18), at(18, 10))?.event).toMatchObject({ kind: "captains", inviteOnly: true });
+    expect(gameOn(new Date(2026, 10, 19), at(19, 10))?.event).toMatchObject({ kind: "captains", inviteOnly: true });
+    expect(gameOn(new Date(2026, 10, 18), at(18, 10))).toBeNull();
   });
 
   it("finds the next evening of a given kind", () => {
-    // Tuesday: the next Newcomers' day is Sunday the 22nd.
-    expect(nextGame(at(17, 10), "newcomers")?.date.getDate()).toBe(22);
-    // Sunday, once the usual 18:30 start has passed, it is the Sunday after.
-    expect(nextGame(new Date(2026, 10, 22, 18, 0), "newcomers")?.date.getDate()).toBe(22);
-    expect(nextGame(new Date(2026, 10, 22, 18, 30), "newcomers")?.date.getDate()).toBe(29);
-    expect(nextGame(new Date(2026, 10, 22, 22, 0), "newcomers")?.date.getDate()).toBe(29);
+    // Wednesday: the next open evening is Friday the 20th; once Friday's has started, Tuesday the 24th.
+    expect(nextGame(at(18, 10), "open")?.date.getDate()).toBe(20);
+    expect(nextGame(new Date(2026, 10, 20, 18, 30), "open")?.date.getDate()).toBe(24);
+    // The invite-only captains' table is never offered.
+    expect(nextGame(at(17, 10), "captains")).toBeNull();
+    // No weekly Newcomers' day: it is announced separately.
+    expect(nextGame(at(17, 10), "newcomers")).toBeNull();
   });
 });
