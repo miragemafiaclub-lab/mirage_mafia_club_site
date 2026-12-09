@@ -189,32 +189,6 @@
   font-size: var(--fs-ui);
 }
 
-.hof__seg {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: var(--hof-card);
-}
-
-.hof__seg button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-muted);
-  font-weight: 600;
-  font-size: var(--fs-ui);
-  cursor: pointer;
-}
-
-.hof__seg button[aria-pressed="true"] {
-  background: var(--color-orange);
-  color: #160900;
-}
-
 .hof__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);

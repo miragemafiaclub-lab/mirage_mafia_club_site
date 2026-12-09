@@ -55,7 +55,7 @@ export const hallOfFame: Translations<{
     position: (i, total) => `${i} из ${total}`,
     playersCount: (n) => `${n} ${ruPlural(n, ["игрок", "игрока", "игроков"])}`,
     countBy: "Считать:",
-    modes: { total: "Всего наград", share: "% наград от турниров" },
+    modes: { total: "Всего наград", share: "% от турниров 30+" },
     modeNotes: {
       total: "Сколько раз получал награду.",
       share: (min) => `Награды ÷ турниры 30+. Считаем у тех, кто сыграл от ${min} таких турниров.`,
@@ -104,7 +104,7 @@ export const hallOfFame: Translations<{
     position: (i, total) => `${i} з ${total}`,
     playersCount: (n) => `${n} ${ruPlural(n, ["гравець", "гравці", "гравців"])}`,
     countBy: "Рахувати:",
-    modes: { total: "Усього нагород", share: "% нагород від турнірів" },
+    modes: { total: "Усього нагород", share: "% від турнірів 30+" },
     modeNotes: {
       total: "Скільки разів отримував нагороду.",
       share: (min) => `Нагороди ÷ турніри 30+. Рахуємо в тих, хто зіграв від ${min} таких турнірів.`,
@@ -153,7 +153,7 @@ export const hallOfFame: Translations<{
     position: (i, total) => `${i} of ${total}`,
     playersCount: (n) => `${n} ${n === 1 ? "player" : "players"}`,
     countBy: "Count:",
-    modes: { total: "Total awards", share: "% of tournaments" },
+    modes: { total: "Total awards", share: "% of 30+ events" },
     modeNotes: {
       total: "How many times the award was won.",
       share: (min) => `Awards ÷ 30+ tournaments, for players with at least ${min} such tournaments.`,

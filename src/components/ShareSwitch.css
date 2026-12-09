@@ -1,0 +1,72 @@
+/* Two equal halves; the thumb is one half wide and slides to the picked one. */
+.share-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  isolation: isolate;
+}
+
+.share-switch__thumb {
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-orange-hover), var(--color-orange));
+  box-shadow:
+    0 6px 18px rgba(242, 96, 12, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.share-switch.is-share .share-switch__thumb {
+  transform: translateX(100%);
+}
+
+.share-switch button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.share-switch button:hover {
+  color: var(--color-light);
+}
+
+.share-switch button[aria-pressed="true"] {
+  color: #160900;
+}
+
+.share-switch button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .share-switch button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-switch__thumb {
+    transition: none;
+  }
+}
