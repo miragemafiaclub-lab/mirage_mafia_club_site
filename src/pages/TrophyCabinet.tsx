@@ -1,8 +1,9 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 import { trophies, type ProfileRecord } from "../data/playerStats";
 import { formatDate } from "../data/ratingView";
 import { useT } from "../i18n/lang";
 import { profile as dict } from "../i18n/profile";
+import { useRemembered } from "../pageMemory";
 
 /** Cups shown before "show all": two shelves on desktop. */
 const SHOWN = 12;
@@ -53,7 +54,7 @@ function Wreath({ place }: { place: number }) {
 export default function TrophyCabinet({ profile }: { profile: ProfileRecord }) {
   const t = useT(dict);
   const listId = useId();
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useRemembered("trophies-all", false);
   const cups = trophies(profile);
   if (cups.length === 0) return <p className="player-stats__note">{t.prizesNone}</p>;
 

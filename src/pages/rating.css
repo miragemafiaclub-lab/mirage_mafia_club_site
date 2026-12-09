@@ -135,6 +135,15 @@
   color: var(--color-orange);
 }
 
+/* The month's MVP is a line of the caption, not a table row: the same size as the rest of it. */
+.rating__meta .rating-table__nick {
+  font-size: inherit;
+}
+
+.rating__meta .rating-table__player {
+  vertical-align: baseline;
+}
+
 .rating__empty {
   margin-top: var(--space-6);
   padding: var(--space-6);

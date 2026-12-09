@@ -1,4 +1,3 @@
-import { useState } from "react";
 import AwardIcon from "../components/AwardIcon";
 import HofPodium, { Photo, Stat, Who } from "../components/HofPodium";
 import NominationIcon from "../components/NominationIcon";
@@ -13,6 +12,7 @@ import {
 import { LOCALE, useLang, useT, type Lang } from "../i18n/lang";
 import { hallOfFame as dict, unitFor } from "../i18n/hallOfFame";
 import "./hall-of-fame.css";
+import { useRemembered } from "../pageMemory";
 
 /** Rows shown next to the podium before "show all". */
 const LIST_PREVIEW = 6;
@@ -31,9 +31,9 @@ function Arrow({ back }: { back?: boolean }) {
 export default function HallOfFamePage() {
   const { lang } = useLang();
   const t = useT(dict);
-  const [nominationId, setNominationId] = useState(NOMINATIONS[0].id);
-  const [share, setShare] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [nominationId, setNominationId] = useRemembered("hof-nomination", NOMINATIONS[0].id);
+  const [share, setShare] = useRemembered("hof-share", false);
+  const [open, setOpen] = useRemembered("hof-open", false);
 
   const nomination = NOMINATIONS.find((n) => n.id === nominationId)!;
   const inGroup = NOMINATIONS.filter((n) => n.group === nomination.group);

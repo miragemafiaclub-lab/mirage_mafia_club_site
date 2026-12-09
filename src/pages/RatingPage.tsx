@@ -33,6 +33,7 @@ import RowDetails from "./RatingRowDetails";
 import "./rating.css";
 import NoPhoto from "../components/NoPhoto";
 import MemberBadge from "../components/MemberBadge";
+import { useRemembered } from "../pageMemory";
 
 /**
  * Numeric columns in table order, most important first. `show` is the narrowest screen that still has the
@@ -145,12 +146,12 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
   );
   // Which table was opened with "Show all": another league or season starts collapsed again.
   // Collapsed in the prerendered HTML and on the first live render alike, so hydration matches.
-  const [expandedTable, setExpandedTable] = useState<string | null>(null);
+  const [expandedTable, setExpandedTable] = useRemembered<string | null>("rating-expanded", null);
   // Rows opened or closed by hand, per table. A row nobody touched is open only if it is the one found.
-  const [toggled, setToggled] = useState<Record<string, Record<string, boolean>>>({});
-  const [query, setQuery] = useState("");
+  const [toggled, setToggled] = useRemembered<Record<string, Record<string, boolean>>>("rating-rows", {});
+  const [query, setQuery] = useRemembered("rating-query", "");
   // Which of several matches was picked; the best match otherwise.
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useRemembered<string | null>("rating-picked", null);
   // Bumped to scroll to the found row (on "Find", on picking a match, and once typing pauses).
   const [jump, setJump] = useState(0);
   const findId = useId();

@@ -11,6 +11,7 @@ import { profile as dict } from "../i18n/profile";
 import { players as playersDict } from "../i18n/players";
 import { textLang } from "../i18n/translit";
 import { photoProps } from "../data/playerPhoto";
+import { careerStats } from "../data/hallOfFame";
 
 /** Shown width of the photo, for picking the WebP copy. */
 const PHOTO_SIZES = "(max-width: 900px) 100vw, 380px";
@@ -44,7 +45,10 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
   const championYears = [...new Set(allAwards.filter((a) => a.name.trim() === CHAMPION).map((a) => a.year))].sort((a, b) => a - b);
   const awards = allAwards.filter((a) => a.name.trim() !== CHAMPION);
   const immortal = profile?.rank?.trim().toLowerCase() === "immortal";
-  const hasOverall = !!profile && (profile.winRate != null || !!profile.rank);
+  // iMafia's win rate; when its profile has none, the whole-career one, so the page always shows a win rate.
+  // Not while the stats load (undefined): the number would jump from one source to the other.
+  const winRate = profile === undefined ? null : (profile?.winRate ?? careerStats(player)?.winrate ?? null);
+  const hasOverall = winRate != null || !!profile?.rank;
   const group = player.group === "guest" ? page.guest : groups[player.group].shortTitle;
 
   // Arriving from a rating row (…/players/<slug>#roles): the stats may come after the page, so the browser's own jump misses.
@@ -70,18 +74,20 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
           )}
         </div>
 
-        {profile && hasOverall && (
+        {hasOverall && (
           <div className="pcard__overall">
-            {profile.winRate != null && (
+            {winRate != null && (
               <p>
                 <span className="pcard__ovr" aria-hidden="true">
-                  {Math.round(profile.winRate)}
+                  {Math.round(winRate)}
                   <span className="pcard__pct">%</span>
                 </span>
                 <span className="pcard__ovr-label" aria-hidden="true">
                   {t.playerCard.winRateShort}
                 </span>
-                <span className="visually-hidden">{t.playerCard.winRate(formatNumber(profile.winRate))}</span>
+                <span className="visually-hidden">
+                  {profile?.winRate != null ? t.playerCard.winRate(formatNumber(winRate)) : `${t.career.winrate}: ${formatNumber(winRate)}%`}
+                </span>
               </p>
             )}
           </div>

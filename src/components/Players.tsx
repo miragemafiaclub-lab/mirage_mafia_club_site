@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { useInView } from "../hooks/useInView";
 import "./Players.css";
@@ -11,6 +11,7 @@ import { localize } from "../routes";
 import NoPhoto from "./NoPhoto";
 import RankTitle from "./RankTitle";
 import { photoProps } from "../data/playerPhoto";
+import { useRemembered } from "../pageMemory";
 
 /** Shown width of the photo, for picking the WebP copy. */
 const PHOTO_SIZES = "(max-width: 700px) 45vw, 260px";
@@ -30,7 +31,7 @@ export default function Players() {
   const t = useT(playersDict);
   const { lang } = useLang();
   const profileHref = (player: RosterPlayer) => localize(`/players/${rosterPlayer(player.nick)?.slug ?? ""}`, lang);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useRemembered("players-group", 0);
   const group = GROUPS[active];
   const copy = t.groups[group.id];
   const [gridRef, gridInView] = useInView<HTMLDivElement>(0.05);
