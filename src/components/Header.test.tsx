@@ -142,3 +142,20 @@ describe("skip link", () => {
     expect(document.activeElement).toBe(main);
   });
 });
+
+describe("language menu", () => {
+  const pick = (code: string) => {
+    act(() => container.querySelector<HTMLButtonElement>(".lang-menu__toggle")!.click());
+    const item = container.querySelector<HTMLButtonElement>(`.lang-menu__item[lang="${code}"]`)!;
+    item.focus();
+    act(() => item.click());
+  };
+
+  it("keeps keyboard focus on its button after a pick, not on the hidden item", () => {
+    mount("/rating");
+    pick("en");
+    expect(container.querySelector(".lang-menu__list")?.hasAttribute("hidden")).toBe(true);
+    expect(document.activeElement).toBe(container.querySelector(".lang-menu__toggle"));
+    expect(container.querySelector(".lang-menu__toggle")?.textContent).toContain("EN");
+  });
+});
