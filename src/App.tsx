@@ -18,6 +18,7 @@ import RatingPage from "./pages/RatingPage";
 import TournamentsPage from "./pages/TournamentsPage";
 import { RouteContext } from "./RouteContext";
 import { rememberScroll, restoreScroll, savedScroll } from "./scrollMemory";
+import { checkRelease } from "./staleTab";
 import { STATIC_PAGES, localize, resolveRoute, type Route } from "./routes";
 
 /** Home-page sections that moved to pages of their own: old "/#podium" or "/#schedule" links still find them. */
@@ -116,6 +117,13 @@ export default function App() {
     // Only on arrival: later switches go through the language switch itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // After each move to another page: is this tab still on the live build? (staleTab.ts)
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (arrived.current) checkRelease();
+    arrived.current = true;
+  }, [key]);
 
   // Remember how far down each page the reader is, per history entry, for Back and Forward.
   const entry = useRef(key);
