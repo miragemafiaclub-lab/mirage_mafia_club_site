@@ -42,44 +42,64 @@
 .hof__groups {
   flex: none;
   display: flex;
-  gap: 6px;
+  gap: 4px 22px;
+  padding: 0 8px;
 }
 
+/* Groups read like the header menu: plain words, the picked one white with an orange line under it. */
 .hof__group {
+  position: relative;
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0;
   align-items: center;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 999px;
+  border: 0;
   background: transparent;
   color: var(--color-muted);
   text-align: left;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  transition: color 0.2s;
+}
+
+.hof__group::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transition: transform var(--ease);
 }
 
 .hof__group b {
-  font: 600 17px/1 var(--font-display);
+  font: 600 18px/1 var(--font-display);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .hof__group span {
   font-size: 12px;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
-.hof__group:hover {
+.hof__group:is(:hover, :focus-visible) {
   color: var(--color-white);
-  border-color: var(--color-white);
+}
+
+.hof__group:is(:hover, :focus-visible)::after {
+  transform: scaleX(0.5);
 }
 
 .hof__group[aria-pressed="true"] {
-  border-color: var(--color-orange);
-  background: var(--color-orange);
-  color: #160900;
+  color: var(--color-white);
+}
+
+.hof__group[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 
 .hof__picker {
@@ -551,10 +571,13 @@ a.hof__nick {
     flex-direction: column;
     justify-content: center;
     gap: 2px;
-    min-height: 48px;
-    padding: 6px 8px;
-    border-radius: 14px;
+    min-height: 52px;
+    padding: 4px 0 10px;
     text-align: center;
+  }
+
+  .hof__group::after {
+    bottom: 2px;
   }
 
   /* "TOURNAMENTS" (EN) must fit a third of a 360px screen. */

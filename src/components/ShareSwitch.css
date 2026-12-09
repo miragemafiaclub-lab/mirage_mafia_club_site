@@ -3,7 +3,7 @@
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  padding: 4px;
+  padding: 3px;
   border: 1px solid var(--color-line-strong);
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.35);
@@ -14,10 +14,10 @@
 .share-switch__thumb {
   position: absolute;
   z-index: -1;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc(50% - 4px);
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
   border-radius: 999px;
   background: linear-gradient(180deg, var(--color-orange-hover), var(--color-orange));
   box-shadow:
@@ -31,15 +31,15 @@
 }
 
 .share-switch button {
-  min-height: 44px;
-  padding: 8px 18px;
+  min-height: 34px;
+  padding: 4px 14px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--color-muted);
   font: inherit;
   font-weight: 600;
-  font-size: var(--fs-ui);
+  font-size: 13px;
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.25s ease;
@@ -58,10 +58,16 @@
   outline-offset: 2px;
 }
 
+/* Touch screens keep a finger-sized target. */
+@media (pointer: coarse) {
+  .share-switch button {
+    min-height: 40px;
+  }
+}
+
 @media (max-width: 479px) {
   .share-switch button {
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 4px 12px;
   }
 }
 
