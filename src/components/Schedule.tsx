@@ -59,10 +59,13 @@ function daysBetween(from: Date, to: Date) {
 }
 
 // The prerendered HTML shows the week as of the build; once the page is live it is rebuilt for the
-// visitor's real "now" (the key remounts it, so the week and the picked day start over).
+// visitor's real "now" (the key remounts it, so the week and the picked day start over). On a page left
+// open the same happens at midnight: the shown week is counted from today, so it starts over on a new day.
 export default function Schedule() {
   const hydrated = useHydrated();
-  return <ScheduleView key={hydrated ? "live" : "build"} now={useClubNow()} />;
+  const now = useClubNow();
+  const day = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  return <ScheduleView key={hydrated ? `live-${day}` : "build"} now={now} />;
 }
 
 function ScheduleView({ now }: { now: Date }) {

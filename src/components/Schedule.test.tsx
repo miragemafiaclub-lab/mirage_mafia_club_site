@@ -59,3 +59,32 @@ describe("schedule card", () => {
     expect(container.querySelector(".schedule-week__hint")).toBeNull();
   });
 });
+
+describe("a page left open", () => {
+  const cardDate = () => card().querySelector(".schedule-next__date")?.textContent;
+  const cardDay = () => card().querySelector(".schedule-next__day")?.textContent;
+  const weekRange = () => container.querySelector(".schedule-week__range")?.textContent;
+  const returnToTab = (utc: Date) => {
+    vi.setSystemTime(utc);
+    act(() => document.dispatchEvent(new Event("visibilitychange")));
+  };
+
+  it("stops offering tonight's game once it has started", () => {
+    expect(cardDate()).toBe("17 ноября");
+    returnToTab(new Date(Date.UTC(2026, 10, 17, 17, 31))); // 18:31 in Warsaw
+    expect(cardDate()).toBe("20 ноября");
+    expect(cardDay()).toBe("Пятница");
+    expect(container.querySelector(".schedule-week__item.is-past")?.textContent).toContain("Вт 17");
+  });
+
+  it("keeps the week in step with the day after midnight", () => {
+    // Sunday 22 November, 23:00 in Warsaw: the next game is Tuesday, in the week of 23–29 November.
+    returnToTab(new Date(Date.UTC(2026, 10, 22, 22, 0)));
+    expect(weekRange()).toBe("23 – 29 ноября");
+    expect(cardDay()).toBe("Вторник");
+    // Monday 00:30: still that week, and Tuesday is now "tomorrow".
+    returnToTab(new Date(Date.UTC(2026, 10, 22, 23, 30)));
+    expect(weekRange()).toBe("23 – 29 ноября");
+    expect(cardDay()).toBe("Завтра");
+  });
+});
