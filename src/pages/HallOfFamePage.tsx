@@ -2,6 +2,7 @@ import { useState } from "react";
 import AwardIcon from "../components/AwardIcon";
 import HofPodium, { Photo, Stat, Who } from "../components/HofPodium";
 import NominationIcon from "../components/NominationIcon";
+import ShareSwitch from "../components/ShareSwitch";
 import {
   MIN_TOURNAMENTS_FOR_SHARE,
   NOMINATION_GROUPS,
@@ -119,14 +120,7 @@ export default function HallOfFamePage() {
       {nomination.group === "tournaments" && (
         <div className="hof__mode">
           <span>{t.countBy}</span>
-          <div className="hof__seg" role="group" aria-label={t.countBy}>
-            <button type="button" aria-pressed={!share} onClick={() => (setShare(false), setOpen(false))}>
-              {t.modes.total}
-            </button>
-            <button type="button" aria-pressed={share} onClick={() => (setShare(true), setOpen(false))}>
-              {t.modes.share}
-            </button>
-          </div>
+          <ShareSwitch share={share} onChange={(v) => (setShare(v), setOpen(false))} />
           <span className="hof__mode-note">{share ? t.modeNotes.share(MIN_TOURNAMENTS_FOR_SHARE) : t.modeNotes.total}</span>
         </div>
       )}

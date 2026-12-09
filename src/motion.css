@@ -478,8 +478,7 @@ a.hof__nick:is(:hover, :focus-visible),
     .players__tab.is-active,
     .rating__league.is-active,
     .tournaments__filter.is-active,
-    .winners__month.is-active,
-    .hof__seg button[aria-pressed="true"]
+    .winners__month.is-active
   ) {
   transition:
     background var(--ease),
@@ -492,8 +491,7 @@ a.hof__nick:is(:hover, :focus-visible),
     .players__tab.is-active,
     .rating__league.is-active,
     .tournaments__filter.is-active,
-    .winners__month.is-active,
-    .hof__seg button[aria-pressed="true"]
+    .winners__month.is-active
   ):is(:hover, :focus-visible) {
   background: var(--color-orange-hover);
   border-color: var(--color-orange-hover);

@@ -9,9 +9,11 @@ import { league as dict } from "../i18n/league";
 import { localize } from "../routes";
 import AwardIcon from "./AwardIcon";
 import HofPodium from "./HofPodium";
+import ShareSwitch from "./ShareSwitch";
 import "./HomeLeague.css";
 
-type Shown = { nomination: Nomination; rows: HallRow[] };
+/** A nomination and its top: by total awards, and (tournament awards only) by share of 30+ tournaments. */
+type Shown = { nomination: Nomination; rows: HallRow[]; shareRows: HallRow[] | null };
 
 /** How many nominations take turns, how often the next one comes, and how long one dissolves into the next. */
 const COUNT = 12;
@@ -19,9 +21,10 @@ const STAY_MS = 4000;
 const FADE_MS = 1400;
 
 /** Every nomination with a full podium. */
-const ELIGIBLE: Shown[] = NOMINATIONS.map((nomination) => ({ nomination, rows: rankNomination(nomination, false) })).filter(
-  ({ rows }) => rows.length >= 3,
-);
+const ELIGIBLE: Shown[] = NOMINATIONS.map((nomination) => {
+  const shareRows = nomination.group === "tournaments" ? rankNomination(nomination, true) : [];
+  return { nomination, rows: rankNomination(nomination, false), shareRows: shareRows.length >= 3 ? shareRows : null };
+}).filter(({ rows }) => rows.length >= 3);
 
 /** The prerendered page shows them in the Hall of Fame's order, MVP first; the browser swaps in a random set. */
 const FIRST: Shown[] = ELIGIBLE.slice(0, COUNT);
@@ -72,6 +75,8 @@ export default function HomeLeague() {
   const [onScreen, setOnScreen] = useState(false);
   const [held, setHeld] = useState(false);
   const [pressed, setPressed] = useState(false);
+  // Total awards or share of 30+ tournaments, kept across turns; nominations without a share ignore it.
+  const [share, setShare] = useState(false);
   const stopped = held || pressed;
   const root = useRef<HTMLDivElement>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
@@ -106,16 +111,25 @@ export default function HomeLeague() {
   const current = shown[turn.index % count];
   const before = turn.prev === null ? null : shown[turn.prev % count];
 
-  const slide = ({ nomination, rows }: Shown) => (
+  const slide = ({ nomination, rows, shareRows }: Shown) => {
+    const perTournament = share && shareRows !== null;
+    return (
     <>
       <h3 className="league__name">
         {nomination.award && <AwardIcon award={nomination.award} size={30} />}
         {hof.nominations[nomination.id].name}
       </h3>
       <p className="league__about">{hof.nominations[nomination.id].about}</p>
-      <HofPodium rows={rows} nomination={nomination} />
+      {shareRows && <ShareSwitch className="league__switch" share={share} onChange={setShare} />}
+      <HofPodium
+        key={String(perTournament)}
+        rows={perTournament ? shareRows : rows}
+        nomination={nomination}
+        perTournament={perTournament}
+      />
     </>
-  );
+    );
+  };
 
   return (
     <section className="league" aria-labelledby="league-title">
