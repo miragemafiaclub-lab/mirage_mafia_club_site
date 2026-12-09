@@ -13,6 +13,11 @@ const AWARD_NAMES: Record<string, Record<Lang, string>> = {
   "Кращий дон": { ru: "Лучший дон", uk: "Найкращий дон", en: "Best Don" },
   "Кращий офлайн турнір": { ru: "Лучший офлайн-турнир", uk: "Найкращий офлайн-турнір", en: "Best offline tournament" },
   "Прорив року": { ru: "Прорыв года", uk: "Прорив року", en: "Breakthrough of the year" },
+  "Найрезультативніший гравець": { ru: "Самый результативный игрок", uk: "Найрезультативніший гравець", en: "Highest-scoring player" },
+  "Кращий коментатор": { ru: "Лучший комментатор", uk: "Найкращий коментатор", en: "Best commentator" },
+  "Кращий онлайн турнір": { ru: "Лучший онлайн-турнир", uk: "Найкращий онлайн-турнір", en: "Best online tournament" },
+  "Краща мафія": { ru: "Лучшая мафия", uk: "Найкраща мафія", en: "Best Mafia" },
+  "Кращий мем": { ru: "Лучший мем", uk: "Найкращий мем", en: "Best meme" },
 };
 
 /** The award's name in the page's language, or iMafia's original (Ukrainian) name with `lang: "uk"` when unknown. */
