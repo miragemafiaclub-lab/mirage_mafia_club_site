@@ -63,6 +63,7 @@ export default function HallOfFamePage() {
         <p className="page__lead">{t.lead}</p>
       </div>
 
+      <div className="hof__nav">
       <div className="hof__groups" role="group" aria-label={t.pick}>
         {NOMINATION_GROUPS.map((group) => (
           <button
@@ -116,6 +117,7 @@ export default function HallOfFamePage() {
           <Arrow />
         </button>
       </div>
+      </div>
 
       {nomination.group === "tournaments" && (
         <div className="hof__mode">
@@ -125,7 +127,7 @@ export default function HallOfFamePage() {
         </div>
       )}
 
-      <div className="hof__stage" key={`${nomination.id}-${perTournament}`}>
+      <div className={`hof__stage${open ? " is-open" : ""}`} key={`${nomination.id}-${perTournament}`}>
         <HofPodium rows={rows} nomination={nomination} perTournament={perTournament} />
 
         <div>

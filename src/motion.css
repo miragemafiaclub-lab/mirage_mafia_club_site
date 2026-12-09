@@ -353,6 +353,14 @@ a.hof__nick {
   --line-w: 3px;
 }
 
+/* In the list: a thin line just under the nick and only as wide as it, clear of the rank line below. */
+.hof__who a.hof__nick {
+  justify-self: start;
+  max-width: 100%;
+  --line-w: 1.5px;
+  --line-y: calc(50% + 0.6em);
+}
+
 a.hof__nick:is(:hover, :focus-visible),
 .tpath__prize a:is(:hover, :focus-visible) {
   color: var(--color-orange-hover);
