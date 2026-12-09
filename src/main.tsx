@@ -16,8 +16,10 @@ import { PageDataProvider } from './pageData.tsx'
 import { readEmbeddedPageData } from './pageDataUrl.ts'
 import TransitionRouter from './TransitionRouter.tsx'
 import { hideBrokenImages } from './brokenImages.ts'
+import { reloadStaleTab } from './staleTab.ts'
 
 hideBrokenImages()
+reloadStaleTab()
 
 const root = document.getElementById('root')!
 const app = (
