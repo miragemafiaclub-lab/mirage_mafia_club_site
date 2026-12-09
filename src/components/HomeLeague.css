@@ -135,7 +135,8 @@
 }
 
 .league__stack {
-  cursor: pointer;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .league__stack .league__slide {
@@ -328,7 +329,7 @@
   margin-top: var(--space-6);
 }
 
-/* On a phone there is no room for a third button beside the title: a tap on the card holds it, and the edge glows. */
+/* On a phone there is no room for a third button beside the title: a finger on the card holds it, and the edge glows. */
 @media (max-width: 699px) {
   .league__hold {
     display: none;

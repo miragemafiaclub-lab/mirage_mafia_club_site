@@ -55,7 +55,8 @@ function Arrow({ back }: { back?: boolean }) {
  * Home: the Hall of Fame as a show. A random set of nominations, a new one on every visit, takes turns while the
  * block is on screen: every few seconds the card turns over and the next nomination is on its back.
  * Only the current nomination's name is shown (what comes next is a surprise). The arrows step through by hand.
- * A click anywhere on the card (or the pause button) holds the current nomination; another click lets it go on.
+ * While the card is pressed (mouse button or finger down) the current nomination stays; let go and it goes on.
+ * The pause button holds it until pressed again (for the keyboard).
  */
 export default function HomeLeague() {
   const { lang } = useLang();
@@ -70,6 +71,8 @@ export default function HomeLeague() {
   const [turn, setTurn] = useState({ index: 0, seq: 0, prev: null as number | null });
   const [onScreen, setOnScreen] = useState(false);
   const [held, setHeld] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const stopped = held || pressed;
   const root = useRef<HTMLDivElement>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
   const count = shown.length;
@@ -91,11 +94,11 @@ export default function HomeLeague() {
 
   // The next nomination after STAY_MS, counted again after every turn (by hand too) and only while on screen.
   useEffect(() => {
-    if (held || !onScreen || !hydrated || count < 2) return;
+    if (stopped || !onScreen || !hydrated || count < 2) return;
     const id = window.setTimeout(() => show((turn.index + 1) % count), STAY_MS);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [held, onScreen, hydrated, turn.seq, count]);
+  }, [stopped, onScreen, hydrated, turn.seq, count]);
 
   useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
 
@@ -149,13 +152,15 @@ export default function HomeLeague() {
               </button>
             </div>
           </div>
-          {/* A click on the card itself (not on a player link) holds the nomination; the button above does the same by keyboard. */}
-          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+          {/* Pressing the card holds the nomination while it is pressed; the button above holds it by keyboard. */}
           <div
-            className={`league__stack${held ? " is-held" : ""}`}
-            onClick={(e) => {
-              if (!(e.target as Element).closest("a, button")) setHeld((h) => !h);
+            className={`league__stack${stopped ? " is-held" : ""}`}
+            onPointerDown={(e) => {
+              if (e.button === 0) setPressed(true);
             }}
+            onPointerUp={() => setPressed(false)}
+            onPointerCancel={() => setPressed(false)}
+            onPointerLeave={() => setPressed(false)}
           >
             {before && (
               <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
