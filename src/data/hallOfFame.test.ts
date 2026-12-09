@@ -65,6 +65,12 @@ describe("rankNomination", () => {
       expect(hallOfFame.en.nominations[n.id]?.name).toBeTruthy();
     }
   });
+
+  it("says in every language that the tournament count includes the finals", () => {
+    expect(hallOfFame.ru.nominations.t30.about).toMatch(/финал/);
+    expect(hallOfFame.uk.nominations.t30.about).toMatch(/фінал/);
+    expect(hallOfFame.en.nominations.t30.about).toMatch(/final/);
+  });
 });
 
 describe("withFinals", () => {

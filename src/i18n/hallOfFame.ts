@@ -177,7 +177,7 @@ export const hallOfFame: Translations<{
       mafia: { name: "Best mafia", about: "Best mafia of a tournament most often", unit: ["time", "times", "times"] },
       don: { name: "Best don", about: "Best don of a tournament most often", unit: ["time", "times", "times"] },
       killed: { name: "First blood", about: "Killed on the first night most often", unit: ["time", "times", "times"] },
-      t30: { name: "Most tournaments", about: "Most tournaments of 30+ players, without series", unit: ["tournament", "tournaments", "tournaments"] },
+      t30: { name: "Most tournaments", about: "Most tournaments of 30+ players and finals, without series", unit: ["tournament", "tournaments", "tournaments"] },
       games: { name: "Most games", about: "Most games played", unit: ["game", "games", "games"] },
       gameWins: { name: "Game wins", about: "Most games won", unit: ["win", "wins", "wins"] },
       winrate: { name: "Win rate", about: "Share of games won, from 300 games", unit: "%" },
