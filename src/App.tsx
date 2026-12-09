@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useNavigationType } from "react-router";
 import LangProvider from "./i18n/LangProvider";
 import { browserPrefersUk, savedLang } from "./i18n/lang";
 import { applyHead, headTags, pageMeta } from "./meta";
@@ -17,6 +17,7 @@ import PlayerPage from "./pages/PlayerPage";
 import RatingPage from "./pages/RatingPage";
 import TournamentsPage from "./pages/TournamentsPage";
 import { RouteContext } from "./RouteContext";
+import { rememberScroll, restoreScroll, savedScroll } from "./scrollMemory";
 import { STATIC_PAGES, localize, resolveRoute, type Route } from "./routes";
 
 /** Home-page sections that moved to pages of their own: old "/#podium" or "/#schedule" links still find them. */
@@ -88,7 +89,8 @@ function Page({ route }: { route: Route }) {
 }
 
 export default function App() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const navType = useNavigationType();
   const navigate = useNavigate();
   const route = useMemo(() => resolveRoute(pathname), [pathname]);
 
@@ -115,12 +117,36 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // After moving to another page: start at the top, or at the section in the #hash.
+  // Remember how far down each page the reader is, per history entry, for Back and Forward.
+  const entry = useRef(key);
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => rememberScroll(entry.current, window.scrollY));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // After moving to another page: start at the top, or at the section in the #hash. Back and Forward (and a
+  // reload) return to where the reader was on that page.
   const first = useRef(true);
   const shown = useRef(route);
   useLayoutEffect(() => {
     const prev = shown.current;
     shown.current = route;
+    entry.current = key;
+    const saved = navType === "POP" ? savedScroll(key) : undefined;
+    if (saved !== undefined) {
+      restoreScroll(saved);
+      first.current = false;
+      return;
+    }
     if (first.current) {
       first.current = false;
       return;
@@ -130,7 +156,7 @@ export default function App() {
     const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [route, hash]);
+  }, [route, hash, key, navType]);
 
   return (
     <RouteContext.Provider value={route}>

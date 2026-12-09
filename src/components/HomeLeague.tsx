@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { NOMINATIONS, rankNomination, type HallRow, type Nomination } from "../data/hallOfFame";
 import { LATEST_WINNER_MONTH } from "../data/latestWinner";
@@ -28,6 +28,33 @@ const ELIGIBLE: Shown[] = NOMINATIONS.map((nomination) => {
 
 /** The prerendered page shows them in the Hall of Fame's order, MVP first; the browser swaps in a random set. */
 const FIRST: Shown[] = ELIGIBLE.slice(0, COUNT);
+
+/** This tab's set and the nomination on show, so coming back to the home page finds the card as it was left. */
+const MEMORY = "mirage-league";
+type Memory = { ids: string[]; index: number; share?: boolean };
+
+function recall(): Memory | null {
+  try {
+    return typeof sessionStorage === "undefined" ? null : (JSON.parse(sessionStorage.getItem(MEMORY) ?? "null") as Memory | null);
+  } catch {
+    return null;
+  }
+}
+
+function memorize(memory: Memory) {
+  try {
+    sessionStorage.setItem(MEMORY, JSON.stringify(memory));
+  } catch {
+    // Storage off: the next visit simply gets a new set.
+  }
+}
+
+/** The set this tab already showed, else a new random one. */
+function visitSet(): Shown[] {
+  const ids = recall()?.ids;
+  const kept = ids?.map((id) => ELIGIBLE.find((s) => s.nomination.id === id)).filter((s): s is Shown => !!s);
+  return kept && kept.length === ids!.length && kept.length > 0 ? kept : randomSet();
+}
 
 function randomSet(): Shown[] {
   const pool = [...ELIGIBLE];
@@ -67,7 +94,7 @@ export default function HomeLeague() {
   const hof = useT(hallOfFame);
   // A random set for this visit, shown once the page is live (the server HTML and the first render agree on FIRST).
   const hydrated = useHydrated();
-  const [random] = useState(randomSet);
+  const [random] = useState(visitSet);
   const shown = hydrated ? random : FIRST;
   // The turn counter: the current slide is keyed by it, so each turn mounts a fresh one that fades in, while
   // the one before it (prev) stays on top of it, fading out, for FADE_MS.
@@ -77,6 +104,7 @@ export default function HomeLeague() {
   const [pressed, setPressed] = useState(false);
   // Total awards or share of 30+ tournaments, kept across turns; nominations without a share ignore it.
   const [share, setShare] = useState(false);
+  const restored = useRef(false);
   const stopped = held || pressed;
   const root = useRef<HTMLDivElement>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
@@ -89,6 +117,19 @@ export default function HomeLeague() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // Once live: back on the nomination (and the count) this tab left, before the page is painted.
+  useLayoutEffect(() => {
+    if (!hydrated || restored.current) return;
+    restored.current = true;
+    const memory = recall();
+    if (memory && memory.index > 0 && memory.index < random.length) setTurn({ index: memory.index, seq: 0, prev: null });
+    if (memory?.share) setShare(true);
+  }, [hydrated, random.length]);
+
+  useEffect(() => {
+    if (hydrated && restored.current) memorize({ ids: random.map((s) => s.nomination.id), index: turn.index, share });
+  }, [hydrated, random, turn.index, share]);
 
   /** The given nomination comes; the current one dissolves under it. */
   const show = (next: number) => {
