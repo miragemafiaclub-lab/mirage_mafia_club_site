@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useId, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { playerByImafiaId, thumbFor } from "../data/playerDirectory";
 import { clubRecords, recordsSince } from "../data/records";
 import { IMAFIA_CLUB_URL, unpackRating, type League, type RatingRow, type Season, type StoredRating } from "../data/rating";
@@ -205,8 +205,22 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
     strip.scrollTo({ left: Math.max(0, target), behavior: reducedMotion() ? "auto" : "smooth" });
   }, [league.id]);
 
+  // Switching the league or season replaces the history entry, and a new entry starts with nothing remembered:
+  // the search and the rows opened by hand are carried over, so "pick another league" keeps the nick typed.
+  const { key: locationKey } = useLocation();
+  const carry = useRef<{ query: string; picked: string | null; toggled: typeof toggled } | null>(null);
+  useLayoutEffect(() => {
+    const kept = carry.current;
+    if (!kept) return;
+    carry.current = null;
+    setQuery(kept.query);
+    setPicked(kept.picked);
+    setToggled(kept.toggled);
+  }, [locationKey, setQuery, setPicked, setToggled]);
+
   const select = (leagueId: string, nextSeasonId?: string) => {
     const next = pickSelection(LEAGUES, { league: leagueId, season: nextSeasonId });
+    carry.current = { query, picked, toggled };
     setParams({ league: next.league.id, ...(next.season.id && { season: next.season.id }) }, {
       replace: true,
       preventScrollReset: true,
