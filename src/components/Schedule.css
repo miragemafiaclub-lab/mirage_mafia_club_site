@@ -52,7 +52,7 @@
 /* Next game card | week | photo. The photo takes what is left, up to a width it still looks sharp at. */
 .schedule__layout {
   display: grid;
-  grid-template-columns: minmax(260px, 320px) minmax(260px, 340px) minmax(0, 640px);
+  grid-template-columns: minmax(260px, 320px) minmax(260px, 340px) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: stretch;
 }

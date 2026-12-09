@@ -84,7 +84,7 @@ describe("prerender", () => {
     expect(ru).toContain("Интеллектуальная игра на логику и психологию");
     expect(render("/en").html).toContain("from 50 zł");
     const guide = render("/first-time").html;
-    expect(guide).toContain("Впервые? Приходите в воскресенье на День новичка");
+    expect(guide).not.toContain("Впервые? Приходите в воскресенье");
     expect(guide).toContain("Записаться в Telegram");
     expect(guide).toContain("оплата в боте");
     // Home only: the guide page has its own call to action.

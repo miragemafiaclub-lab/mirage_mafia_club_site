@@ -98,7 +98,7 @@ export const firstTime: Translations<{
     pricesTitle: "Какой вечер выбрать",
     pricesLead: "Для первого раза лучше всего День новичка. Потом можно на любой вечер.",
     evenings: {
-      newcomers: { name: "День новичка", when: null, note: "Без регистрации на iMafia" },
+      newcomers: { name: "День новичка", when: "Дату объявляем в Telegram", note: "Без регистрации на iMafia" },
       open: { name: "Открытый игровой вечер", when: null, note: null },
       captains: { name: "Капитанский стол", when: null, note: "По приглашению" },
       fun: { name: "Фановый вечер", when: "Анонс в Telegram", note: null },
@@ -206,7 +206,7 @@ export const firstTime: Translations<{
     pricesTitle: "Який вечір обрати",
     pricesLead: "Для першого разу найкраще підійде «День новачка». Потім можна на будь-який вечір.",
     evenings: {
-      newcomers: { name: "День новачка", when: null, note: "Без реєстрації на iMafia" },
+      newcomers: { name: "День новачка", when: "Дату оголошуємо в Telegram", note: "Без реєстрації на iMafia" },
       open: { name: "Відкритий ігровий вечір", when: null, note: null },
       captains: { name: "Капітанський стіл", when: null, note: "За запрошенням" },
       fun: { name: "Фановий вечір", when: "Анонс у Telegram", note: null },
@@ -314,7 +314,7 @@ export const firstTime: Translations<{
     pricesTitle: "Which night to pick",
     pricesLead: "Newcomers' day is the best start. After that, any night is open to you.",
     evenings: {
-      newcomers: { name: "Newcomers' day", when: null, note: "No iMafia account needed" },
+      newcomers: { name: "Newcomers' day", when: "Date announced on Telegram", note: "No iMafia account needed" },
       open: { name: "Open game night", when: null, note: null },
       captains: { name: "Captains' table", when: null, note: "By invitation" },
       fun: { name: "Fun night", when: "Announced on Telegram", note: null },
