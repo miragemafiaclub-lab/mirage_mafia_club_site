@@ -35,6 +35,14 @@ function randomSet(): Shown[] {
   return pool.slice(0, COUNT);
 }
 
+function HoldIcon({ held }: { held: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      {held ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
+    </svg>
+  );
+}
+
 function Arrow({ back }: { back?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -47,6 +55,7 @@ function Arrow({ back }: { back?: boolean }) {
  * Home: the Hall of Fame as a show. A random set of nominations, a new one on every visit, takes turns while the
  * block is on screen: every few seconds the card turns over and the next nomination is on its back.
  * Only the current nomination's name is shown (what comes next is a surprise). The arrows step through by hand.
+ * A click anywhere on the card (or the pause button) holds the current nomination; another click lets it go on.
  */
 export default function HomeLeague() {
   const { lang } = useLang();
@@ -60,6 +69,7 @@ export default function HomeLeague() {
   // the one before it (prev) stays on top of it, fading out, for FADE_MS.
   const [turn, setTurn] = useState({ index: 0, seq: 0, prev: null as number | null });
   const [onScreen, setOnScreen] = useState(false);
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
   const count = shown.length;
@@ -81,11 +91,11 @@ export default function HomeLeague() {
 
   // The next nomination after STAY_MS, counted again after every turn (by hand too) and only while on screen.
   useEffect(() => {
-    if (!onScreen || !hydrated || count < 2) return;
+    if (held || !onScreen || !hydrated || count < 2) return;
     const id = window.setTimeout(() => show((turn.index + 1) % count), STAY_MS);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onScreen, hydrated, turn.seq, count]);
+  }, [held, onScreen, hydrated, turn.seq, count]);
 
   useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
 
@@ -124,11 +134,29 @@ export default function HomeLeague() {
             <button type="button" className="league__arrow" aria-label={hof.prev} onClick={() => show(turn.index - 1)}>
               <Arrow back />
             </button>
-            <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(turn.index + 1)}>
-              <Arrow />
-            </button>
+            <div className="league__nav-end">
+              <button
+                type="button"
+                className={`league__arrow league__hold${held ? " is-held" : ""}`}
+                aria-label={t.hold}
+                aria-pressed={held}
+                onClick={() => setHeld((h) => !h)}
+              >
+                <HoldIcon held={held} />
+              </button>
+              <button type="button" className="league__arrow" aria-label={hof.next} onClick={() => show(turn.index + 1)}>
+                <Arrow />
+              </button>
+            </div>
           </div>
-          <div className="league__stack">
+          {/* A click on the card itself (not on a player link) holds the nomination; the button above does the same by keyboard. */}
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+          <div
+            className={`league__stack${held ? " is-held" : ""}`}
+            onClick={(e) => {
+              if (!(e.target as Element).closest("a, button")) setHeld((h) => !h);
+            }}
+          >
             {before && (
               <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
                 {slide(before)}

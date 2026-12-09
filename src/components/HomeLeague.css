@@ -111,12 +111,44 @@
   color: var(--btn-primary-fg);
 }
 
-.league__arrow:first-child:is(:hover, :focus-visible) {
+.league__arrow:first-child:not(.league__hold):is(:hover, :focus-visible) {
   transform: translateX(-2px);
 }
 
 .league__arrow:last-child:is(:hover, :focus-visible) {
   transform: translateX(2px);
+}
+
+.league__nav-end {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.league__nav-end .league__arrow {
+  pointer-events: auto;
+}
+
+/* Held: the pause button turns to play and stays lit, and the card's edge glows so the stop is visible. */
+.league__hold.is-held {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+.league__stack {
+  cursor: pointer;
+}
+
+.league__stack .league__slide {
+  transition: box-shadow 0.3s ease;
+}
+
+.league__stack.is-held .league__slide.is-in {
+  box-shadow: 0 0 0 1px var(--color-orange), 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.league__hold svg {
+  width: 16px;
+  height: 16px;
 }
 
 .league__arrow svg {
@@ -294,4 +326,11 @@
   justify-content: center;
   gap: var(--space-3);
   margin-top: var(--space-6);
+}
+
+/* On a phone there is no room for a third button beside the title: a tap on the card holds it, and the edge glows. */
+@media (max-width: 699px) {
+  .league__hold {
+    display: none;
+  }
 }
