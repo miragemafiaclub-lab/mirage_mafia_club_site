@@ -15,7 +15,7 @@ import erinPhoto from "../assets/players/erin.jpg";
 import fenkePhoto from "../assets/players/fenke.jpg";
 import filisterPhoto from "../assets/players/filister.jpg";
 import fortunaPhoto from "../assets/players/fortuna.jpg";
-import ftrkPhoto from "../assets/players/ftrk.png";
+import ftrkPhoto from "../assets/players/ftrk.jpg";
 import helPhoto from "../assets/players/hel.jpg";
 import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
