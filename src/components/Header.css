@@ -222,6 +222,120 @@
   }
 }
 
+/* ---------- Language picker in the bar: one button, a list under it ---------- */
+.lang-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lang-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-white);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.lang-menu__toggle:is(:hover, :focus-visible),
+.lang-menu__toggle[aria-expanded="true"] {
+  border-color: var(--color-orange);
+}
+
+.lang-menu__toggle svg:first-child {
+  color: var(--text-2);
+}
+
+.lang-menu__chevron {
+  transition: transform var(--ease);
+}
+
+.lang-menu__toggle[aria-expanded="true"] .lang-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 70;
+  min-width: 200px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: #151311;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lang-menu__list[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lang-menu__list {
+    animation: lang-menu-in 0.18s ease-out;
+  }
+}
+
+@keyframes lang-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.lang-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-menu__item b {
+  width: 26px;
+  color: var(--text-3);
+  letter-spacing: var(--ls-caps);
+}
+
+.lang-menu__item:is(:hover, :focus-visible) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+}
+
+.lang-menu__item[aria-pressed="true"] {
+  background: var(--color-orange-soft);
+  color: var(--color-white);
+}
+
+.lang-menu__item[aria-pressed="true"] b,
+.lang-menu__check {
+  color: var(--color-orange);
+}
+
+.lang-menu__check {
+  margin-left: auto;
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -363,24 +477,22 @@
   transform: rotate(-45deg);
 }
 
-/* Desktop: the menu sits exactly in the middle of the bar, the logo and the actions share the sides equally.
-   Where the actions are wider than their half (narrow laptops), the grid gives them room rather than overlap. */
+/* Desktop: the logo and the menu together on the left, the actions pushed to the right edge. */
 @media (min-width: 1101px) {
   .header {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    justify-content: flex-start;
   }
 
-  .header__brand {
-    justify-self: start;
+  .header__nav {
+    margin-left: clamp(16px, 2.5vw, 48px);
   }
 
   .header__actions {
-    justify-self: end;
+    margin-left: auto;
   }
 }
 
-/* Desktop bar: the socials are plain icons, so the right side stays light next to the centred menu. */
+/* Desktop bar: the socials are plain icons, so the right side stays light. */
 @media (min-width: 1101px) {
   .header__actions > .header__social {
     width: 34px;
@@ -398,15 +510,15 @@
   }
 }
 
-/* Narrow laptops: no room for the socials beside a centred menu; they stay in the footer. */
-@media (min-width: 1101px) and (max-width: 1299px) {
+/* Narrow laptops: no room for the socials beside the menu; they stay in the footer. */
+@media (min-width: 1101px) and (max-width: 1199px) {
   .header__actions > .header__social {
     display: none;
   }
 }
 
-/* Up to wide screens the button says just «Записаться», so the actions fit their half and the menu stays centred. */
-@media (min-width: 1101px) and (max-width: 1679px) {
+/* Up to wide screens the button says just «Записаться», so the menu and the actions fit on one line. */
+@media (min-width: 1101px) and (max-width: 1279px) {
   .header__actions .header__cta-full {
     display: none;
   }
