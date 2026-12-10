@@ -89,6 +89,20 @@ describe("suggestedPairs", () => {
     ]);
   });
 
+  it("skips a player without a page (a shared guest account) instead of dropping the pair", () => {
+    // 568 is iMafia's "Гость": no page on the site. The month's top two with pages are 5068 and 143.
+    const withGuest = [
+      leagues[0],
+      { id: "106", name: "Month Rating", seasons: [season([rowFor(1, "568"), rowFor(2, "5068"), rowFor(3, "143")], 9)] },
+    ];
+    expect(playerByImafiaId("568")).toBeUndefined();
+    expect(suggestedPairs(withGuest, {})).toEqual([
+      { kind: "annual", a: slug("1243"), b: slug("2768") },
+      { kind: "month", a: slug("5068"), b: slug("143") },
+      { kind: "leaders", a: slug("1243"), b: slug("5068") },
+    ]);
+  });
+
   it("adds the last two different players of the month", () => {
     const winners = { "2026-08": won("143"), "2026-09": won("2768"), "2026-10": won("2768") };
     expect(suggestedPairs(leagues, winners).at(-1)).toEqual({ kind: "winners", a: slug("2768"), b: slug("143") });
