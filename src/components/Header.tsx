@@ -130,7 +130,8 @@ function LangMenu({ className }: { className: string }) {
         className="lang-menu__toggle"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={`${t.langLabel}: ${t.langNames[lang]}`}
+        // The name starts with the visible "RU" / "UA" / "EN" so voice control ("click RU") finds the button.
+        aria-label={`${LANG_LABEL[lang]}, ${t.langLabel}: ${t.langNames[lang]}`}
         onClick={() => setOpen((o) => !o)}
       >
         <GlobeIcon />
