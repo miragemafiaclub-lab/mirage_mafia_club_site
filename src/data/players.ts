@@ -53,6 +53,7 @@ import phoenixPhoto from "../assets/players/phoenix.jpg";
 import prostiiPhoto from "../assets/players/prostii.jpg";
 import prozevalPhoto from "../assets/players/prozeval.jpg";
 import sashkoPhoto from "../assets/players/sashko.jpg";
+import scoobyPhoto from "../assets/players/scooby.jpg";
 import semero4kaPhoto from "../assets/players/semero4ka.jpg";
 import shahmatistPhoto from "../assets/players/shahmatist.jpg";
 import sherPhoto from "../assets/players/sher.jpg";
@@ -994,6 +995,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Nazarii Diduk",
     rank: "C",
     joinedAt: "14.04.2026",
+    photo: scoobyPhoto,
     bio: [
       "Играть я начал в декабре прошлого года. Давно звал попробовать себя в мафии господин Прозевал, так как мы временами вместе смотрели игры господина Семерочки. Также меня заинтересовала интересная игра господина MaYakа, с которым мы тоже хотели попробовать поиграть. Между ними замечалась химия.",
       "После просмотра трансляций меня всё больше начали интересовать механики мафии: что, как, куда и зачем. В итоге мы начали играть практически каждую неделю.",
