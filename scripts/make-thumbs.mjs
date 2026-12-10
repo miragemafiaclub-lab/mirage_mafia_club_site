@@ -24,12 +24,31 @@ export function rosterPhotos(playersTs) {
   return photos;
 }
 
+/** iMafia id → photo file: an entry's own imafiaId (nick differs from iMafia), else its nick looked up in the index. */
+export function rosterPhotoIds(playersTs, index) {
+  const idByNick = new Map([...index.players, ...index.members].map((p) => [nickKey(p.nick), p.id]));
+  const pinned = new Map(
+    [...playersTs.matchAll(/nick: "([^"]+)",[\s\S]*?(?=\n  \{|\n\];)/g)].flatMap((m) => {
+      const id = m[0].match(/imafiaId: "(\d+)"/)?.[1];
+      return id ? [[m[1], id]] : [];
+    }),
+  );
+  const ids = new Map();
+  for (const [nick, file] of rosterPhotos(playersTs)) {
+    const id = pinned.get(nick) ?? idByNick.get(nickKey(nick));
+    if (id) ids.set(id, file);
+  }
+  return ids;
+}
+
+async function rosterPhotoIdsOnDisk() {
+  const index = JSON.parse(await readFile(path("src/data/player-index.json"), "utf8"));
+  return rosterPhotoIds(await readFile(path("src/data/players.ts"), "utf8"), index);
+}
+
 /** iMafia ids of roster players with the club's own photo: their iMafia avatar is never used. */
 export async function ownPhotoIds() {
-  const index = JSON.parse(await readFile(path("src/data/player-index.json"), "utf8"));
-  const idByNick = new Map([...index.players, ...index.members].map((p) => [nickKey(p.nick), p.id]));
-  const photos = rosterPhotos(await readFile(path("src/data/players.ts"), "utf8"));
-  return new Set([...photos.keys()].map((nick) => idByNick.get(nickKey(nick))).filter(Boolean));
+  return new Set((await rosterPhotoIdsOnDisk()).keys());
 }
 
 async function newer(source, target) {
@@ -54,13 +73,10 @@ async function makeThumb(source, id) {
 
 async function main() {
   await mkdir(path("public/thumbs"), { recursive: true });
-  const index = JSON.parse(await readFile(path("src/data/player-index.json"), "utf8"));
-  const idByNick = new Map([...index.players, ...index.members].map((p) => [nickKey(p.nick), p.id]));
   let made = 0;
 
-  for (const [nick, file] of rosterPhotos(await readFile(path("src/data/players.ts"), "utf8"))) {
-    const id = idByNick.get(nickKey(nick));
-    if (id && (await makeThumb(path(`src/assets/players/${file}`), id))) made += 1;
+  for (const [id, file] of await rosterPhotoIdsOnDisk()) {
+    if (await makeThumb(path(`src/assets/players/${file}`), id)) made += 1;
   }
   // The club's own photo wins over an iMafia avatar.
   const own = await ownPhotoIds();

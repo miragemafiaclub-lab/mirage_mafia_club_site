@@ -262,3 +262,26 @@ img.is-broken {
 .rank-title.rank-title--a { --rank-ink: linear-gradient(160deg, #ffd65c 20%, #eea70f 80%); color: #f5c046; }
 .rank-title.rank-title--b { --rank-ink: linear-gradient(160deg, #e3e7eb 15%, #8f99a3 85%); color: #c4ccd4; }
 .rank-title.rank-title--c { --rank-ink: linear-gradient(160deg, #f0a46c 15%, #b05a22 85%); color: #d98a52; }
+
+/* Touch screens: every tap target at least 44px tall. Links grow their hit area with padding that a negative
+   margin takes back, so nothing moves; the find button grows with its field. */
+@media (pointer: coarse) {
+  /* :root outweighs each page's own rule for the same element, which loads after this file. */
+  :root .rating-find__field input {
+    height: 52px;
+  }
+
+  :root a.top-name,
+  :root a.hof__nick,
+  :root .podium-event__title a {
+    /* 15px each side: even a one-line 13px nick reaches 44px. */
+    padding-block: 15px;
+    margin-block: -15px;
+  }
+
+  /* Its own margins (2px above, -6px below, player-card.css) less the 5px of extra padding. */
+  :root a.trophy__name {
+    padding-block: 15px;
+    margin-block: -3px -11px;
+  }
+}

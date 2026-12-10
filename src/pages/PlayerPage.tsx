@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import StoryCardButton from "../components/StoryCardButton";
 import type { ClubPlayer } from "../data/playerDirectory";
 import type { PlayerStats } from "../data/playerStats";
-import { PLACEHOLDER_BIO, playerTitle } from "../data/players";
+import { playerTitle } from "../data/players";
 import { imafiaProfileUrl } from "../data/rating";
 import { useLang, useT } from "../i18n/lang";
 import { pages } from "../i18n/pages";
@@ -27,11 +27,10 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
   const route = useRoute();
   const statsText = useT(profileDict);
   const { data: stats, failed } = usePageData<PlayerStats>(pageDataUrl(route));
-  const isGuest = player.group === "guest";
   const title = playerTitle(player, lang);
   const name = player.name ? displayName(player.name, lang) : "";
-  // Guests never wrote a bio, and the roster placeholder is written as if by a club member.
-  const bio = player.bio?.length ? player.bio : isGuest ? [] : [PLACEHOLDER_BIO[lang]];
+  // Only what the player wrote themselves: no "About" block without it.
+  const bio = player.bio ?? [];
 
   return (
     <article className="player-page">
@@ -99,7 +98,7 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
           {bio.length > 0 && (
             <>
               <h2 className="player-page__about">{t.about}</h2>
-              <div className="player-page__bio" lang={player.bio?.length ? "ru" : lang}>
+              <div className="player-page__bio" lang="ru">
                 {bio.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

@@ -76,7 +76,7 @@ function imafiaIds(): Map<string, string> {
 
 /** A roster player's own photo, or else their iMafia avatar (public/players/<id>.jpg) once the sync has it. */
 function rosterEntry(p: RosterPlayer, group: GroupId, ids: Map<string, string>, avatars: Map<string, string>): Source {
-  const imafiaId = ids.get(nickKey(p.nick));
+  const imafiaId = p.imafiaId ?? ids.get(nickKey(p.nick));
   const avatar = imafiaId ? avatars.get(imafiaId) : undefined;
   return { ...p, group, imafiaId, ...(!p.photo && avatar && { photo: `/${avatar}` }) };
 }

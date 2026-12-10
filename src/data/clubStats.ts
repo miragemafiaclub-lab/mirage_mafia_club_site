@@ -2,6 +2,6 @@
 export const CLUB_STATS = {
   players: "70+",
   tournamentWins: "100+",
-  gamesPerWeek: "4–5×",
+  gamesPerWeek: "3×",
   venue: "Ludna 2",
 };
