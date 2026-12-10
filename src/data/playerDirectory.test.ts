@@ -122,3 +122,11 @@ describe("Zolt", () => {
     expect(matches[0].photo).toContain("zolt");
   });
 });
+
+describe("ё and е", () => {
+  it("read as the same letter, so «Мед» from a source still finds «Мёд»", () => {
+    expect(nickKey("Мед")).toBe(nickKey("Мёд"));
+    expect(nickKey("МЁД")).toBe(nickKey("мед"));
+    expect(findByNick([{ nick: "Мёд" }], "Мед")?.nick).toBe("Мёд");
+  });
+});

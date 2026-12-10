@@ -65,7 +65,7 @@ export function pickSelection(
 const LOOKALIKES: Record<string, string> = { a: "а", b: "в", c: "с", e: "е", h: "н", i: "і", k: "к", m: "м", o: "о", p: "р", t: "т", x: "х", y: "у" };
 
 /** For search only: nickKey, with ё read as е and Latin look-alikes as Cyrillic, so "мед" finds "Мёд". */
-const searchKey = (nick: string) => nickKey(nick).replace(/ё/g, "е").replace(/[abcehikmoptxy]/g, (c) => LOOKALIKES[c]);
+const searchKey = (nick: string) => nickKey(nick).replace(/[abcehikmoptxy]/g, (c) => LOOKALIKES[c]);
 
 /**
  * "Find yourself": the rows whose nick matches the query, best first (the whole nick, then its start, then

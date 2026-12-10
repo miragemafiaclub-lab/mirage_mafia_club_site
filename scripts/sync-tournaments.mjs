@@ -29,7 +29,7 @@ const HORIZON_DAYS = 92;
 const GROUPS = new Set(["ЧК"]);
 const MAX_LIST_PAGES = 10;
 
-const nickKey = (nick) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const nickKey = (nick) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "").replace(/ё/g, "е");
 
 /** ЧК from players.ts with their iMafia ids from the club's member list (player-index.json, kept by sync-rating). */
 async function readRoster() {
