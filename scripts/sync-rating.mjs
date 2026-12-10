@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { assignYears, parseLeagues, parseMembers, parseMvp, parseProfile, parseRatingTable } from "./lib/imafia.mjs";
 import { writePlayerIndex } from "./lib/playerIndex.mjs";
-import { mergeSeason, newWinners } from "./lib/rating.mjs";
+import { mergeSeason, newWinners, recordWinners } from "./lib/rating.mjs";
 
 const SITE = "https://imafia.org";
 const CLUB_ID = "35";
@@ -96,15 +96,20 @@ async function main() {
   // Player of the month: #1 of the Month Rating once the month is over. Recorded once, never changed.
   const winners = await readJson(winnersFile, {});
   const monthLeague = leagues.find((l) => l.name === MONTH_LEAGUE);
-  for (const winner of newWinners(monthLeague?.seasons ?? [], winners, now)) {
+  // A winner whose profile or photo fails is tried again next run; the rating is saved either way.
+  const notRecorded = await recordWinners(newWinners(monthLeague?.seasons ?? [], winners, now), winners, async (winner) => {
     const profile = parseProfile(await (await request(`/u/${winner.id}`)).text());
-    winners[winner.key] = {
+    const record = {
       nick: winner.nick,
       rank: profile.rank,
       photo: profile.photoPath ? await savePhoto(winner.id, profile.photoPath) : null,
       profileUrl: `${SITE}/u/${winner.id}`,
     };
     console.log(`Player of ${winner.key}: ${winner.nick}`);
+    return record;
+  });
+  for (const { key, nick, error } of notRecorded) {
+    console.warn(`::warning::Player of ${key} (${nick}) not recorded, will retry next run: ${error.message}`);
   }
 
   // Only a real change moves updatedAt, so an unchanged day makes no commit.

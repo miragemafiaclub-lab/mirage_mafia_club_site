@@ -45,3 +45,20 @@ export function newWinners(monthSeasons, recorded, now) {
       return first ? [{ key: monthKey(season), id: first[1], nick: season.nicks[first[1]] }] : [];
     });
 }
+
+/**
+ * Records each new winner in `winners` (by month key) with what `load(winner)` returns. A winner whose
+ * profile or photo cannot be read is left out, to be tried again on the next run: one bad avatar must not
+ * stop the whole rating from being saved. Returns the winners that could not be recorded.
+ */
+export async function recordWinners(candidates, winners, load) {
+  const failed = [];
+  for (const winner of candidates) {
+    try {
+      winners[winner.key] = await load(winner);
+    } catch (error) {
+      failed.push({ ...winner, error });
+    }
+  }
+  return failed;
+}

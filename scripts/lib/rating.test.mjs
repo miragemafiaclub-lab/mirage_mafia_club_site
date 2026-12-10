@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeSeason, monthKey, newWinners, ROW_FIELDS } from "./rating.mjs";
+import { mergeSeason, monthKey, newWinners, recordWinners, ROW_FIELDS } from "./rating.mjs";
 
 const row = (place, id, nick, points = 10) =>
   Object.fromEntries([...ROW_FIELDS.map((f) => [f, 0]), ["place", place], ["id", id], ["nick", nick], ["points", points]]);
@@ -45,5 +45,21 @@ describe("newWinners", () => {
 
   it("formats month keys", () => {
     expect(monthKey({ year: 2026, month: 2 })).toBe("2026-03");
+  });
+});
+
+describe("recordWinners", () => {
+  it("keeps going when one winner's profile or photo fails, and leaves that month for the next run", async () => {
+    const winners = { "2026-09": { nick: "Old" } };
+    const candidates = [
+      { key: "2026-10", id: "5068", nick: "Immortal" },
+      { key: "2026-11", id: "63", nick: "Walle" },
+    ];
+    const failed = await recordWinners(candidates, winners, async (winner) => {
+      if (winner.id === "5068") throw new Error("/uploads/users/middle/x.png: HTTP 404");
+      return { nick: winner.nick };
+    });
+    expect(winners).toEqual({ "2026-09": { nick: "Old" }, "2026-11": { nick: "Walle" } });
+    expect(failed.map((w) => w.key)).toEqual(["2026-10"]);
   });
 });
