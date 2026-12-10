@@ -32,6 +32,9 @@ describe("unitFor", () => {
   });
   it("uses the fraction form for numbers shown with decimals, and leaves fixed units alone", () => {
     expect(unitFor(hallOfFame.ru.nominations.years.unit, 12, "ru", true)).toBe("года");
+    // Ukrainian: genitive singular after a fraction («5,3 року»), as in yearsInMafia.
+    expect(unitFor(hallOfFame.uk.nominations.years.unit, 5.3, "uk", true)).toBe("року");
+    expect(unitFor(hallOfFame.en.nominations.years.unit, 5.3, "en", true)).toBe("years");
     expect(unitFor(hallOfFame.ru.nominations.mvp.unit, 5, "ru")).toBe("MVP");
   });
 });
