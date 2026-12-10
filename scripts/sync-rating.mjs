@@ -22,7 +22,12 @@ const pause = () => new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
 
 async function request(path, init = {}) {
   await pause();
-  const response = await fetch(SITE + path, { ...init, headers: { "User-Agent": USER_AGENT, ...init.headers } });
+  // Bounded, like lib/sources.mjs: a stalled connection would otherwise hold each request for undici's 5 minutes.
+  const response = await fetch(SITE + path, {
+    ...init,
+    headers: { "User-Agent": USER_AGENT, ...init.headers },
+    signal: AbortSignal.timeout(30_000),
+  });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response;
 }
