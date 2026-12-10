@@ -19,7 +19,7 @@ import TournamentsPage from "./pages/TournamentsPage";
 import { RouteContext } from "./RouteContext";
 import { rememberScroll, restoreScroll, savedScroll } from "./scrollMemory";
 import { checkRelease } from "./staleTab";
-import { STATIC_PAGES, localize, resolveRoute, type Route } from "./routes";
+import { STATIC_PAGES, localize, resolveRoute, safeDecode, type Route } from "./routes";
 
 /** Home-page sections that moved to pages of their own: old "/#podium" or "/#schedule" links still find them. */
 const MOVED_SECTIONS: Record<string, string> = {
@@ -161,7 +161,7 @@ export default function App() {
     }
     // The language switch opens the same page in the other language: stay where the reader was.
     if (route.lang !== prev.lang && route.path === prev.path) return;
-    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    const target = hash && document.getElementById(safeDecode(hash.slice(1)));
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [route, hash, key, navType]);

@@ -53,6 +53,13 @@ describe("resolveRoute", () => {
   });
 });
 
+describe("resolveRoute with a malformed address", () => {
+  it("shows the not-found page instead of throwing on a broken %-escape", () => {
+    expect(resolveRoute("/players/%E0%A4%A").page).toBe("notFound");
+    expect(resolveRoute("/en/players/100%").page).toBe("notFound");
+  });
+});
+
 describe("prerenderPaths", () => {
   const paths = prerenderPaths();
 
