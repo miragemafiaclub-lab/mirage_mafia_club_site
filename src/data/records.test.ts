@@ -105,6 +105,24 @@ describe("club records", () => {
     });
   });
 
+  it("never gives a record to iMafia's shared guest accounts", () => {
+    // "Гость1" is many visitors on one account: its month adds up their games, so it is nobody's record.
+    const records = byId(
+      clubRecords(
+        leagues(
+          season(7, [row("9", { nick: "Гость1", games: 40, points: 60, wins: 20, extraSum: 12 }), row("1", { games: 20, points: 30, wins: 10, extraSum: 4 })], ["9"]),
+          season(8, [row("9", { nick: "Гость1", games: 3 }), row("1", { games: 10 })], ["9"]),
+        ),
+      ),
+    );
+    expect(records.games.holders.map((h) => h.id)).toEqual(["1"]);
+    expect(records.points.holders.map((h) => h.id)).toEqual(["1"]);
+    expect(records.wins.holders.map((h) => h.id)).toEqual(["1"]);
+    expect(records.extra.holders.map((h) => h.id)).toEqual(["1"]);
+    expect(records.extraPerGame.holders.map((h) => h.id)).toEqual(["1"]);
+    expect(records.mvp).toBeUndefined();
+  });
+
   it("leaves out records nobody holds yet", () => {
     expect(clubRecords(leagues(season(8, [row("1")])))).toEqual([]);
   });
