@@ -16,6 +16,7 @@ import fenkePhoto from "../assets/players/fenke.jpg";
 import filisterPhoto from "../assets/players/filister.jpg";
 import fortunaPhoto from "../assets/players/fortuna.jpg";
 import ftrkPhoto from "../assets/players/ftrk.jpg";
+import gribPhoto from "../assets/players/grib.jpg";
 import helPhoto from "../assets/players/hel.jpg";
 import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
@@ -53,6 +54,7 @@ import sashkoPhoto from "../assets/players/sashko.jpg";
 import semero4kaPhoto from "../assets/players/semero4ka.jpg";
 import shahmatistPhoto from "../assets/players/shahmatist.jpg";
 import sherPhoto from "../assets/players/sher.jpg";
+import simaPhoto from "../assets/players/sima.jpg";
 import siriusPhoto from "../assets/players/sirius.jpg";
 import sladkiyPhoto from "../assets/players/sladkiy.jpg";
 import snafkinPhoto from "../assets/players/snafkin.jpg";
@@ -509,6 +511,7 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Mikita Simaniuk",
     rank: "B",
     joinedAt: "06.02.2024",
+    photo: simaPhoto,
     bio: [
       "Начал играть в мафию в феврале 2023. Где-то в 2015 году смотрел, как популярные стримеры играют в мафию. После этого попался в рекомендациях на ютубе магистрейт 2014 года. Посмотрел пару игр, ничего не понял и забыл. А после переезда в Польшу необходимо было социализироваться как-то, вспомнил про мафию, посмотрел пару игр и пошёл играть в клуб. Играть больше всего люблю на шерифе, нравится исходя из проверок выстраивать какую-то логику и стратегию, команды. Из достижений пока только прохождение в финалы оупенов, но ещё не вечер (если вечер, прочитайте утром).",
       "От себя хочу добавить: заказывайте у меня букеты в Варшаве. Самые красивые и по доступным ценам!",
@@ -608,6 +611,7 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Shautsou Dzmitry",
     rank: "C",
     joinedAt: "29.11.2023",
+    photo: gribPhoto,
     bio: [
       "Начал играть в ноябре 2023.",
       "Люблю играть мирным, так как интересно и не играют в меня так сильно.",
