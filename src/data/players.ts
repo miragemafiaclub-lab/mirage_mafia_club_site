@@ -42,7 +42,6 @@ import mixxxPhoto from "../assets/players/mixxx.jpg";
 import mollyPhoto from "../assets/players/molly.jpg";
 import mrWaggiPhoto from "../assets/players/mr-waggi.jpg";
 import muskPhoto from "../assets/players/musk.jpg";
-import muzikantPhoto from "../assets/players/muzikant.jpg";
 import newkatenokPhoto from "../assets/players/newkatenok.jpg";
 import nieKaPhoto from "../assets/players/nie-ka.jpg";
 import nskPhoto from "../assets/players/nsk.jpg";
@@ -67,6 +66,7 @@ import vegasPhoto from "../assets/players/vegas.jpg";
 import vinniPuhPhoto from "../assets/players/vinni-puh.jpg";
 import wallePhoto from "../assets/players/walle.jpg";
 import zelenskaPhoto from "../assets/players/zelenska.jpg";
+import zoltPhoto from "../assets/players/zolt.jpg";
 
 export type RosterPlayer = {
   nick: string;
@@ -439,13 +439,11 @@ export const CHK_BASE: RosterPlayer[] = [
     ],
   },
   {
-    nick: "Музикант",
+    nick: "Zolt",
     name: "Вячеслав Вячеслав",
     rank: "B",
     joinedAt: "22.09.2025",
-    // "Zolt" on iMafia.
-    imafiaId: "2517",
-    photo: muzikantPhoto,
+    photo: zoltPhoto,
     bio: [
       "Начал играть в мафию с друзьми после застолья, в качестве «пьяного автопати». Любимой карты нет, в разные периоды нравилась и донская и шерифская , в последнее время нравится мирным сидеть и разгадывать головоломку 😁 Играю только офлайн, считаю живое общение главной составляющей игры",
     ],
