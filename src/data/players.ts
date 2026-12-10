@@ -22,6 +22,7 @@ import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
 import irynkaPhoto from "../assets/players/irynka.jpg";
 import joePeckPhoto from "../assets/players/joe-peck.jpg";
+import kachkaPhoto from "../assets/players/kachka.jpg";
 import kamillePhoto from "../assets/players/kamille.jpg";
 import kanenPhoto from "../assets/players/kanen.jpg";
 import komarPhoto from "../assets/players/komar.jpeg";
@@ -55,6 +56,7 @@ import sashkoPhoto from "../assets/players/sashko.jpg";
 import semero4kaPhoto from "../assets/players/semero4ka.jpg";
 import shahmatistPhoto from "../assets/players/shahmatist.jpg";
 import sherPhoto from "../assets/players/sher.jpg";
+import sichenPhoto from "../assets/players/sichen.jpg";
 import simaPhoto from "../assets/players/sima.jpg";
 import siriusPhoto from "../assets/players/sirius.jpg";
 import sladkiyPhoto from "../assets/players/sladkiy.jpg";
@@ -965,6 +967,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Vasyl Novakivskyi",
     rank: "C",
     joinedAt: "22.03.2026",
+    photo: sichenPhoto,
   },
   {
     nick: "Асе",
@@ -978,6 +981,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Ярослав Ходас",
     rank: "C",
     joinedAt: "04.05.2026",
+    photo: kachkaPhoto,
     bio: [
       "Начал играть в апреле 2026 года. Мой друг Изя позвал меня поиграть. Он часто обманывал меня в универе.",
       "На данный момент любимая карта — мирная. Мне нравится анализировать действия шерифов и мафии и узнавать, кто есть кто.",
