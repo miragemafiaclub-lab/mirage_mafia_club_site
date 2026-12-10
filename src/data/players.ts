@@ -1,4 +1,4 @@
-import type { Lang, Translations } from "../i18n/lang";
+import type { Lang } from "../i18n/lang";
 import alcyonePhoto from "../assets/players/alcyone.jpg";
 import aptahPhoto from "../assets/players/aptah.jpg";
 import arcticaPhoto from "../assets/players/arctica.jpg";
@@ -994,10 +994,3 @@ export const KCHK_BASE: RosterPlayer[] = [
     ],
   },
 ];
-
-// Shown when a player has not written a bio yet.
-export const PLACEHOLDER_BIO: Translations<string> = {
-  ru: "Начал играть в мафию в августе 2020 года — с тех пор игра полностью затянула. Играю по 3–5 раз в неделю, участвую в турнирах, постоянно развиваюсь и стараюсь становиться лучше. Мафия для меня — это не просто игра, а люди, эмоции и бесконечное желание расти.",
-  uk: "Почав грати в мафію в серпні 2020 року — відтоді гра повністю затягнула. Граю 3–5 разів на тиждень, беру участь у турнірах, постійно розвиваюся і намагаюся ставати кращим. Мафія для мене — це не просто гра, а люди, емоції та безкінечне бажання рости.",
-  en: "Started playing mafia in August 2020 and got hooked straight away. I play three to five times a week, take part in tournaments and keep working to get better. For me mafia is more than a game: it's the people, the emotions and an endless drive to grow.",
-};

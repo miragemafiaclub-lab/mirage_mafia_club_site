@@ -61,7 +61,7 @@
 /* Touch screens keep a finger-sized target. */
 @media (pointer: coarse) {
   .share-switch button {
-    min-height: 40px;
+    min-height: 44px;
   }
 }
 

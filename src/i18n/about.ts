@@ -41,14 +41,14 @@ export const about: Translations<AboutStrings> = {
     awardRest: " по версии iMafia.",
     residents:
       "В состав резидентов клуба входят одни из сильнейших игроков в мафию, которые занимают призовые места на международных турнирах.",
-    rhythm: "Мы играем 4–5 раз в неделю, постоянно проводим клубные серии и мини-турниры. Развиваемся и растём вместе!",
+    rhythm: "Мы играем 3 раза в неделю, постоянно проводим клубные серии и мини-турниры. Развиваемся и растём вместе!",
     cta: "Стать частью клуба",
     imafiaLink: "Клуб на iMafia",
     imafiaLinkLabel: "Клуб на iMafia (откроется в новой вкладке)",
     schoolLinkLabel: "Mafia School, школа мафии (откроется в новой вкладке)",
     stats: {
       players: { label: "Игроки", sub: "в составе клуба" },
-      perWeek: { label: "В неделю", sub: "игровых вечеров" },
+      perWeek: { label: "В неделю", sub: "игровых вечера" },
       wins: { label: "Победы", sub: "на турнирах" },
       venue: { label: "Своё помещение", sub: "в центре Варшавы" },
       school: { value: "Mafia School", label: "Обучение", sub: "школа мафии" },
@@ -72,14 +72,14 @@ export const about: Translations<AboutStrings> = {
     awardRest: " за версією iMafia.",
     residents:
       "Серед резидентів клубу є одні з найсильніших гравців у мафію, які посідають призові місця на міжнародних турнірах.",
-    rhythm: "Ми граємо 4–5 разів на тиждень, постійно проводимо клубні серії та міні-турніри. Розвиваємося й ростемо разом!",
+    rhythm: "Ми граємо 3 рази на тиждень, постійно проводимо клубні серії та міні-турніри. Розвиваємося й ростемо разом!",
     cta: "Стати частиною клубу",
     imafiaLink: "Клуб на iMafia",
     imafiaLinkLabel: "Клуб на iMafia (відкриється в новій вкладці)",
     schoolLinkLabel: "Mafia School, школа мафії (відкриється в новій вкладці)",
     stats: {
       players: { label: "Гравці", sub: "у складі клубу" },
-      perWeek: { label: "На тиждень", sub: "ігрових вечорів" },
+      perWeek: { label: "На тиждень", sub: "ігрових вечори" },
       wins: { label: "Перемоги", sub: "на турнірах" },
       venue: { label: "Власне приміщення", sub: "у центрі Варшави" },
       school: { value: "Mafia School", label: "Навчання", sub: "школа мафії" },
@@ -103,7 +103,7 @@ export const about: Translations<AboutStrings> = {
     awardRest: " according to iMafia.",
     residents:
       "Our residents include some of the strongest mafia players around, regularly placing at international tournaments.",
-    rhythm: "We play 4–5 times a week and run club series and mini-tournaments all year round. We grow together!",
+    rhythm: "We play three times a week and run club series and mini-tournaments all year round. We grow together!",
     cta: "Join the club",
     imafiaLink: "Club on iMafia",
     imafiaLinkLabel: "Club on iMafia (opens in a new tab)",
