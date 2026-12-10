@@ -58,7 +58,15 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
 
   useLayoutEffect(
     () =>
-      history.listen((next) => {
+      history.listen((update) => {
+        let next = update;
+        // A plain #anchor link (the hero's arrow, the logo on the home page) adds a history entry of the browser's own,
+        // without state: the router would name it "default", like every other such entry, and Back/Forward would open
+        // it at the scroll left on another one. It gets a key of its own, as the landing entry does.
+        if (next.location.key === "default") {
+          keyLandingEntry();
+          next = { ...next, location: history.location };
+        }
         const from = shown.current;
         shown.current = next.location;
         if (opensAnotherPage(from, next.location) && canAnimate()) {
