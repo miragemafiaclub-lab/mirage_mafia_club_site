@@ -28,8 +28,8 @@ export type ClubPlayer = Partial<RosterPlayer> & {
 
 type Source = { nick: string; group: ClubPlayer["group"]; imafiaId?: string } & Partial<RosterPlayer>;
 
-/** Nicks compared loosely: case, spaces, punctuation and emoji do not matter. */
-export const nickKey = (nick: string) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+/** Nicks compared loosely: case, spaces, punctuation, emoji and ё/е do not matter. */
+export const nickKey = (nick: string) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "").replace(/ё/g, "е");
 
 /**
  * The player a typed or picked nick names: the exact nick first, then a loose match (nickKey). Loose keys collide

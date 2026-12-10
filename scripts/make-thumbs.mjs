@@ -11,7 +11,7 @@ const root = new URL("..", import.meta.url);
 const path = (p) => fileURLToPath(new URL(p, root));
 const SIZE = 96;
 
-const nickKey = (nick) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const nickKey = (nick) => nick.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "").replace(/ё/g, "е");
 
 /** nick → photo file, read from the imports and entries of players.ts. */
 export function rosterPhotos(playersTs) {
