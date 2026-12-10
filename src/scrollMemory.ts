@@ -13,6 +13,22 @@ function read(): Record<string, number> {
   }
 }
 
+/**
+ * Gives the history entry the tab landed on a key of its own. The router names an entry without one "default", so
+ * every fresh arrival in the same tab (a new link, a typed address, a search result) would share that name and open
+ * at the scroll and choices left on another page. A reload keeps the entry's state, and so its key. Run before the
+ * router reads the history.
+ */
+export function keyLandingEntry(history: History = window.history) {
+  const state: unknown = history.state;
+  if (state && typeof state === "object" && "key" in state && state.key) return;
+  try {
+    history.replaceState({ ...(state as object | null), key: Math.random().toString(36).slice(2, 10) }, "");
+  } catch {
+    // A browser that refuses replaceState: the entry stays "default".
+  }
+}
+
 export function rememberScroll(entry: string, y: number) {
   try {
     const all = read();

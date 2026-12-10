@@ -91,7 +91,7 @@ function GlobeIcon() {
 
 /**
  * The bar's language picker: one button with the current language, which opens the list of all three.
- * Closes on a pick, on Escape (focus back on the button), and on a click or focus anywhere else.
+ * Closes on a pick or Escape (focus back on the button either way), and on a click or focus anywhere else.
  */
 function LangMenu({ className }: { className: string }) {
   const { lang, setLang } = useLang();
@@ -150,6 +150,8 @@ function LangMenu({ className }: { className: string }) {
               onClick={() => {
                 setLang(code);
                 setOpen(false);
+                // The picked item is hidden with the list: keep keyboard focus in the header, on the menu's button.
+                button.current?.focus();
               }}
             >
               <b>{LANG_LABEL[code]}</b>
