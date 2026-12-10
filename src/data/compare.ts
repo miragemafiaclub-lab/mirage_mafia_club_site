@@ -74,8 +74,12 @@ const idFromProfile = (url: string) => url.match(/\/u\/(\d+)/)?.[1];
  */
 export function suggestedPairs(leagues: League[], winners: Record<string, MonthWinner | undefined>): ComparePair[] {
   const slug = (id: string | undefined) => (id ? playerByImafiaId(id)?.slug : undefined);
+  // Only players with a page: a shared guest account ("Гость") at the top must not cost the whole pair.
   const top = (season: Season | undefined) =>
-    (season?.rows ?? []).filter((row) => row.counted).sort((x, y) => x.place - y.place).map((row) => row.id);
+    (season?.rows ?? [])
+      .filter((row) => row.counted && slug(row.id))
+      .sort((x, y) => x.place - y.place)
+      .map((row) => row.id);
 
   const annual = top(annualLeague(leagues)?.seasons[0]);
   const month = top(leagues.find((l) => l.name === "Month Rating")?.seasons[0]);

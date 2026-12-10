@@ -7,7 +7,8 @@ export const CacheContext = createContext<Map<string, unknown>>(new Map());
 export function usePageData<T>(url: string | null): { data: T | undefined; failed: boolean } {
   const cache = useContext(CacheContext);
   const [, rerender] = useState(0);
-  const [failed, setFailed] = useState(false);
+  // Which address failed: a page that moves on to other data (another player) does not inherit the failure.
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const data = url ? (cache.get(url) as T | undefined) : undefined;
 
   useEffect(() => {
@@ -23,13 +24,13 @@ export function usePageData<T>(url: string | null): { data: T | undefined; faile
         if (!cancelled) rerender((n) => n + 1);
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setFailedUrl(url);
       });
     return () => {
       cancelled = true;
     };
   }, [url, cache]);
 
-  return { data, failed: failed && !data };
+  return { data, failed: failedUrl !== null && failedUrl === url && !data };
 }
 

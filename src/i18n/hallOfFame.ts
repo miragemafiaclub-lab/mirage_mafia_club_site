@@ -6,16 +6,19 @@ import { ruPlural } from "./plural";
 const yearsForm = (n: string, fraction: string, forms: [string, string, string]) =>
   /[.,]/.test(n) ? fraction : ruPlural(Number(n), forms);
 
-/** A unit after the number: fixed ("MVP", "%") or forms for 1 / 2–4 / 5+ (EN: 1 / other / other). */
-type Unit = string | [string, string, string];
+/**
+ * A unit after the number: fixed ("MVP", "%") or forms for 1 / 2–4 / 5+ (EN: 1 / other / other), plus the form after
+ * a fraction when it is not the 2–4 one (Ukrainian: «5,3 року», not «роки»).
+ */
+type Unit = string | [string, string, string] | [string, string, string, string];
 type Nomination = { name: string; about: string; unit: Unit };
 
 /** The unit agreeing with the number: "1 победа", "21 победа", "5 побед"; after a fraction "5,3 года" / "5.3 years". */
 export function unitFor(unit: Unit, n: number, lang: Lang, decimals = false): string {
   if (typeof unit === "string") return unit;
-  if (decimals || !Number.isInteger(n)) return unit[1];
+  if (decimals || !Number.isInteger(n)) return unit[3] ?? unit[1];
   if (lang === "en") return n === 1 ? unit[0] : unit[1];
-  return ruPlural(n, unit);
+  return ruPlural(n, [unit[0], unit[1], unit[2]]);
 }
 
 export const hallOfFame: Translations<{
@@ -137,7 +140,7 @@ export const hallOfFame: Translations<{
       wrSheriff: { name: "Вінрейт за шерифа", about: "Відсоток перемог за шерифа, від 300 ігор", unit: "%" },
       elo: { name: "ELO зараз", about: "Найвищий рейтинг просто зараз", unit: "ELO" },
       maxElo: { name: "Пік ELO", about: "Найвищий рейтинг за весь час", unit: "ELO" },
-      years: { name: "Стаж", about: "Найдовше грають у спортивну мафію", unit: ["рік", "роки", "років"] },
+      years: { name: "Стаж", about: "Найдовше грають у спортивну мафію", unit: ["рік", "роки", "років", "року"] },
       cities: { name: "Мандрівник", about: "Грали в найбільшій кількості міст", unit: ["місто", "міста", "міст"] },
     },
   },

@@ -51,6 +51,15 @@ export function switchLang(pathname: string, lang: Lang): string {
   return localize(splitLang(pathname).path, lang);
 }
 
+/** decodeURIComponent that never throws: a malformed escape ("%E0", "100%") stays as typed. */
+export function safeDecode(text: string): string {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
+
 export function resolveRoute(pathname: string): Route {
   const { lang, path } = splitLang(pathname);
   if (path === "/") return { page: "home", lang, path: "/" };
@@ -58,7 +67,7 @@ export function resolveRoute(pathname: string): Route {
     if (path === pagePath) return { page, lang, path };
   }
   const slug = path.match(/^\/players\/([^/]+)$/)?.[1];
-  const player = slug ? findPlayer(decodeURIComponent(slug)) : undefined;
+  const player = slug ? findPlayer(safeDecode(slug)) : undefined;
   if (player) return { page: "player", lang, path, player };
   return { page: "notFound", lang, path };
 }

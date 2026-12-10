@@ -22,7 +22,9 @@ const pause = () => new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
 
 async function request(path) {
   await pause();
-  const response = await fetch(SITE + path, { headers: { "User-Agent": USER_AGENT } });
+  // Bounded, like lib/sources.mjs: a stalled connection would otherwise hold each request for undici's 5 minutes
+  // (profile pages are ~1.4 MB, so a little more time than the rating requests).
+  const response = await fetch(SITE + path, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(60_000) });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response;
 }

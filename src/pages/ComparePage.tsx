@@ -38,6 +38,8 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
       setText(player?.nick ?? "");
       setError(false);
     }
+    // Only this one change was the field's own: a later change from outside to the same player must fill the field.
+    setPickedHere(undefined);
   }
 
   const submit = (value: string) => {
@@ -65,6 +67,10 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
           if (findComparable(e.target.value)) submit(e.target.value);
         }}
         onBlur={(e) => submit(e.target.value)}
+        // The form has two fields and no submit button, so Enter would do nothing: it picks (or says "not found").
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) submit(e.currentTarget.value);
+        }}
       />
       {error && (
         <p className="compare__error" id={`${id}-error`} role="alert">

@@ -1,18 +1,21 @@
 // @vitest-environment jsdom
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter, useLocation } from "react-router";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ComparePage from "./ComparePage";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let search = "";
+let go: (to: string) => void = () => {};
 function Location() {
   const location = useLocation();
+  const navigate = useNavigate();
   useEffect(() => {
     search = location.search;
-  }, [location]);
+    go = (to) => void navigate(to);
+  }, [location, navigate]);
   return null;
 }
 
@@ -86,5 +89,28 @@ describe("ComparePage pickers", () => {
   it("puts a player set from the address into the field", () => {
     mount("/compare?a=jane");
     expect(field(0).value).toBe("Jane");
+  });
+
+  it("fills the field when the address later brings back the player once picked in it", () => {
+    mount("/compare");
+    type(field(0), "Jane");
+    expect(new URLSearchParams(search).get("a")).toBe("jane");
+    // A ready-made pair (a link) puts another player there, then one with the first player again.
+    act(() => go("/compare?a=grib-958&b=calypso-1474"));
+    expect(field(0).value).not.toBe("Jane");
+    act(() => go("/compare?a=jane&b=calypso-1474"));
+    expect(field(0).value).toBe("Jane");
+  });
+
+  it("says a nick is unknown on Enter, without waiting for the field to lose focus", () => {
+    mount("/compare");
+    const input = field(1);
+    type(input, "Nobody-at-all-xyz");
+    expect(container.querySelector(".compare__error")).toBeNull();
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    expect(container.querySelector(".compare__error")).not.toBeNull();
+    expect(input.getAttribute("aria-invalid")).toBe("true");
   });
 });
