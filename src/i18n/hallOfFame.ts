@@ -18,7 +18,7 @@ export function unitFor(unit: Unit, n: number, lang: Lang, decimals = false): st
   if (typeof unit === "string") return unit;
   if (decimals || !Number.isInteger(n)) return unit[3] ?? unit[1];
   if (lang === "en") return n === 1 ? unit[0] : unit[1];
-  return ruPlural(n, unit);
+  return ruPlural(n, [unit[0], unit[1], unit[2]]);
 }
 
 export const hallOfFame: Translations<{
