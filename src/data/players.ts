@@ -22,6 +22,7 @@ import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
 import irynkaPhoto from "../assets/players/irynka.jpg";
 import joePeckPhoto from "../assets/players/joe-peck.jpg";
+import kachkaPhoto from "../assets/players/kachka.jpg";
 import kamillePhoto from "../assets/players/kamille.jpg";
 import kanenPhoto from "../assets/players/kanen.jpg";
 import komarPhoto from "../assets/players/komar.jpeg";
@@ -45,15 +46,18 @@ import mrWaggiPhoto from "../assets/players/mr-waggi.jpg";
 import muskPhoto from "../assets/players/musk.jpg";
 import newkatenokPhoto from "../assets/players/newkatenok.jpg";
 import nieKaPhoto from "../assets/players/nie-ka.jpg";
+import no1Photo from "../assets/players/no1.jpg";
 import nskPhoto from "../assets/players/nsk.jpg";
 import pevitsaPhoto from "../assets/players/pevitsa.jpg";
 import phoenixPhoto from "../assets/players/phoenix.jpg";
 import prostiiPhoto from "../assets/players/prostii.jpg";
 import prozevalPhoto from "../assets/players/prozeval.jpg";
 import sashkoPhoto from "../assets/players/sashko.jpg";
+import scoobyPhoto from "../assets/players/scooby.jpg";
 import semero4kaPhoto from "../assets/players/semero4ka.jpg";
 import shahmatistPhoto from "../assets/players/shahmatist.jpg";
 import sherPhoto from "../assets/players/sher.jpg";
+import sichenPhoto from "../assets/players/sichen.jpg";
 import simaPhoto from "../assets/players/sima.jpg";
 import siriusPhoto from "../assets/players/sirius.jpg";
 import sladkiyPhoto from "../assets/players/sladkiy.jpg";
@@ -769,6 +773,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Mykola Lavrenko",
     rank: "B",
     joinedAt: "10.06.2025",
+    photo: no1Photo,
     bio: [
       "Коли почав грати, точно не пам'ятаю рік, може, 2018. Знайомий запропонував зіграти в класичну мафію в польсько-українському клубі у Кракові. Потім якось до нас заглянули гравці з місцевого клубу «Вісла» і запросили прийти пограти у них.",
       "Улюблена карта — Мирний житель. Цікавіше розгадувати загадку, особливо без допоміжних інструментів.",
@@ -963,6 +968,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Vasyl Novakivskyi",
     rank: "C",
     joinedAt: "22.03.2026",
+    photo: sichenPhoto,
   },
   {
     nick: "Асе",
@@ -976,6 +982,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Ярослав Ходас",
     rank: "C",
     joinedAt: "04.05.2026",
+    photo: kachkaPhoto,
     bio: [
       "Начал играть в апреле 2026 года. Мой друг Изя позвал меня поиграть. Он часто обманывал меня в универе.",
       "На данный момент любимая карта — мирная. Мне нравится анализировать действия шерифов и мафии и узнавать, кто есть кто.",
@@ -988,6 +995,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Nazarii Diduk",
     rank: "C",
     joinedAt: "14.04.2026",
+    photo: scoobyPhoto,
     bio: [
       "Играть я начал в декабре прошлого года. Давно звал попробовать себя в мафии господин Прозевал, так как мы временами вместе смотрели игры господина Семерочки. Также меня заинтересовала интересная игра господина MaYakа, с которым мы тоже хотели попробовать поиграть. Между ними замечалась химия.",
       "После просмотра трансляций меня всё больше начали интересовать механики мафии: что, как, куда и зачем. В итоге мы начали играть практически каждую неделю.",
