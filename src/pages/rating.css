@@ -694,7 +694,9 @@ a.top-name:hover {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  overflow-wrap: normal;
+  /* Words break only where they can; a single word wider than the column (БЕСКОНЕЧНОСТЬ at 320px) breaks
+     inside instead of losing its last letters to overflow: hidden. */
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
