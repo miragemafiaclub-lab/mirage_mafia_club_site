@@ -16,6 +16,7 @@ import fenkePhoto from "../assets/players/fenke.jpg";
 import filisterPhoto from "../assets/players/filister.jpg";
 import fortunaPhoto from "../assets/players/fortuna.jpg";
 import ftrkPhoto from "../assets/players/ftrk.jpg";
+import gribPhoto from "../assets/players/grib.jpg";
 import helPhoto from "../assets/players/hel.jpg";
 import hudozhnikBatumiPhoto from "../assets/players/hudozhnik-batumi.jpg";
 import immortalPhoto from "../assets/players/immortal.jpg";
@@ -610,6 +611,7 @@ export const CHK_BASE: RosterPlayer[] = [
     name: "Shautsou Dzmitry",
     rank: "C",
     joinedAt: "29.11.2023",
+    photo: gribPhoto,
     bio: [
       "Начал играть в ноябре 2023.",
       "Люблю играть мирным, так как интересно и не играют в меня так сильно.",
