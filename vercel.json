@@ -4,14 +4,14 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/players/zolt",
-      "destination": "/players/muzikant",
-      "permanent": true
+      "source": "/players/muzikant",
+      "destination": "/players/zolt",
+      "permanent": false
     },
     {
-      "source": "/:lang(ua|en)/players/zolt",
-      "destination": "/:lang/players/muzikant",
-      "permanent": true
+      "source": "/:lang(ua|en)/players/muzikant",
+      "destination": "/:lang/players/zolt",
+      "permanent": false
     }
   ]
 }
