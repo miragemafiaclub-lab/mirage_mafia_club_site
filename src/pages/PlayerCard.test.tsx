@@ -27,7 +27,14 @@ describe("PlayerCard", () => {
   });
 
   it("credits iMafia under its numbers", () => {
-    const html = renderToStaticMarkup(<PlayerCard player={player} profile={profile({ rank: "B" })} />);
+    const html = renderToStaticMarkup(<PlayerCard player={player} profile={profile({ rank: "B", winRate: 52.4 })} />);
     expect(html).toContain("pcard__source");
+  });
+
+  it("gives the photo the whole width when iMafia has a rank but no win rate (the rank is not on the card)", () => {
+    const html = renderToStaticMarkup(<PlayerCard player={player} profile={profile({ rank: "C" })} />);
+    expect(html).toContain("pcard__top is-plain");
+    expect(html).not.toContain("pcard__overall");
+    expect(html).not.toContain("pcard__source");
   });
 });

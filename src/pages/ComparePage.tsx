@@ -28,9 +28,22 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
   const id = useId();
   const [text, setText] = useState(player?.nick ?? "");
   const [error, setError] = useState(false);
+  // The player the field's text stands for. A player set from outside (the address, a ready-made pair) puts their
+  // nick in the field; one picked here while typing ("J" on the way to "Jane") leaves the field and its focus alone.
+  const [shown, setShown] = useState(player?.slug);
+  const [pickedHere, setPickedHere] = useState<string>();
+  if (player?.slug !== shown) {
+    setShown(player?.slug);
+    if (player?.slug !== pickedHere) {
+      setText(player?.nick ?? "");
+      setError(false);
+    }
+  }
 
   const submit = (value: string) => {
-    const found = findComparable(value);
+    // Two players can share a nick ("Calypso"): the field still showing the picked one's nick keeps that player.
+    const found = player && value === player.nick ? player : findComparable(value);
+    if (found) setPickedHere(found.slug);
     setError(!found && value.trim() !== "");
     if (found) onPick(found);
   };
@@ -222,9 +235,8 @@ export default function ComparePage() {
                 <option key={p.slug} value={p.nick} />
               ))}
             </datalist>
-            {/* key: a new player from the address resets the field's text. */}
-            <Picker key={`a-${pa?.slug}`} n={1} player={pa} onPick={pick("a")} listId={listId} />
-            <Picker key={`b-${pb?.slug}`} n={2} player={pb} onPick={pick("b")} listId={listId} />
+            <Picker n={1} player={pa} onPick={pick("a")} listId={listId} />
+            <Picker n={2} player={pb} onPick={pick("b")} listId={listId} />
           </form>
 
           {!ready && <Suggestions pairs={pairs} />}
