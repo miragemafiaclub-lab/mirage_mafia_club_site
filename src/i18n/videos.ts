@@ -4,8 +4,12 @@ const RU_MONTHS = ["января", "февраля", "марта", "апреля
 const UK_MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** Day and month in Warsaw time, so the prerender and every visitor agree. */
+/**
+ * Day and month in Warsaw time, so the prerender and every visitor agree. Null for a missing or broken date:
+ * Intl throws on an invalid Date, which would take the whole page down.
+ */
 function warsawParts(iso: string) {
+  if (Number.isNaN(Date.parse(iso))) return null;
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Warsaw",
     day: "numeric",
@@ -46,10 +50,12 @@ export const videos: Translations<{
     liveWatch: "Смотреть трансляцию",
     upcoming: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "Трансляция";
       return `Трансляция ${d.day} ${RU_MONTHS[d.month]} в ${d.time}`;
     },
     date: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "";
       return `${d.day} ${RU_MONTHS[d.month]} ${d.year}`;
     },
     watchHint: " — смотреть на YouTube (откроется в новой вкладке)",
@@ -66,10 +72,12 @@ export const videos: Translations<{
     liveWatch: "Дивитися трансляцію",
     upcoming: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "Трансляція";
       return `Трансляція ${d.day} ${UK_MONTHS[d.month]} о ${d.time}`;
     },
     date: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "";
       return `${d.day} ${UK_MONTHS[d.month]} ${d.year}`;
     },
     watchHint: " — дивитися на YouTube (відкриється в новій вкладці)",
@@ -86,10 +94,12 @@ export const videos: Translations<{
     liveWatch: "Watch the stream",
     upcoming: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "Upcoming stream";
       return `Stream on ${EN_MONTHS[d.month]} ${d.day} at ${d.time}`;
     },
     date: (iso) => {
       const d = warsawParts(iso);
+      if (!d) return "";
       return `${EN_MONTHS[d.month]} ${d.day}, ${d.year}`;
     },
     watchHint: " — watch on YouTube (opens in a new tab)",
