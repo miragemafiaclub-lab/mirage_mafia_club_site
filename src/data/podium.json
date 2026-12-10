@@ -1,7 +1,7 @@
 {
   "period": {
-    "start": "2026-11-25",
-    "end": "2026-12-08"
+    "start": "2026-11-26",
+    "end": "2026-12-09"
   },
   "tournaments": [
     {
@@ -292,53 +292,6 @@
           "place": 10,
           "team": null,
           "profileUrl": "https://imafia.org/u/2907",
-          "awards": []
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "The Draft Online USA",
-      "url": "https://imafia.org/tournament/1779",
-      "start": "2026-11-24",
-      "end": "2026-11-25",
-      "location": "Online",
-      "format": "team",
-      "players": 20,
-      "results": [
-        {
-          "nick": "Мэр города",
-          "group": "КЧК",
-          "place": 3,
-          "team": {
-            "name": "Слабоумие и отвага",
-            "place": 1
-          },
-          "profileUrl": "https://imafia.org/u/3702",
-          "awards": [
-            "mafia"
-          ]
-        },
-        {
-          "nick": "sladkiy",
-          "group": "ЧК",
-          "place": 5,
-          "team": {
-            "name": "Горбатая гора",
-            "place": 5
-          },
-          "profileUrl": "https://imafia.org/u/3251",
-          "awards": []
-        },
-        {
-          "nick": "filister",
-          "group": "ЧК",
-          "place": 7,
-          "team": {
-            "name": "Кэрю Назара",
-            "place": 6
-          },
-          "profileUrl": "https://imafia.org/u/2330",
           "awards": []
         }
       ]

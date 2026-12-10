@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "tournaments": [
     {
       "id": "imafia-1777",
@@ -15,6 +15,11 @@
         {
           "nick": "Космічна",
           "imafiaId": "1233",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Марта",
+          "imafiaId": "1269",
           "status": "confirmed"
         }
       ]
