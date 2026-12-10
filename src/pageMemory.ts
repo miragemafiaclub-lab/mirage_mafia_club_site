@@ -33,21 +33,39 @@ function write(entry: string, name: string, value: unknown) {
   }
 }
 
+/** The entry the language switch came from (LangProvider puts it in the history state): the same page, as it was. */
+function carriedFrom(state: unknown): string | undefined {
+  const pageOf = state && typeof state === "object" && "pageOf" in state ? state.pageOf : undefined;
+  return typeof pageOf === "string" ? pageOf : undefined;
+}
+
+/**
+ * What the reader chose on this history entry. An entry opened by the language switch starts with the choices of the
+ * entry it came from, copied as its own (so its later changes and Back/Forward keep all of them).
+ */
+export function savedEntry(entry: string, pageOf?: string): Record<string, unknown> | undefined {
+  const all = read();
+  if (all[entry] || !pageOf || !all[pageOf]) return all[entry];
+  for (const [name, value] of Object.entries(all[pageOf])) write(entry, name, value);
+  return all[pageOf];
+}
+
 /**
  * useState that comes back on Back/Forward. The first render is always `initial` (the prerendered HTML and hydration
  * match); the saved choice is put back before the page is painted. Only the reader's own changes are saved.
  */
 export function useRemembered<T>(name: string, initial: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
-  const { key } = useLocation();
+  const { key, state } = useLocation();
+  const pageOf = carriedFrom(state);
   const [value, setValue] = useState(initial);
   const start = useRef(value);
   const changed = useRef(false);
 
   useLayoutEffect(() => {
     changed.current = false;
-    const saved = read()[key];
+    const saved = savedEntry(key, pageOf);
     setValue(saved && name in saved ? (saved[name] as T) : start.current);
-  }, [key, name]);
+  }, [key, name, pageOf]);
 
   useEffect(() => {
     if (changed.current) write(key, name, value);

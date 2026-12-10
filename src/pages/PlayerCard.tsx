@@ -48,7 +48,8 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
   // iMafia's win rate; when its profile has none, the whole-career one, so the page always shows a win rate.
   // Not while the stats load (undefined): the number would jump from one source to the other.
   const winRate = profile === undefined ? null : (profile?.winRate ?? careerStats(player)?.winrate ?? null);
-  const hasOverall = winRate != null || !!profile?.rank;
+  // The win rate is the only number up there (the iMafia rank is not on the card): without it the photo takes the width.
+  const hasOverall = winRate != null;
   const group = player.group === "guest" ? page.guest : groups[player.group].shortTitle;
 
   // Arriving from a rating row (…/players/<slug>#roles): the stats may come after the page, so the browser's own jump misses.

@@ -342,3 +342,26 @@
     display: none;
   }
 }
+
+/* Reduced motion: the turn keeps its pace (see above), but the card does not spin in 3D.
+   The old nomination lies on top and fades away over the new one, which stands still. */
+@media (prefers-reduced-motion: reduce) {
+  .league__slide.is-out {
+    z-index: 2;
+    animation-name: league-fade-out;
+  }
+
+  .league__slide.is-in {
+    animation-name: none;
+  }
+}
+
+@keyframes league-fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

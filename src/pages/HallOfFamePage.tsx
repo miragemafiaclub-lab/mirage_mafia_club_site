@@ -35,7 +35,8 @@ export default function HallOfFamePage() {
   const [share, setShare] = useRemembered("hof-share", false);
   const [open, setOpen] = useRemembered("hof-open", false);
 
-  const nomination = NOMINATIONS.find((n) => n.id === nominationId)!;
+  // A remembered id from an older release may be gone: then the first nomination.
+  const nomination = NOMINATIONS.find((n) => n.id === nominationId) ?? NOMINATIONS[0];
   const inGroup = NOMINATIONS.filter((n) => n.group === nomination.group);
   const index = inGroup.indexOf(nomination);
   const perTournament = share && nomination.group === "tournaments";

@@ -462,8 +462,11 @@ a.hof__nick {
 }
 
 /* The rest of the ranking. */
+/* minmax(0, 1fr), not the implicit auto column: an auto column grows to a row's min-content, and on a 320 px
+   phone in English that pushed every row 20 px past the screen's edge. */
 .hof__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -718,9 +721,18 @@ a.hof__nick {
     order: 5;
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
     width: 100%;
     padding-left: 40px;
+  }
+
+  /* On a 320 px phone the name column is narrower than "◆ LEGENDARY": the gem may sit over the word
+     instead of the word running into the number beside it. Likewise "10 of 149 · 7%" drops under the chip. */
+  .hof__row .hof__rank {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
   }
 }
 

@@ -1,0 +1,90 @@
+// @vitest-environment jsdom
+import { act, useEffect } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter, useLocation } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import ComparePage from "./ComparePage";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+let search = "";
+function Location() {
+  const location = useLocation();
+  useEffect(() => {
+    search = location.search;
+  }, [location]);
+  return null;
+}
+
+let container: HTMLDivElement;
+let root: Root;
+
+function mount(url: string) {
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() =>
+    root.render(
+      <MemoryRouter initialEntries={[url]}>
+        <ComparePage />
+        <Location />
+      </MemoryRouter>,
+    ),
+  );
+}
+
+const field = (n: number) => container.querySelectorAll<HTMLInputElement>(".compare__picker input")[n];
+
+/** Types like a person: one input event per letter, as React listens for. */
+function type(input: HTMLInputElement, text: string) {
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+  for (let i = 1; i <= text.length; i++) {
+    act(() => {
+      setValue.call(input, text.slice(0, i));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+}
+
+beforeEach(() => {
+  // The players' stats never arrive: the pickers are what is tested.
+  vi.stubGlobal("fetch", () => new Promise(() => {}));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+describe("ComparePage pickers", () => {
+  it("keeps typing in the field when a shorter nick matches on the way ('J' before 'Jane')", () => {
+    mount("/compare");
+    const input = field(0);
+    input.focus();
+    type(input, "Jane");
+    expect(field(0)).toBe(input);
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe("Jane");
+    expect(new URLSearchParams(search).get("a")).toBe("jane");
+  });
+
+  it("keeps a player whose nick another player shares when the field is left untouched", () => {
+    mount("/compare?a=calypso-1474&b=grib-958");
+    expect(field(0).value).toBe("Calypso");
+    act(() => {
+      field(0).focus();
+      field(0).blur();
+      field(1).focus();
+      field(1).blur();
+    });
+    const params = new URLSearchParams(search);
+    expect(params.get("a")).toBe("calypso-1474");
+    expect(params.get("b")).toBe("grib-958");
+  });
+
+  it("puts a player set from the address into the field", () => {
+    mount("/compare?a=jane");
+    expect(field(0).value).toBe("Jane");
+  });
+});

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Router, UNSAFE_createBrowserHistory as createBrowserHistory, type Location, type NavigationType } from "react-router";
 import { splitLang } from "./routes";
+import { keyLandingEntry } from "./scrollMemory";
 
 type HistoryState = { action: NavigationType; location: Location };
 
@@ -48,7 +49,10 @@ function canAnimate() {
  * motion, pages simply change. The first render is the same as BrowserRouter's, so hydration is untouched.
  */
 export default function TransitionRouter({ children }: { children: ReactNode }) {
-  const [history] = useState(() => createBrowserHistory({ v5Compat: true }));
+  const [history] = useState(() => {
+    keyLandingEntry();
+    return createBrowserHistory({ v5Compat: true });
+  });
   const [state, setState] = useState<HistoryState>({ action: history.action, location: history.location });
   const shown = useRef(state.location);
 

@@ -617,8 +617,11 @@
     gap: var(--space-3);
   }
 
+  /* Three 44 px icons and three 44 px language buttons need 304 px: on a 320 px phone the languages move
+     to their own line instead of sticking out past the screen's edge. */
   .header__menu-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
