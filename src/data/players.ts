@@ -45,6 +45,7 @@ import mrWaggiPhoto from "../assets/players/mr-waggi.jpg";
 import muskPhoto from "../assets/players/musk.jpg";
 import newkatenokPhoto from "../assets/players/newkatenok.jpg";
 import nieKaPhoto from "../assets/players/nie-ka.jpg";
+import no1Photo from "../assets/players/no1.jpg";
 import nskPhoto from "../assets/players/nsk.jpg";
 import pevitsaPhoto from "../assets/players/pevitsa.jpg";
 import phoenixPhoto from "../assets/players/phoenix.jpg";
@@ -769,6 +770,7 @@ export const KCHK_BASE: RosterPlayer[] = [
     name: "Mykola Lavrenko",
     rank: "B",
     joinedAt: "10.06.2025",
+    photo: no1Photo,
     bio: [
       "Коли почав грати, точно не пам'ятаю рік, може, 2018. Знайомий запропонував зіграти в класичну мафію в польсько-українському клубі у Кракові. Потім якось до нас заглянули гравці з місцевого клубу «Вісла» і запросили прийти пограти у них.",
       "Улюблена карта — Мирний житель. Цікавіше розгадувати загадку, особливо без допоміжних інструментів.",
