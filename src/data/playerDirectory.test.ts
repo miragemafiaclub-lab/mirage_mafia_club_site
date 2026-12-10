@@ -114,3 +114,11 @@ describe("findByNick", () => {
     for (const player of linked) if (!shared(player.nick)) expect(findByNick(linked, player.nick)).toBe(player);
   });
 });
+
+describe("a roster nick other than the iMafia one", () => {
+  it("keeps the player's iMafia id, page and photo, and lists them once", () => {
+    const matches = CLUB_PLAYERS.filter((p) => p.imafiaId === "2517");
+    expect(matches.map((p) => [p.nick, p.slug, p.group])).toEqual([["Музикант", "muzikant", "chk"]]);
+    expect(matches[0].photo).toContain("muzikant");
+  });
+});

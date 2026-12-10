@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/players/zolt",
+      "destination": "/players/muzikant",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ua|en)/players/zolt",
+      "destination": "/:lang/players/muzikant",
+      "permanent": true
+    }
+  ]
 }
