@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import championCup from "../assets/awards/imafia-champion.webp";
 import NoPhoto from "../components/NoPhoto";
 import type { ClubPlayer } from "../data/playerDirectory";
@@ -10,6 +10,7 @@ import { pages } from "../i18n/pages";
 import { profile as dict } from "../i18n/profile";
 import { players as playersDict } from "../i18n/players";
 import { textLang } from "../i18n/translit";
+import { nickSize } from "./nickSize";
 import { photoProps } from "../data/playerPhoto";
 import { careerStats } from "../data/hallOfFame";
 
@@ -34,6 +35,7 @@ const CHAMPION_NOTES: Record<string, Record<number, string>> = {
  * the four roles as attributes and the iMafia awards. Without a profile (or before the stats arrive)
  * it is the photo, the nick and the club group.
  */
+
 export default function PlayerCard({ player, profile }: { player: ClubPlayer; profile: ProfileRecord | null | undefined }) {
   const t = useT(dict);
   const page = useT(pages).player;
@@ -95,7 +97,7 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
         )}
       </div>
 
-      <p className="pcard__nick" lang={textLang(player.nick)}>
+      <p className="pcard__nick" lang={textLang(player.nick)} style={{ "--nick-size": nickSize(player.nick) } as CSSProperties}>
         {player.nick}
       </p>
       <p className="pcard__group">{group} · Mirage Mafia Club</p>

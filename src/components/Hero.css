@@ -190,15 +190,40 @@
 }
 
 @media (max-width: 560px) {
-  /* Phone: photo on top, text anchored to the bottom — no empty band under the buttons. */
+  /*
+   * Phone: the photo is a band of its own on top and the text sits under it, so the title never covers the players'
+   * faces, whatever the screen height or text size. The band fades into the dark at the bottom.
+   */
   .hero {
-    min-height: 88svh;
-    align-items: flex-end;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
     padding: 0 20px 48px;
+    background: var(--ink-1);
+  }
+
+  .hero__bg,
+  .hero__overlay {
+    inset: 0 0 auto;
+    height: calc(var(--header-h) + 38svh);
+  }
+
+  .hero__bg {
+    object-position: 50% 42%;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.55) 0%,
+      rgba(10, 10, 10, 0) 22%,
+      rgba(10, 10, 10, 0) 62%,
+      rgba(10, 10, 10, 1) 100%
+    );
   }
 
   .hero__content {
-    padding-top: 110px;
+    padding-top: calc(var(--header-h) + 38svh - 36px);
   }
 
   .hero__scroll {
