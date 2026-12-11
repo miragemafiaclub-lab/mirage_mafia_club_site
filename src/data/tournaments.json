@@ -1,62 +1,6 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "tournaments": [
-    {
-      "id": "imafia-1777",
-      "source": "iMafia",
-      "title": "Last Chance Online 2026",
-      "url": "https://imafia.org/tournament/1777",
-      "start": "2026-12-08",
-      "end": "2026-12-10",
-      "city": "",
-      "country": null,
-      "kind": "online",
-      "players": [
-        {
-          "nick": "Космічна",
-          "imafiaId": "1233",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Марта",
-          "imafiaId": "1269",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "imafia-2011",
-      "source": "iMafia",
-      "title": "Капитанский стол - Newkatenok. Series 1 (4s)",
-      "url": "https://imafia.org/tournament/2011",
-      "start": "2026-12-10",
-      "end": "2026-12-10",
-      "city": "Mirage Mafia Club",
-      "country": "Poland",
-      "kind": "europe",
-      "players": [
-        {
-          "nick": "Arctica",
-          "imafiaId": "115",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Lюц",
-          "imafiaId": "2991",
-          "status": "confirmed"
-        },
-        {
-          "nick": "newkatenok",
-          "imafiaId": "179",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Sima",
-          "imafiaId": "1243",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "imafia-2036",
       "source": "iMafia",
@@ -167,11 +111,6 @@
         {
           "nick": "Космічна",
           "imafiaId": "1233",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Кукла",
-          "imafiaId": "1407",
           "status": "confirmed"
         },
         {

@@ -1,9 +1,96 @@
 {
   "period": {
-    "start": "2026-11-26",
-    "end": "2026-12-09"
+    "start": "2026-11-27",
+    "end": "2026-12-10"
   },
   "tournaments": [
+    {
+      "source": "iMafia",
+      "title": "Last Chance Online 2026",
+      "url": "https://imafia.org/tournament/1777",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "location": "Online",
+      "format": "single",
+      "players": 39,
+      "results": [
+        {
+          "nick": "Космічна",
+          "group": "ЧК",
+          "place": 7,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1233",
+          "awards": []
+        },
+        {
+          "nick": "Мэр города",
+          "group": "КЧК",
+          "place": 16,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/3702",
+          "awards": []
+        }
+      ]
+    },
+    {
+      "source": "iMafia",
+      "title": "Капитанский стол - Newkatenok. Series 1 (4s)",
+      "url": "https://imafia.org/tournament/2011",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "location": "Mirage Mafia Club, Ludna 2",
+      "format": "series",
+      "players": 10,
+      "results": [
+        {
+          "nick": "blink",
+          "group": "КЧК",
+          "place": 1,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/728",
+          "awards": [
+            "mvp",
+            "citizen"
+          ]
+        },
+        {
+          "nick": "newkatenok",
+          "group": "ЧК",
+          "place": 2,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/179",
+          "awards": [
+            "don"
+          ]
+        },
+        {
+          "nick": "Sima",
+          "group": "ЧК",
+          "place": 4,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/1243",
+          "awards": [
+            "sheriff"
+          ]
+        },
+        {
+          "nick": "Lюц",
+          "group": "ЧК",
+          "place": 8,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/2991",
+          "awards": []
+        },
+        {
+          "nick": "Arctica",
+          "group": "ЧК",
+          "place": 10,
+          "team": null,
+          "profileUrl": "https://imafia.org/u/115",
+          "awards": []
+        }
+      ]
+    },
     {
       "source": "MafGame",
       "title": "Prague Cup",
