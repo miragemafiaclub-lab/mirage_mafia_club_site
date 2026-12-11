@@ -103,7 +103,8 @@
   margin-top: -6px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(38px, 14cqi, 52px);
+  /* --nick-size (PlayerCard.tsx) shrinks long nicks; breaking inside a word is only the last resort. */
+  font-size: clamp(22px, var(--nick-size, 14cqi), 52px);
   line-height: 1;
   text-transform: uppercase;
   overflow-wrap: anywhere;
