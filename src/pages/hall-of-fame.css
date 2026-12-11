@@ -680,20 +680,51 @@ a.hof__nick {
     white-space: nowrap;
   }
 
+  /* Phones: each of the three is a card of its own in its medal's colour, the place on top and the result at the
+     bottom, so the 1st place's block can't be read as a heading over the 2nd and 3rd under it. The block's parts
+     join the card's grid (display: contents) and the place moves to the top. */
+  .hof__steps {
+    align-items: stretch;
+  }
+
+  .hof__step {
+    align-content: start;
+    padding: 12px 8px 14px;
+    border: 1px solid;
+    border-radius: 16px;
+  }
+
+  .hof__block {
+    display: contents;
+  }
+
   .hof__place {
+    order: -2;
+    margin-bottom: 2px;
     font-size: 12px;
   }
 
-  .is-1 .hof__block {
-    height: 96px;
+  .hof__crown {
+    order: -1;
   }
 
-  .is-2 .hof__block {
-    height: 88px;
+  .hof__block .hof__value {
+    margin-top: 4px;
   }
 
-  .is-3 .hof__block {
-    height: 72px;
+  .is-1.hof__step {
+    border-color: rgba(245, 192, 70, 0.45);
+    background: linear-gradient(180deg, rgba(245, 192, 70, 0.2), rgba(245, 192, 70, 0.04));
+  }
+
+  .is-2.hof__step {
+    border-color: rgba(207, 214, 222, 0.35);
+    background: linear-gradient(180deg, rgba(207, 214, 222, 0.16), rgba(207, 214, 222, 0.03));
+  }
+
+  .is-3.hof__step {
+    border-color: rgba(208, 138, 79, 0.4);
+    background: linear-gradient(180deg, rgba(208, 138, 79, 0.18), rgba(208, 138, 79, 0.03));
   }
 
   .hof__row {
