@@ -159,3 +159,22 @@ describe("language menu", () => {
     expect(container.querySelector(".lang-menu__toggle")?.textContent).toContain("EN");
   });
 });
+
+describe("logo", () => {
+  const brand = () => container.querySelector<HTMLAnchorElement>(".header__brand")!;
+
+  it("points at the bare home address, never #home", () => {
+    mount("/rating");
+    expect(brand().getAttribute("href")).toBe("/");
+    act(() => go("/en/rating"));
+    expect(brand().getAttribute("href")).toBe("/en");
+  });
+
+  it("on the home page scrolls to the top without adding #home", () => {
+    mount("/");
+    expect(brand().getAttribute("href")).toBe("/");
+    act(() => brand().click());
+    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+    expect(window.location.hash).toBe("");
+  });
+});
