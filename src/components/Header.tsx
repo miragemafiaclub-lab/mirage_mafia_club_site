@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps, type FocusEvent, type MouseEvent } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import logo from "../assets/web/logo-128.webp";
 import { TELEGRAM_URL } from "../data/schedule";
 import { YOUTUBE_URL, videoUrl } from "../data/youtube";
@@ -7,7 +7,7 @@ import { useYoutube } from "../hooks/useYoutube";
 import { header, type NavPage } from "../i18n/header";
 import { LANG_LABEL, LANGS, useLang, useT } from "../i18n/lang";
 import { videos } from "../i18n/videos";
-import { useRoute, useSectionHref } from "../RouteContext";
+import { useRoute } from "../RouteContext";
 import { STATIC_PAGES, localize, scheduleHref } from "../routes";
 import "./Header.css";
 
@@ -18,11 +18,29 @@ const NAV: NavPage[] = ["players", "rating", "tournaments", "hallOfFame", "first
 const DESKTOP_QUERY = "(min-width: 1101px)";
 const MENU_ID = "header-menu";
 
-/** A link to a home-page section: a plain anchor on the home page, a router link from other pages. */
-function SectionLink({ section, ...props }: { section: string } & Omit<ComponentProps<"a">, "href">) {
-  const onHome = useRoute().page === "home";
-  const href = useSectionHref()(section);
-  return onHome ? <a href={href} {...props} /> : <Link to={href} {...props} />;
+/**
+ * The logo: the home page at its bare address ("/", not "/#home"). On the home page it scrolls back to the top and
+ * drops any #section from the address instead of navigating.
+ */
+function HomeLink({ onClick, ...props }: Omit<ComponentProps<"a">, "href">) {
+  const route = useRoute();
+  const navigate = useNavigate();
+  const to = localize("/", route.lang);
+  const onHome = route.page === "home";
+  return (
+    <Link
+      to={to}
+      {...props}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!onHome || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (window.location.hash) navigate(to, { replace: true, preventScrollReset: true });
+        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      }}
+    />
+  );
 }
 
 function InstagramIcon() {
@@ -302,9 +320,9 @@ export default function Header() {
         {t.skip}
       </a>
 
-      <SectionLink className="header__brand" section="home" aria-label={t.homeLabel} onClick={closeMenu}>
+      <HomeLink className="header__brand" aria-label={t.homeLabel} onClick={closeMenu}>
         <img className="header__logo" src={logo} alt={t.logoAlt} width={44} height={44} />
-      </SectionLink>
+      </HomeLink>
 
       <nav className="header__nav" aria-label={t.navLabel}>
         <ul>{navItems(undefined, true)}</ul>
