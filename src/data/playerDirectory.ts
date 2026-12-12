@@ -1,4 +1,5 @@
 import { slugify } from "../i18n/translit";
+import { isPlaceholderGuest } from "./guest";
 import { CHK_BASE, KCHK_BASE, type RosterPlayer } from "./players";
 import index from "./player-index.json";
 
@@ -42,8 +43,7 @@ export function findByNick<T extends { nick: string }>(players: T[], nick: strin
   return key ? players.find((p) => nickKey(p.nick) === key) : undefined;
 }
 
-/** iMafia's placeholder accounts for one-off visitors ("Гость", "Гость1", "Гость 2.1"): no page for them. */
-export const isPlaceholderGuest = (nick: string) => /^(гость|guest)\s*(\d+([.,]\d+)*)?$/i.test(nick.trim());
+export { isPlaceholderGuest };
 
 /**
  * Every player with a unique URL slug. Roster players come first and keep plain slugs ("walle", "walle-2"…);

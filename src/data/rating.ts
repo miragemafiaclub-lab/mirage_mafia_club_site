@@ -1,3 +1,5 @@
+import { isPlaceholderGuest } from "./guest";
+
 /** One line of a rating table. Stored compactly in rating.json (see scripts/lib/rating.mjs ROW_FIELDS). */
 export type RatingRow = {
   place: number;
@@ -92,9 +94,27 @@ export function unpackSeason(season: StoredSeason): Season {
     games: season.games,
     cutoff: season.cutoff && { percent: season.cutoff.percent, games: season.cutoff.games },
     mvp: season.mvp,
-    rows,
+    rows: withoutGuests(rows),
     hasHistory: Object.keys(season.prev).length > 0,
   };
+}
+
+/**
+ * iMafia's shared one-off accounts ("Гость") leave the table, and everyone below moves up: a place on the site is a
+ * place among real players. The place before the last update moves the same way, so the arrows stay right.
+ */
+function withoutGuests(rows: RatingRow[]): RatingRow[] {
+  const guests = rows.filter((row) => isPlaceholderGuest(row.nick));
+  if (guests.length === 0) return rows;
+  const above = (place: number, of: (row: RatingRow) => number | undefined) =>
+    guests.filter((g) => (of(g) ?? Infinity) < place).length;
+  return rows
+    .filter((row) => !isPlaceholderGuest(row.nick))
+    .map((row) => ({
+      ...row,
+      place: row.place - above(row.place, (g) => g.place),
+      prevPlace: row.prevPlace === undefined ? undefined : row.prevPlace - above(row.prevPlace, (g) => g.prevPlace),
+    }));
 }
 
 /** All leagues of the club with their seasons, newest season first. */
