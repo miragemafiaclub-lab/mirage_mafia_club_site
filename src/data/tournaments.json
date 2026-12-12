@@ -1,69 +1,6 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "tournaments": [
-    {
-      "id": "imafia-2036",
-      "source": "iMafia",
-      "title": "Церемония - Mirage Mafia Club",
-      "url": "https://imafia.org/tournament/2036",
-      "start": "2026-12-11",
-      "end": "2026-12-11",
-      "city": "Белорусский хаб",
-      "country": null,
-      "kind": "other",
-      "players": [
-        {
-          "nick": "Комар",
-          "imafiaId": "90",
-          "status": "confirmed"
-        },
-        {
-          "nick": "кусок",
-          "imafiaId": "986",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Певица",
-          "imafiaId": "2404",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Hel",
-          "imafiaId": "3661",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Kamille",
-          "imafiaId": "908",
-          "status": "confirmed"
-        },
-        {
-          "nick": "newkatenok",
-          "imafiaId": "179",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Sirius ✨",
-          "imafiaId": "1142",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Vadimskii",
-          "imafiaId": "82",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Vanish",
-          "imafiaId": "143",
-          "status": "confirmed"
-        },
-        {
-          "nick": "Walle",
-          "imafiaId": "63",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "mafgame-671",
       "source": "MafGame",
@@ -134,8 +71,23 @@
           "status": "confirmed"
         },
         {
+          "nick": "blink",
+          "imafiaId": "728",
+          "status": "confirmed"
+        },
+        {
+          "nick": "Calypso",
+          "imafiaId": "3273",
+          "status": "confirmed"
+        },
+        {
           "nick": "Lюц",
           "imafiaId": "2991",
+          "status": "confirmed"
+        },
+        {
+          "nick": "MaYak",
+          "imafiaId": "3795",
           "status": "confirmed"
         },
         {

@@ -1,7 +1,7 @@
 {
   "period": {
-    "start": "2026-11-27",
-    "end": "2026-12-10"
+    "start": "2026-11-28",
+    "end": "2026-12-11"
   },
   "tournaments": [
     {
@@ -44,7 +44,7 @@
       "results": [
         {
           "nick": "blink",
-          "group": "КЧК",
+          "group": "ЧК",
           "place": 1,
           "team": null,
           "profileUrl": "https://imafia.org/u/728",
@@ -293,7 +293,7 @@
       "results": [
         {
           "nick": "Metro",
-          "group": "КЧК",
+          "group": "ЧК",
           "place": 1,
           "team": null,
           "profileUrl": "https://imafia.org/u/2768",
@@ -303,7 +303,7 @@
         },
         {
           "nick": "Calypso",
-          "group": "КЧК",
+          "group": "ЧК",
           "place": 2,
           "team": null,
           "profileUrl": "https://imafia.org/u/3273",
