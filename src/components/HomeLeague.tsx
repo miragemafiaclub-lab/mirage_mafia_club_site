@@ -65,6 +65,15 @@ function randomSet(): Shown[] {
   return pool.slice(0, COUNT);
 }
 
+/** Focus that came from the keyboard (a mouse click on a button is not :focus-visible, so it does not hold the show). */
+function keyboardFocus(el: Element): boolean {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
+
 function HoldIcon({ held }: { held: boolean }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -102,10 +111,13 @@ export default function HomeLeague() {
   const [onScreen, setOnScreen] = useState(false);
   const [held, setHeld] = useState(false);
   const [pressed, setPressed] = useState(false);
+  // Keyboard focus on the card (a nick, the count switch): a turn would unmount the focused element and drop focus
+  // onto the page body, so the nomination stays while it is there.
+  const [focused, setFocused] = useState(false);
   // Total awards or share of 30+ tournaments, kept across turns; nominations without a share ignore it.
   const [share, setShare] = useState(false);
   const restored = useRef(false);
-  const stopped = held || pressed;
+  const stopped = held || pressed || focused;
   const root = useRef<HTMLDivElement>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
   const count = shown.length;
@@ -216,6 +228,10 @@ export default function HomeLeague() {
             onPointerUp={() => setPressed(false)}
             onPointerCancel={() => setPressed(false)}
             onPointerLeave={() => setPressed(false)}
+            onFocus={(e) => setFocused(keyboardFocus(e.target))}
+            onBlur={(e) => {
+              if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setFocused(false);
+            }}
           >
             {before && (
               <div className="league__slide is-out" key={`out-${turn.seq}`} aria-hidden="true" inert>
