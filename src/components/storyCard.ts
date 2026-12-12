@@ -109,11 +109,22 @@ export async function drawStoryCard(canvas: HTMLCanvasElement, data: StoryCardDa
   canvas.height = STORY_H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("no canvas");
-  // The card uses the site's fonts; wait until the browser has them, or the canvas falls back silently.
+  // The card uses the site's fonts; wait until the browser has them, or the canvas falls back silently. The fonts
+  // come in subsets by script (latin, cyrillic, …): without the card's own text only the latin one would be asked for.
+  const text = [
+    "MIRAGE MAFIA CLUB",
+    data.nick,
+    data.period,
+    data.headline,
+    ...data.stats.flatMap((s) => [s.label, s.value]),
+    ...(data.awards ?? []).map((a) => `${a.label} ${a.count}`),
+  ]
+    .join(" ")
+    .toUpperCase();
   await Promise.all([
-    document.fonts.load(`600 200px ${DISPLAY}`),
-    document.fonts.load(`600 40px ${BODY}`),
-    document.fonts.load(`400 40px ${BODY}`),
+    document.fonts.load(`600 200px ${DISPLAY}`, text),
+    document.fonts.load(`600 40px ${BODY}`, text),
+    document.fonts.load(`400 40px ${BODY}`, text),
   ]).catch(() => undefined);
   const [photo, logo] = await Promise.all([loadImage(data.photo), loadImage(data.logo)]);
   const cx = STORY_W / 2;
