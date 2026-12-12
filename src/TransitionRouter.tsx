@@ -13,7 +13,11 @@ import { keyLandingEntry, withKeptScroll } from "./scrollMemory";
 type HistoryState = { action: NavigationType; location: Location };
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void | Promise<void>) => unknown;
+  startViewTransition?: (update: () => void | Promise<void>) => {
+    ready: Promise<void>;
+    finished: Promise<void>;
+    updateCallbackDone: Promise<void>;
+  };
 };
 
 /** A cross-fade only when another page opens: not for a #section jump or the language switch on the same page. */
@@ -87,10 +91,16 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
         if (opensAnotherPage(from, next.location) && canAnimate()) {
           // Back towards the start of the menu wipes from the left (motion.css reads it).
           document.documentElement.dataset.pageDir = pageIndex(next.location) < pageIndex(from) ? "back" : "forward";
-          (document as ViewTransitionDocument).startViewTransition!(() => {
+          const transition = (document as ViewTransitionDocument).startViewTransition!(() => {
             flushSync(() => setState(next));
             return firstImageReady();
           });
+          // A quick Back skips the running transition, and its promises reject ("Transition was skipped"). The page
+          // swap still happens, so the rejections are expected: catch them so they don't land in the console.
+          const ignore = () => {};
+          transition?.ready?.catch(ignore);
+          transition?.finished?.catch(ignore);
+          transition?.updateCallbackDone?.catch(ignore);
         } else {
           setState(next);
         }
