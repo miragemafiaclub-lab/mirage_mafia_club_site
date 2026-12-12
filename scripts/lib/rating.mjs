@@ -1,4 +1,5 @@
 // Pure helpers for scripts/sync-rating.mjs (tested in rating.test.mjs).
+import { isPlaceholderGuest } from "./profiles.mjs";
 
 /** Compact row for rating.json: [place, id, points, avg, extraSum, extraPlus, extraMinus, discipline, bestMoves, ci, wins, donWins, sheriffWins, firstKilled, games]. */
 export const ROW_FIELDS = [
@@ -34,14 +35,18 @@ export function mergeSeason(fresh, old) {
 /** "2026-10" for a monthly season. */
 export const monthKey = (season) => `${season.year}-${String(season.month + 1).padStart(2, "0")}`;
 
-/** Finished months whose winner is not recorded yet: the player in first place right now. */
+/**
+ * Finished months whose winner is not recorded yet: the player in first place right now. iMafia's shared guest
+ * accounts ("Гость1") are not players: the site drops them from the table (src/data/rating.ts), so the best real
+ * player below one is the month's first place.
+ */
 export function newWinners(monthSeasons, recorded, now) {
   const currentMonth = now.getFullYear() * 12 + now.getMonth();
   return monthSeasons
     .filter((season) => season.month !== null && season.year * 12 + season.month < currentMonth)
     .filter((season) => !recorded[monthKey(season)])
     .flatMap((season) => {
-      const first = season.rows.find((row) => row[0] === 1);
+      const first = season.rows.find((row) => !isPlaceholderGuest(season.nicks[row[1]] ?? ""));
       return first ? [{ key: monthKey(season), id: first[1], nick: season.nicks[first[1]] }] : [];
     });
 }
