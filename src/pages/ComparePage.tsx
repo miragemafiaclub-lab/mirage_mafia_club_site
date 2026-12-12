@@ -34,7 +34,8 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
   const [pickedHere, setPickedHere] = useState<string>();
   if (player?.slug !== shown) {
     setShown(player?.slug);
-    if (player?.slug !== pickedHere) {
+    // No player any more (Back to the bare address) is never the field's own pick: the field empties.
+    if (!player || player.slug !== pickedHere) {
       setText(player?.nick ?? "");
       setError(false);
     }
