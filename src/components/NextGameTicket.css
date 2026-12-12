@@ -1,6 +1,8 @@
 /* The next game as a ticket stub: dark card, orange edge, a perforated tear line with notches on both sides. */
 .ticket {
   position: relative;
+  display: block;
+  text-decoration: none;
   width: min(100%, 340px);
   padding: var(--space-5) var(--space-6);
   border: 1px solid color-mix(in srgb, var(--color-orange) 55%, transparent);
@@ -102,4 +104,9 @@
   .ticket:hover {
     transform: none;
   }
+}
+
+.ticket:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
 }

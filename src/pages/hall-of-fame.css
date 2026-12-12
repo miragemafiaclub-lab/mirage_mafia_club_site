@@ -789,3 +789,17 @@ a.hof__nick {
 .hof__step .hof__photo--link:hover img {
   transform: scale(1.08);
 }
+
+/* Phones (≤640px): nothing smaller than 12px for badges and 13px for information. */
+@media (max-width: 640px) {
+  .hof__rank {
+    font-size: 12px;
+  }
+
+  .hof__group span,
+  .hof__pick-about,
+  .hof__step .hof__name,
+  .hof__place {
+    font-size: 13px;
+  }
+}
