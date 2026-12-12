@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { candidatesFrom, isPlaceholderGuest, MAX_AGE_DAYS, pickProfiles, profileRecord } from "./profiles.mjs";
+import { readFileSync } from "node:fs";
+import { candidatesFrom, isPlaceholderGuest, isProfilePage, MAX_AGE_DAYS, pickProfiles, profileRecord } from "./profiles.mjs";
 
 const NOW = Date.parse("2026-11-18T05:00:00Z");
 const daysAgo = (n) => new Date(NOW - n * 86_400_000).toISOString();
@@ -58,5 +59,13 @@ describe("profileRecord", () => {
     expect(record.tournaments).toBe(4);
     expect(record.gamesSeen).toBe(12);
     expect(record.fetchedAt).toBe("2026-11-18T05:00:00.000Z");
+  });
+});
+
+describe("isProfilePage", () => {
+  it("tells a player's page from anything else iMafia answers with 200 (maintenance, a challenge, the home page)", () => {
+    expect(isProfilePage(readFileSync(new URL("../__fixtures__/profile.html", import.meta.url), "utf8"))).toBe(true);
+    expect(isProfilePage(readFileSync(new URL("../__fixtures__/club.html", import.meta.url), "utf8"))).toBe(false);
+    expect(isProfilePage("<html><body>Технічні роботи</body></html>")).toBe(false);
   });
 });

@@ -42,6 +42,12 @@ export function pickProfiles(candidates, stored, now, limit = DAILY_LIMIT) {
   return [...missing, ...played, ...stale].slice(0, limit).map((c) => c.id);
 }
 
+/**
+ * Whether iMafia answered with a player's page. A maintenance page or a bot challenge also comes back as 200 and
+ * parses as a profile with no games and no prizes, which would overwrite the stored one until the next refresh.
+ */
+export const isProfilePage = (html) => html.includes('class="content_user_page');
+
 /** What the site keeps from a parsed profile: stats, and only the prize places from the tournament list. */
 export function profileRecord(stats, { games, now, avatar }) {
   return {
