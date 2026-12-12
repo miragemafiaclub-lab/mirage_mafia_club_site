@@ -590,3 +590,49 @@
 }
 
 /* Scrim behind the month label so it stays readable on light photos. */
+
+/* ---------- Phones (≤640px): pick the month first, then see the winner ---------- */
+@media (max-width: 640px) {
+  /* The decorative ring would stick out past the right edge. */
+  .winners__ring {
+    display: none;
+  }
+
+  .winners__side {
+    order: 1;
+    margin-top: 8px;
+  }
+
+  .winners__showcase {
+    order: 2;
+  }
+
+  .winners__select-hint {
+    order: -1;
+    margin: 0 0 10px;
+  }
+
+  /* One line of month chips, scrolled sideways. */
+  .winners__months {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+    padding: 4px 20px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .winners__months::-webkit-scrollbar {
+    display: none;
+  }
+
+  .winners__month {
+    flex: none;
+    min-width: 0;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+}

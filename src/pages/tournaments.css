@@ -321,6 +321,31 @@ a.tournament__player:is(:hover, :focus-visible) .tournament__avatar {
 
 /* ---------- Phones ---------- */
 
+@media (max-width: 640px) {
+  /* The filters stay on one line and scroll sideways instead of wrapping. */
+  .tournaments__filters {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .tournaments__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tournaments__filter {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* A filter with nothing in it is left out (unless it is the one picked in the address). */
+  .tournaments__filter.is-empty:not(.is-active) {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .tournaments__bar {
     margin-top: var(--space-6);

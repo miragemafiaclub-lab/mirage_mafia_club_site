@@ -15,6 +15,7 @@ import {
   type TournamentFilter,
   type TournamentPlayer,
 } from "../data/tournaments";
+import { photoProps } from "../data/playerPhoto";
 import { useHydrated } from "../hooks/useHydrated";
 import { useLang, useT } from "../i18n/lang";
 import { tournaments as dict } from "../i18n/tournaments";
@@ -45,7 +46,7 @@ function Player({ player }: { player: TournamentPlayer }) {
   );
   const body = (
     <>
-      <img className="tournament__avatar" src={page?.photo ?? logo} alt="" width={28} height={28} loading="lazy" decoding="async" />
+      <img className="tournament__avatar" {...photoProps(page?.photo ?? logo, "28px")} alt="" width={28} height={28} loading="lazy" decoding="async" />
       <span lang={textLang(player.nick)}>{player.nick}</span>
       {applied}
     </>
@@ -137,18 +138,21 @@ export default function TournamentsPage() {
 
       <div className="tournaments__bar">
         <div className="tournaments__filters" role="group" aria-label={t.filtersLabel}>
-          {FILTERS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className={`tournaments__filter${id === filter ? " is-active" : ""}`}
-              aria-pressed={id === filter}
-              onClick={() => select(id)}
-            >
-              {t.filters[id]}
-              <span className="tournaments__count">{filterTournaments(TOURNAMENTS, id).length}</span>
-            </button>
-          ))}
+          {FILTERS.map((id) => {
+            const count = filterTournaments(TOURNAMENTS, id).length;
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`tournaments__filter${id === filter ? " is-active" : ""}${count === 0 ? " is-empty" : ""}`}
+                aria-pressed={id === filter}
+                onClick={() => select(id)}
+              >
+                {t.filters[id]}
+                <span className="tournaments__count">{count}</span>
+              </button>
+            );
+          })}
         </div>
         {TOURNAMENTS_UPDATED && (
           <p className="tournaments__updated">

@@ -34,7 +34,8 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
   const [pickedHere, setPickedHere] = useState<string>();
   if (player?.slug !== shown) {
     setShown(player?.slug);
-    if (player?.slug !== pickedHere) {
+    // No player any more (Back to the bare address) is never the field's own pick: the field empties.
+    if (!player || player.slug !== pickedHere) {
       setText(player?.nick ?? "");
       setError(false);
     }
@@ -86,7 +87,7 @@ function Head({ player }: { player: ClubPlayer }) {
   return (
     <Link className="compare__head" to={localize(`/players/${player.slug}`, lang)}>
       <span className="compare__photo">
-        <img src={player.photo ?? logo} alt="" width={56} height={56} />
+        <img {...photoProps(player.photo ?? logo, "56px")} alt="" width={56} height={56} />
       </span>
       <span className="compare__nick" lang={textLang(player.nick)}>
         {player.nick}

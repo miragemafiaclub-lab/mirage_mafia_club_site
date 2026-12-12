@@ -352,7 +352,14 @@ export default function Header() {
 
       <div className="header__menu" id={MENU_ID} inert={!menuOpen}>
         <nav aria-label={t.menuLabel}>
-          <ul className="header__menu-links">{navItems(closeMenu)}</ul>
+          <ul className="header__menu-links">
+            <li className="header__menu-home">
+              <HomeLink aria-current={route.page === "home" ? "page" : undefined} onClick={closeMenu}>
+                {t.home}
+              </HomeLink>
+            </li>
+            {navItems(closeMenu)}
+          </ul>
         </nav>
         <div className="header__menu-footer">
           <Link className="header__cta header__menu-cta" to={scheduleHref(route.lang)} onClick={closeMenu}>

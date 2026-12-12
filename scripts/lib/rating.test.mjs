@@ -43,6 +43,11 @@ describe("newWinners", () => {
     ]);
   });
 
+  it("skips iMafia's shared guest accounts: the month's winner is the best real player", () => {
+    const sep = mergeSeason(season([row(1, "77", "Гость1"), row(2, "143", "Vanish")], { id: "650", month: 8 }), undefined);
+    expect(newWinners([sep], {}, new Date(2026, 9, 1, 7))).toEqual([{ key: "2026-09", id: "143", nick: "Vanish" }]);
+  });
+
   it("formats month keys", () => {
     expect(monthKey({ year: 2026, month: 2 })).toBe("2026-03");
   });

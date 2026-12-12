@@ -102,6 +102,15 @@ describe("ComparePage pickers", () => {
     expect(field(0).value).toBe("Jane");
   });
 
+  it("empties the fields when the address loses its players (Back from a ready-made pair)", () => {
+    mount("/compare");
+    act(() => go("/compare?a=grib-958&b=calypso-1474"));
+    expect(field(0).value).not.toBe("");
+    act(() => go("/compare"));
+    expect(field(0).value).toBe("");
+    expect(field(1).value).toBe("");
+  });
+
   it("says a nick is unknown on Enter, without waiting for the field to lose focus", () => {
     mount("/compare");
     const input = field(1);

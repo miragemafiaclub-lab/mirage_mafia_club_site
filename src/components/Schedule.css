@@ -490,3 +490,18 @@ button.schedule-week__row:focus-visible {
     aspect-ratio: 589 / 690;
   }
 }
+
+/* Phones: a day without a game is a thin line, so the week fits in less than a screen. */
+@media (max-width: 640px) {
+  .schedule-week__item.is-rest {
+    flex-grow: 0;
+  }
+
+  .schedule-week__item.is-rest .schedule-week__row {
+    padding-block: 6px;
+  }
+
+  .schedule-week__item.is-rest .schedule-week__day {
+    font-size: 13px;
+  }
+}

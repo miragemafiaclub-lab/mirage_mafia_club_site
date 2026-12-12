@@ -35,6 +35,8 @@ export const videos: Translations<{
   date: (iso: string) => string;
   /** Read after the visible title and date, so the link's name still starts with what is on screen. */
   watchHint: string;
+  /** Read at the end of the live / upcoming banner, which opens YouTube in a new tab. */
+  newTab: string;
   /** Header badge on the YouTube icon. */
   liveBadge: string;
   /** The badge's visible text. */
@@ -59,6 +61,7 @@ export const videos: Translations<{
       return `${d.day} ${RU_MONTHS[d.month]} ${d.year}`;
     },
     watchHint: " — смотреть на YouTube (откроется в новой вкладке)",
+    newTab: " (откроется в новой вкладке)",
     liveBadge: "Сейчас в эфире на YouTube (откроется в новой вкладке)",
     liveShort: "В эфире",
   },
@@ -81,6 +84,7 @@ export const videos: Translations<{
       return `${d.day} ${UK_MONTHS[d.month]} ${d.year}`;
     },
     watchHint: " — дивитися на YouTube (відкриється в новій вкладці)",
+    newTab: " (відкриється в новій вкладці)",
     liveBadge: "Зараз в ефірі на YouTube (відкриється в новій вкладці)",
     liveShort: "В ефірі",
   },
@@ -103,6 +107,7 @@ export const videos: Translations<{
       return `${EN_MONTHS[d.month]} ${d.day}, ${d.year}`;
     },
     watchHint: " — watch on YouTube (opens in a new tab)",
+    newTab: " (opens in a new tab)",
     liveBadge: "Live now on YouTube (opens in a new tab)",
     liveShort: "Live",
   },

@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import TransitionRouter from "./TransitionRouter";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -132,5 +133,24 @@ describe("burger menu", () => {
     expect(current).toBe("/compare");
     expect(burger().getAttribute("aria-expanded")).toBe("false");
     expect(document.body.style.overflow).toBe("");
+  });
+});
+
+describe("filters on a page", () => {
+  it("keep the reader's place: a tournaments filter changes the address without a jump to the top", () => {
+    window.history.replaceState(null, "", "/tournaments");
+    act(() =>
+      root.render(
+        <TransitionRouter>
+          <App />
+        </TransitionRouter>,
+      ),
+    );
+    vi.mocked(window.scrollTo).mockClear();
+    const other = [...container.querySelectorAll(".tournaments__filter")].find((b) => b.getAttribute("aria-pressed") === "false");
+    click(other!);
+    expect(window.location.pathname + window.location.search).toMatch(/^\/tournaments\?f=/);
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    window.history.replaceState(null, "", "/");
   });
 });

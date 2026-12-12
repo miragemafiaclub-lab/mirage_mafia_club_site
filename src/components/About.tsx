@@ -1,11 +1,18 @@
 // Web copies made by scripts/optimize-images.mjs (`npm run images`); the originals stay in src/assets.
 import aboutAccent from "../assets/web/about-accent-640.webp";
+import aboutAccent240 from "../assets/web/about-accent-240.webp";
 import aboutAwards from "../assets/web/about-awards-640.webp";
+import aboutAwards240 from "../assets/web/about-awards-240.webp";
 import aboutGroup from "../assets/web/about-group-640.webp";
+import aboutGroup240 from "../assets/web/about-group-240.webp";
 import aboutMain from "../assets/web/about-main-640.webp";
+import aboutMain240 from "../assets/web/about-main-240.webp";
 import aboutPodium from "../assets/web/about-podium-640.webp";
+import aboutPodium240 from "../assets/web/about-podium-240.webp";
 import aboutSmall from "../assets/web/about-small-589.webp";
+import aboutSmall240 from "../assets/web/about-small-240.webp";
 import aboutTrophies from "../assets/web/about-trophies-640.webp";
+import aboutTrophies240 from "../assets/web/about-trophies-240.webp";
 import { CLUB_STATS } from "../data/clubStats";
 import { MAFIA_SCHOOL_URL } from "../data/visit";
 import { about } from "../i18n/about";
@@ -16,19 +23,22 @@ import "./About.css";
 
 const IMAFIA_URL = "https://imafia.org/club/35";
 
+/** Shown width of a collage photo: about a third of a phone screen, up to ~245 px on desktop (the 640 copy, as before). */
+const PHOTO_SIZES = "(max-width: 640px) 34vw, 640px";
+
 const PHOTO_COLUMNS = [
   [
-    { src: aboutAwards, width: 640, height: 853, ratio: 960 / 1280, alt: "awards" },
-    { src: aboutSmall, width: 589, height: 690, ratio: 589 / 690, alt: "small" },
+    { src: aboutAwards, small: aboutAwards240, width: 640, height: 853, ratio: 960 / 1280, alt: "awards" },
+    { src: aboutSmall, small: aboutSmall240, width: 589, height: 690, ratio: 589 / 690, alt: "small" },
   ],
   [
-    { src: aboutTrophies, width: 640, height: 427, ratio: 1280 / 853, alt: "trophies" },
-    { src: aboutMain, width: 640, height: 434, ratio: 1206 / 817, alt: "main", accent: true },
-    { src: aboutAccent, width: 640, height: 427, ratio: 1280 / 853, alt: "accent" },
+    { src: aboutTrophies, small: aboutTrophies240, width: 640, height: 427, ratio: 1280 / 853, alt: "trophies" },
+    { src: aboutMain, small: aboutMain240, width: 640, height: 434, ratio: 1206 / 817, alt: "main", accent: true },
+    { src: aboutAccent, small: aboutAccent240, width: 640, height: 427, ratio: 1280 / 853, alt: "accent" },
   ],
   [
-    { src: aboutPodium, width: 640, height: 896, ratio: 914 / 1280, alt: "podium" },
-    { src: aboutGroup, width: 640, height: 853, ratio: 1.15, alt: "group" },
+    { src: aboutPodium, small: aboutPodium240, width: 640, height: 896, ratio: 914 / 1280, alt: "podium" },
+    { src: aboutGroup, small: aboutGroup240, width: 640, height: 853, ratio: 1.15, alt: "group" },
   ],
 ] as const;
 
@@ -120,6 +130,8 @@ export default function About() {
                   <div className={`about__frame${"accent" in photo ? " about__frame--accent" : ""}`} key={photo.src}>
                     <img
                       src={photo.src}
+                      srcSet={`${photo.small} 240w, ${photo.src} ${photo.width}w`}
+                      sizes={PHOTO_SIZES}
                       alt={t.alts[photo.alt]}
                       width={photo.width}
                       height={photo.height}

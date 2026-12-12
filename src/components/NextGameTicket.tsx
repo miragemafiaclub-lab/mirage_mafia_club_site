@@ -1,14 +1,17 @@
+import { Link } from "react-router";
 import { nextGame, weekIndex } from "../data/schedule";
 import { useClubNow } from "../hooks/useHydrated";
 import { closingCta } from "../i18n/closingCta";
-import { useT } from "../i18n/lang";
+import { useLang, useT } from "../i18n/lang";
+import { scheduleHref } from "../routes";
 import { schedule } from "../i18n/schedule";
 import "./NextGameTicket.css";
 
-/** The next open evening as a ticket: the day big, then month and weekday, a tear line, the evening, time and place. */
+/** The next open evening as a ticket, leading to the sign-up (where the header's «Записаться» goes): the day big, then month and weekday, a tear line, the evening, time and place. */
 export default function NextGameTicket({ className = "" }: { className?: string }) {
   const t = useT(closingCta);
   const s = useT(schedule);
+  const { lang } = useLang();
   const game = nextGame(useClubNow());
   if (!game) return null;
 
@@ -17,7 +20,7 @@ export default function NextGameTicket({ className = "" }: { className?: string 
   const time = game.event.time ?? game.event.usualTime ?? s.timeTba;
 
   return (
-    <div className={`ticket ${className}`.trim()}>
+    <Link className={`ticket ${className}`.trim()} to={scheduleHref(lang)}>
       <p className="ticket__label">{t.nextLabel}</p>
       <p className="ticket__date">
         <span className="ticket__day">{day}</span>
@@ -32,6 +35,6 @@ export default function NextGameTicket({ className = "" }: { className?: string 
       <p className="ticket__meta">
         <span className="ticket__time">{time}</span> · {t.place}
       </p>
-    </div>
+    </Link>
   );
 }

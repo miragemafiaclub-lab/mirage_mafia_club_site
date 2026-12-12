@@ -2,6 +2,10 @@ import type { Translations } from "./lang";
 
 type GroupCopy = {
   shortTitle: string;
+  /** One player of the group, for the label above a player's own page ("Член клуба", not "Члены клуба"). */
+  one: string;
+  /** The tab's words under the short one on phones ("ЧК" → "Члены клуба"); none where the short one is a word. */
+  tabHint?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -14,6 +18,7 @@ export const players: Translations<{
   joined: string;
   about: string;
   back: string;
+  search: { label: string; placeholder: string; empty: (query: string) => string };
 }> = {
   ru: {
     eyebrow: "Игроки",
@@ -21,6 +26,8 @@ export const players: Translations<{
     groups: {
       chk: {
         shortTitle: "ЧК",
+        tabHint: "Члены клуба",
+        one: "Член клуба",
         title: "Члены Клуба",
         subtitle: "Основной состав клуба",
         description:
@@ -28,6 +35,8 @@ export const players: Translations<{
       },
       kchk: {
         shortTitle: "КЧК",
+        tabHint: "Кандидаты",
+        one: "Кандидат в члены клуба",
         title: "Кандидаты в Члены Клуба",
         subtitle: "Расширенный состав клуба",
         description:
@@ -37,6 +46,7 @@ export const players: Translations<{
     joined: "В клубе с",
     about: "О себе",
     back: "Назад",
+    search: { label: "Найти игрока", placeholder: "Ник или имя", empty: (q) => `Никого не нашли по запросу «${q}»` },
   },
   uk: {
     eyebrow: "Гравці",
@@ -44,6 +54,8 @@ export const players: Translations<{
     groups: {
       chk: {
         shortTitle: "ЧК",
+        tabHint: "Члени клубу",
+        one: "Член клубу",
         title: "Члени Клубу",
         subtitle: "Основний склад клубу",
         description:
@@ -51,6 +63,8 @@ export const players: Translations<{
       },
       kchk: {
         shortTitle: "КЧК",
+        tabHint: "Кандидати",
+        one: "Кандидат у члени клубу",
         title: "Кандидати в Члени Клубу",
         subtitle: "Розширений склад клубу",
         description:
@@ -58,6 +72,7 @@ export const players: Translations<{
       },
     },
     joined: "У клубі з",
+    search: { label: "Знайти гравця", placeholder: "Нік або ім’я", empty: (q) => `Нікого не знайшли за запитом «${q}»` },
     about: "Про себе",
     back: "Назад",
   },
@@ -67,6 +82,7 @@ export const players: Translations<{
     groups: {
       chk: {
         shortTitle: "Members",
+        one: "Club member",
         title: "Club Members",
         subtitle: "The club's core roster",
         description:
@@ -74,6 +90,7 @@ export const players: Translations<{
       },
       kchk: {
         shortTitle: "Candidates",
+        one: "Membership candidate",
         title: "Membership Candidates",
         subtitle: "The extended roster",
         description:
@@ -81,6 +98,7 @@ export const players: Translations<{
       },
     },
     joined: "Member since",
+    search: { label: "Find a player", placeholder: "Nick or name", empty: (q) => `No one found for “${q}”` },
     about: "About",
     back: "Back",
   },

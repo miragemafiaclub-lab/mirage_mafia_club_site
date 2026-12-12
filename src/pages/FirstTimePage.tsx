@@ -122,7 +122,8 @@ export default function FirstTimePage() {
           {t.steps.map((step, i) => (
             <li key={step.title}>
               <span className="first-time__step-num" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
+                <span className="first-time__step-pad">0</span>
+                {i + 1}
               </span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>

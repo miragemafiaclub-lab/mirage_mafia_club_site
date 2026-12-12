@@ -228,3 +228,16 @@
     flex: 1 1 auto;
   }
 }
+
+/* Phones: the bot chat is an illustration, not a second phone filling the screen. */
+@media (max-width: 640px) {
+  .join__phone {
+    max-width: 70%;
+    padding: 8px;
+    border-radius: 32px;
+  }
+
+  .join__screen {
+    border-radius: 25px;
+  }
+}

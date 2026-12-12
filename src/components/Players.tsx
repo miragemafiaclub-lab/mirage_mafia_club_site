@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { useInView } from "../hooks/useInView";
 import "./Players.css";
 import { useLang, useT } from "../i18n/lang";
 import { displayName } from "../i18n/translit";
 import { players as playersDict } from "../i18n/players";
-import { rosterPlayer } from "../data/playerDirectory";
+import { nickKey, rosterPlayer } from "../data/playerDirectory";
 import { CHK_BASE, KCHK_BASE, playerTitle, type RosterPlayer } from "../data/players";
 import { localize } from "../routes";
 import NoPhoto from "./NoPhoto";
@@ -15,6 +15,9 @@ import { useRemembered } from "../pageMemory";
 
 /** Shown width of the photo, for picking the WebP copy. */
 const PHOTO_SIZES = "(max-width: 700px) 45vw, 260px";
+
+/** Where the search field is shown (Players.css). */
+const PHONE_QUERY = "(max-width: 640px)";
 
 type GroupId = "chk" | "kchk";
 
@@ -35,6 +38,24 @@ export default function Players() {
   const group = GROUPS[active];
   const copy = t.groups[group.id];
   const [gridRef, gridInView] = useInView<HTMLDivElement>(0.05);
+  // Phones: a search over both groups (the field is shown on phones only, see Players.css).
+  const [query, setQuery] = useState("");
+  // Past 640px the field is hidden (a phone turned sideways): its results must not stay behind with no way to clear them.
+  useEffect(() => {
+    const phone = window.matchMedia(PHONE_QUERY);
+    const onChange = () => {
+      if (!phone.matches) setQuery("");
+    };
+    phone.addEventListener("change", onChange);
+    return () => phone.removeEventListener("change", onChange);
+  }, []);
+  // Loose (case, spaces, emoji, ё/е) but literal: Latin look-alikes are not mixed in, so "мё" does not find "Metro".
+  const key = nickKey(query);
+  const shown = key
+    ? GROUPS.flatMap((g) => g.players).filter((p) =>
+        [p.nick, p.name, displayName(p.name, lang)].some((text) => nickKey(text).includes(key)),
+      )
+    : group.players;
 
   return (
     <section className="players" id="players">
@@ -49,9 +70,14 @@ export default function Players() {
                 key={g.id}
                 className={`players__tab${index === active ? " is-active" : ""}`}
                 aria-pressed={index === active}
-                onClick={() => setActive(index)}
+                onClick={() => {
+                  setActive(index);
+                  // A picked group replaces the search results (otherwise the tab would seem to do nothing).
+                  setQuery("");
+                }}
               >
                 {t.groups[g.id].shortTitle}
+                {t.groups[g.id].tabHint && <span className="players__tab-hint">{t.groups[g.id].tabHint}</span>}
               </button>
             ))}
           </div>
@@ -59,10 +85,26 @@ export default function Players() {
           <h1 className="players__title">{copy.title}</h1>
           <p className="players__subtitle">{copy.subtitle}</p>
           <p className="players__lead">{copy.description}</p>
+
+          <label className="players__search">
+            <span className="visually-hidden">{t.search.label}</span>
+            <input
+              type="search"
+              value={query}
+              placeholder={t.search.placeholder}
+              autoComplete="off"
+              enterKeyHint="search"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          {/* Always in the page: a live region added together with its text is often not read out. */}
+          <p className="players__empty" role="status">
+            {key && shown.length === 0 ? t.search.empty(query.trim()) : ""}
+          </p>
         </div>
 
         <div className={`players__grid${gridInView ? " is-in" : ""}`} ref={gridRef}>
-          {group.players.map((player, index) => (
+          {shown.map((player, index) => (
             <Link
               className="players-card"
               style={{ "--i": index } as CSSProperties}

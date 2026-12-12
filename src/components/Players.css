@@ -305,3 +305,61 @@
     padding-top: calc(var(--header-h) + var(--space-6));
   }
 }
+
+.players__tab-hint,
+.players__search {
+  display: none;
+}
+
+/* ---------- Phones (≤640px) ---------- */
+@media (max-width: 640px) {
+  /* "ЧК" alone means nothing to a newcomer: the words go under it. */
+  .players__tab {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 6px 16px;
+    line-height: 1.15;
+  }
+
+  .players__tab-hint {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    opacity: 0.85;
+  }
+
+  .players__search {
+    display: block;
+    margin-top: var(--space-5);
+  }
+
+  .players__search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-white);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .players__search input:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  .players__empty:not(:empty) {
+    margin-top: var(--space-3);
+    color: var(--text-2);
+  }
+
+  /* Square photos instead of 3:4: the same two columns, a quarter shorter. */
+  .players-card__photo {
+    aspect-ratio: 1;
+  }
+}

@@ -5,6 +5,8 @@ export type NavPage = "firstTime" | "players" | "rating" | "tournaments" | "hall
 export const header: Translations<{
   skip: string;
   homeLabel: string;
+  /** "Home" as the burger menu's first item. */
+  home: string;
   logoAlt: string;
   navLabel: string;
   /** Links to separate pages in the menu (see NAV in Header.tsx). */
@@ -23,6 +25,7 @@ export const header: Translations<{
   ru: {
     skip: "К содержанию",
     homeLabel: "Mirage Mafia Club — на главную",
+    home: "Главная",
     logoAlt: "Логотип Mirage Mafia Club",
     navLabel: "Основное меню",
     pages: { firstTime: "Новичкам", players: "Члены клуба", rating: "Рейтинг", tournaments: "Турниры", hallOfFame: "Зал славы" },
@@ -40,6 +43,7 @@ export const header: Translations<{
   uk: {
     skip: "До змісту",
     homeLabel: "Mirage Mafia Club — на головну",
+    home: "Головна",
     logoAlt: "Логотип Mirage Mafia Club",
     navLabel: "Головне меню",
     pages: { firstTime: "Новачкам", players: "Члени клубу", rating: "Рейтинг", tournaments: "Турніри", hallOfFame: "Зала слави" },
@@ -57,6 +61,7 @@ export const header: Translations<{
   en: {
     skip: "Skip to content",
     homeLabel: "Mirage Mafia Club — home",
+    home: "Home",
     logoAlt: "Mirage Mafia Club logo",
     navLabel: "Main menu",
     pages: { firstTime: "Newcomers", players: "Club members", rating: "Rating", tournaments: "Tournaments", hallOfFame: "Hall of Fame" },

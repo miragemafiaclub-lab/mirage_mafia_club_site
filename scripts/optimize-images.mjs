@@ -17,14 +17,14 @@ const path = (p) => fileURLToPath(new URL(p, root));
 const WEB_COPIES = [
   // Full-screen background (object-fit: cover); the source is only 861 px wide, so 861 is the top size.
   { source: "hero-table.jpeg", widths: [640, 861], quality: 78 },
-  // About collage: columns are at most ~245 px wide on desktop, ~150 px on phones.
-  { source: "about-accent.jpeg", widths: [640], quality: 76 },
-  { source: "about-awards.jpeg", widths: [640], quality: 76 },
-  { source: "about-group.jpeg", widths: [640], quality: 76 },
-  { source: "about-main.jpeg", widths: [640], quality: 76 },
-  { source: "about-podium.jpeg", widths: [640], quality: 76 },
-  { source: "about-small.jpeg", widths: [589], quality: 78 },
-  { source: "about-trophies.jpeg", widths: [640], quality: 76 },
+  // About collage: columns are at most ~245 px wide on desktop, ~100–150 px on phones (240 covers 2x there).
+  { source: "about-accent.jpeg", widths: [240, 640], quality: 76 },
+  { source: "about-awards.jpeg", widths: [240, 640], quality: 76 },
+  { source: "about-group.jpeg", widths: [240, 640], quality: 76 },
+  { source: "about-main.jpeg", widths: [240, 640], quality: 76 },
+  { source: "about-podium.jpeg", widths: [240, 640], quality: 76 },
+  { source: "about-small.jpeg", widths: [240, 589], quality: 78 },
+  { source: "about-trophies.jpeg", widths: [240, 640], quality: 76 },
   // Header (44 px, so 128 covers 3x screens) and the Winners frame/watermark (up to 480 px).
   { source: "logo.jpeg", widths: [128, 480], quality: 82 },
 ];

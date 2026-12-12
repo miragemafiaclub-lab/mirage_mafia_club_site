@@ -19,7 +19,8 @@ export type ColumnId =
   | "firstKilled"
   | "ci";
 
-type Column = { short: string; full: string };
+/** `phone`: a clearer label where the phone table has room for it (it shows only these two columns). */
+type Column = { short: string; full: string; phone?: string };
 
 
 const enPlural = (n: number, one: string, many: string) => (n === 1 ? one : many);
@@ -142,12 +143,12 @@ export const rating: Translations<{
     change: "Изменение места",
     player: "Игрок",
     columns: {
-      avg: { short: "Ср.", full: "Средний балл за игру" },
+      avg: { short: "Ср.", full: "Средний балл за игру", phone: "Ср. балл" },
       games: { short: "Игр", full: "Сыграно игр" },
       wins: { short: "Поб", full: "Количество побед" },
       base: { short: "Осн.", full: "Основные баллы: все баллы без дополнительных" },
       extra: { short: "Доп", full: "Дополнительные баллы: сумма всех доп. баллов" },
-      extraPerGame: { short: "Доп/и", full: "Дополнительные баллы в среднем за игру" },
+      extraPerGame: { short: "Доп/и", full: "Дополнительные баллы в среднем за игру", phone: "Доп. за игру" },
       donWins: { short: "Дон", full: "Победы за роль Дона" },
       sheriffWins: { short: "Шер", full: "Победы за роль Шерифа" },
       points: { short: "Бал", full: "Сумма всех баллов" },
@@ -257,12 +258,12 @@ export const rating: Translations<{
     change: "Зміна місця",
     player: "Гравець",
     columns: {
-      avg: { short: "Сер.", full: "Середній бал за гру" },
+      avg: { short: "Сер.", full: "Середній бал за гру", phone: "Сер. бал" },
       games: { short: "Ігор", full: "Зіграно ігор" },
       wins: { short: "Пер", full: "Кількість перемог" },
       base: { short: "Осн.", full: "Основні бали: усі бали без додаткових" },
       extra: { short: "Дод", full: "Додаткові бали: сума всіх дод. балів" },
-      extraPerGame: { short: "Дод/г", full: "Додаткові бали в середньому за гру" },
+      extraPerGame: { short: "Дод/г", full: "Додаткові бали в середньому за гру", phone: "Дод. за гру" },
       donWins: { short: "Дон", full: "Перемоги в ролі Дона" },
       sheriffWins: { short: "Шер", full: "Перемоги в ролі Шерифа" },
       points: { short: "Бал", full: "Сума всіх балів" },
@@ -372,12 +373,12 @@ export const rating: Translations<{
     change: "Change of place",
     player: "Player",
     columns: {
-      avg: { short: "Avg", full: "Average points per game" },
+      avg: { short: "Avg", full: "Average points per game", phone: "Avg pts" },
       games: { short: "GP", full: "Games played" },
       wins: { short: "Wins", full: "Wins" },
       base: { short: "Base", full: "Base points: all points without the extra points" },
       extra: { short: "Extra", full: "Extra points: all extra points together" },
-      extraPerGame: { short: "Ex/G", full: "Extra points per game on average" },
+      extraPerGame: { short: "Ex/G", full: "Extra points per game on average", phone: "Extra/game" },
       donWins: { short: "Don", full: "Wins as the Don" },
       sheriffWins: { short: "Sher", full: "Wins as the Sheriff" },
       points: { short: "Pts", full: "Total points" },

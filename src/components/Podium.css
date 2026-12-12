@@ -539,3 +539,25 @@
     padding: 20px;
   }
 }
+
+@media (max-width: 640px) {
+  /* The totals get a line of their own, so the arrows never cut "7 tournaments ●5 ●4 ●3" short. */
+  .podium__bar {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .podium__totals {
+    flex: 1 1 100%;
+  }
+
+  .podium__arrows {
+    margin-left: auto;
+  }
+
+  /* Each dot's button is a full 44×44 target on touch screens. */
+  .podium__dot {
+    min-width: 44px;
+    padding: 0 19px;
+  }
+}

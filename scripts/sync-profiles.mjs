@@ -8,7 +8,7 @@ import sharp from "sharp";
 import { parseProfileStats } from "./lib/imafia.mjs";
 import { writePlayerIndex } from "./lib/playerIndex.mjs";
 import { ownPhotoIds } from "./make-thumbs.mjs";
-import { candidatesFrom, DAILY_LIMIT, pickProfiles, profileRecord } from "./lib/profiles.mjs";
+import { candidatesFrom, DAILY_LIMIT, isProfilePage, pickProfiles, profileRecord } from "./lib/profiles.mjs";
 
 const SITE = "https://imafia.org";
 const USER_AGENT = "MirageMafiaClubSite/1.0 (+https://github.com/miragemafiaclub-lab/mirage_mafia_club_site)";
@@ -61,7 +61,10 @@ async function main() {
   let failed = 0;
   for (const id of picked) {
     try {
-      const stats = parseProfileStats(await (await request(`/u/${id}`)).text());
+      const html = await (await request(`/u/${id}`)).text();
+      // Anything else (maintenance, a challenge) would wipe the stored stats: keep them and try again later.
+      if (!isProfilePage(html)) throw new Error("not a profile page");
+      const stats = parseProfileStats(html);
       const player = byId.get(id);
       // Players with the club's own photo keep it; everyone else gets their iMafia avatar, if they have one.
       const avatar = !own.has(id) && stats.photoPath ? await saveAvatar(id, stats.photoPath) : (stored[id]?.avatar ?? null);

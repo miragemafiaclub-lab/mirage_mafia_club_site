@@ -198,7 +198,7 @@ export const formatNumber = (value: number) => String(Math.round(value * 100) / 
 
 /**
  * The home page's "best players of the month": the Month Rating's latest month that has counted players.
- * iMafia's shared one-off accounts ("Гость") are left out; the others keep their real place.
+ * iMafia's shared one-off accounts ("Гость") are already gone from the tables (rating.ts, withoutGuests).
  */
 export type MonthTop = {
   leagueId: string;
