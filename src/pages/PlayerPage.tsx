@@ -44,7 +44,7 @@ export default function PlayerPage({ player }: { player: ClubPlayer }) {
         </div>
 
         <div className="player-page__info">
-          <p className="page__eyebrow">{player.group === "guest" ? t.guest : groups[player.group].title}</p>
+          <p className="page__eyebrow">{player.group === "guest" ? t.guest : groups[player.group].one}</p>
           <h1 className="page__title player-page__nick" lang={textLang(player.nick)}>
             {player.nick}
           </h1>

@@ -948,3 +948,40 @@
   color: rgba(255, 255, 255, 0.78);
   font-variant-numeric: tabular-nums;
 }
+
+.pcard__realname {
+  display: none;
+}
+
+/* ---------- Phones (≤640px) ---------- */
+@media (max-width: 640px) {
+  /* The real name stays with the nick on the card (the page's own name line under the card is hidden). */
+  .pcard__realname {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--color-white);
+  }
+  /* Career: eight numbers in two even rows of four, smaller; gold stays for wins only (the gold medal), top-3 in plain white. */
+  .player-stats__tiles--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .player-stats__tiles--four .player-stats__tile {
+    padding: 10px 8px;
+    border-radius: 12px;
+  }
+
+  .player-stats__tiles--four .player-stats__tile dd {
+    font-size: 22px;
+  }
+
+  .player-stats__tiles--four .player-stats__tile dt {
+    font-size: 13px;
+  }
+
+  .player-stats__tile dd.is-orange {
+    color: var(--color-white);
+  }
+}

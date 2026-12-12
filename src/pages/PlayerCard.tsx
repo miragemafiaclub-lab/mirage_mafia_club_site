@@ -9,7 +9,7 @@ import { useLang, useT } from "../i18n/lang";
 import { pages } from "../i18n/pages";
 import { profile as dict } from "../i18n/profile";
 import { players as playersDict } from "../i18n/players";
-import { textLang } from "../i18n/translit";
+import { displayName, textLang } from "../i18n/translit";
 import { nickSize } from "./nickSize";
 import { photoProps } from "../data/playerPhoto";
 import { careerStats } from "../data/hallOfFame";
@@ -100,6 +100,11 @@ export default function PlayerCard({ player, profile }: { player: ClubPlayer; pr
       <p className="pcard__nick" lang={textLang(player.nick)} style={{ "--nick-size": nickSize(player.nick) } as CSSProperties}>
         {player.nick}
       </p>
+      {player.name && (
+        <p className="pcard__realname">
+          {displayName(player.name, lang)}
+        </p>
+      )}
       <p className="pcard__group">{group} · Mirage Mafia Club</p>
 
       {championYears.length > 0 && (
