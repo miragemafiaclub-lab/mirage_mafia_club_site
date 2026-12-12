@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { useInView } from "../hooks/useInView";
 import "./Players.css";
 import { useLang, useT } from "../i18n/lang";
 import { displayName } from "../i18n/translit";
 import { players as playersDict } from "../i18n/players";
-import { rosterPlayer } from "../data/playerDirectory";
+import { nickKey, rosterPlayer } from "../data/playerDirectory";
 import { CHK_BASE, KCHK_BASE, playerTitle, type RosterPlayer } from "../data/players";
 import { localize } from "../routes";
 import NoPhoto from "./NoPhoto";
@@ -35,6 +35,15 @@ export default function Players() {
   const group = GROUPS[active];
   const copy = t.groups[group.id];
   const [gridRef, gridInView] = useInView<HTMLDivElement>(0.05);
+  // Phones: a search over both groups (the field is shown on phones only, see Players.css).
+  const [query, setQuery] = useState("");
+  // Loose (case, spaces, emoji, ё/е) but literal: Latin look-alikes are not mixed in, so "мё" does not find "Metro".
+  const key = nickKey(query);
+  const shown = key
+    ? GROUPS.flatMap((g) => g.players).filter((p) =>
+        [p.nick, p.name, displayName(p.name, lang)].some((text) => nickKey(text).includes(key)),
+      )
+    : group.players;
 
   return (
     <section className="players" id="players">
@@ -52,6 +61,7 @@ export default function Players() {
                 onClick={() => setActive(index)}
               >
                 {t.groups[g.id].shortTitle}
+                {t.groups[g.id].tabHint && <span className="players__tab-hint">{t.groups[g.id].tabHint}</span>}
               </button>
             ))}
           </div>
@@ -59,10 +69,27 @@ export default function Players() {
           <h1 className="players__title">{copy.title}</h1>
           <p className="players__subtitle">{copy.subtitle}</p>
           <p className="players__lead">{copy.description}</p>
+
+          <label className="players__search">
+            <span className="visually-hidden">{t.search.label}</span>
+            <input
+              type="search"
+              value={query}
+              placeholder={t.search.placeholder}
+              autoComplete="off"
+              enterKeyHint="search"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          {key && shown.length === 0 && (
+            <p className="players__empty" role="status">
+              {t.search.empty(query.trim())}
+            </p>
+          )}
         </div>
 
         <div className={`players__grid${gridInView ? " is-in" : ""}`} ref={gridRef}>
-          {group.players.map((player, index) => (
+          {shown.map((player, index) => (
             <Link
               className="players-card"
               style={{ "--i": index } as CSSProperties}
