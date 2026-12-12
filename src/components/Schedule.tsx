@@ -231,7 +231,7 @@ function ScheduleView({ now }: { now: Date }) {
                   key={day.day}
                   className={`schedule-week__item${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}${
                     day.event && !open ? " is-past" : ""
-                  }`}
+                  }${day.event ? "" : " is-rest"}`}
                 >
                   {open && day.event ? (
                     <button

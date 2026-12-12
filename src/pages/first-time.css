@@ -510,3 +510,22 @@
   background: none;
   scroll-margin-top: calc(var(--header-h) + var(--space-5));
 }
+
+/* Phones: one numbering style on the page: the evening's steps get the same orange circles as "how to join". */
+@media (max-width: 640px) {
+  .first-time__step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    color: var(--ink-1);
+    font-size: 22px;
+  }
+
+  .first-time__step-pad {
+    display: none;
+  }
+}
