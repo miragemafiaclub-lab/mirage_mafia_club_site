@@ -353,7 +353,7 @@
     outline-offset: 2px;
   }
 
-  .players__empty {
+  .players__empty:not(:empty) {
     margin-top: var(--space-3);
     color: var(--text-2);
   }
