@@ -111,6 +111,24 @@ describe("ComparePage pickers", () => {
     expect(field(1).value).toBe("");
   });
 
+  it("takes a player out of the comparison when their nick is erased", () => {
+    mount("/compare?a=calypso-1474&b=grib-958");
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    act(() => {
+      setValue.call(field(1), "");
+      field(1).dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => {
+      field(1).focus();
+      field(1).blur();
+    });
+    const params = new URLSearchParams(search);
+    expect(params.get("a")).toBe("calypso-1474");
+    expect(params.has("b")).toBe(false);
+    expect(field(1).value).toBe("");
+    expect(container.querySelector(".compare__error")).toBeNull();
+  });
+
   it("says a nick is unknown on Enter, without waiting for the field to lose focus", () => {
     mount("/compare");
     const input = field(1);

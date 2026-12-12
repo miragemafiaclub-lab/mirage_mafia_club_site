@@ -23,7 +23,7 @@ const COMPARABLE = CLUB_PLAYERS.filter((p) => p.imafiaId);
 
 const findComparable = (nick: string) => findByNick(COMPARABLE, nick);
 
-function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; onPick: (p: ClubPlayer) => void; listId: string }) {
+function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; onPick: (p: ClubPlayer | undefined) => void; listId: string }) {
   const t = useT(dict);
   const id = useId();
   const [text, setText] = useState(player?.nick ?? "");
@@ -49,6 +49,8 @@ function Picker({ n, player, onPick, listId }: { n: 1 | 2; player?: ClubPlayer; 
     if (found) setPickedHere(found.slug);
     setError(!found && value.trim() !== "");
     if (found) onPick(found);
+    // A cleared field takes its player out of the comparison.
+    else if (value.trim() === "" && player) onPick(undefined);
   };
 
   return (
@@ -220,9 +222,10 @@ export default function ComparePage() {
   const listId = useId();
   const pairs = usePageData<ComparePair[]>(COMPARE_PAIRS_URL).data ?? [];
 
-  const pick = (key: "a" | "b") => (player: ClubPlayer) => {
+  const pick = (key: "a" | "b") => (player: ClubPlayer | undefined) => {
     const next = new URLSearchParams(params);
-    next.set(key, player.slug);
+    if (player) next.set(key, player.slug);
+    else next.delete(key);
     setParams(next, { replace: true, preventScrollReset: true });
   };
 
