@@ -354,9 +354,9 @@ export default function Header() {
         <nav aria-label={t.menuLabel}>
           <ul className="header__menu-links">
             <li className="header__menu-home">
-              <Link to={localize("/", route.lang)} aria-current={route.page === "home" ? "page" : undefined} onClick={closeMenu}>
+              <HomeLink aria-current={route.page === "home" ? "page" : undefined} onClick={closeMenu}>
                 {t.home}
-              </Link>
+              </HomeLink>
             </li>
             {navItems(closeMenu)}
           </ul>

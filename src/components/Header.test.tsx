@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter, useNavigate, type NavigateFunction } from "react-router";
+import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 
@@ -37,11 +37,14 @@ class FakeObserver {
 let container: HTMLDivElement;
 let root: Root;
 let go: NavigateFunction;
+let locationKey: string;
 
 function Nav() {
   const navigate = useNavigate();
+  const { key } = useLocation();
   useEffect(() => {
     go = navigate;
+    locationKey = key;
   });
   return null;
 }
@@ -176,5 +179,15 @@ describe("logo", () => {
     act(() => brand().click());
     expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
     expect(window.location.hash).toBe("");
+  });
+
+  it("the burger menu's «Главная» does the same: on the home page no new history entry, only a scroll to the top", () => {
+    mount("/");
+    const home = container.querySelector<HTMLAnchorElement>(".header__menu-home a")!;
+    expect(home.getAttribute("aria-current")).toBe("page");
+    const before = locationKey;
+    act(() => home.click());
+    expect(locationKey).toBe(before);
+    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0, behavior: "smooth" }));
   });
 });
