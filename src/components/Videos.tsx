@@ -65,12 +65,14 @@ export default function Videos() {
             <span className="videos__live-cta">
               {t.liveWatch} <span aria-hidden="true">↗</span>
             </span>
+            <span className="visually-hidden">{t.newTab}</span>
           </a>
         )}
         {!live && upcoming && (
           <a className="videos__live videos__live--upcoming" href={videoUrl(upcoming.id)} target="_blank" rel="noopener noreferrer">
             <span className="videos__live-label">{t.upcoming(upcoming.date)}</span>
             <span className="videos__live-title">{upcoming.title}</span>
+            <span className="visually-hidden">{t.newTab}</span>
           </a>
         )}
 
