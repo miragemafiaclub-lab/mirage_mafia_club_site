@@ -17,7 +17,7 @@ import PlayerPage from "./pages/PlayerPage";
 import RatingPage from "./pages/RatingPage";
 import TournamentsPage from "./pages/TournamentsPage";
 import { RouteContext } from "./RouteContext";
-import { rememberScroll, restoreScroll, savedScroll } from "./scrollMemory";
+import { keepsScroll, rememberScroll, restoreScroll, savedScroll } from "./scrollMemory";
 import { checkRelease } from "./staleTab";
 import { STATIC_PAGES, localize, resolveRoute, safeDecode, type Route } from "./routes";
 
@@ -90,7 +90,7 @@ function Page({ route }: { route: Route }) {
 }
 
 export default function App() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
   const navType = useNavigationType();
   const navigate = useNavigate();
   const route = useMemo(() => resolveRoute(pathname), [pathname]);
@@ -161,10 +161,12 @@ export default function App() {
     }
     // The language switch opens the same page in the other language: stay where the reader was.
     if (route.lang !== prev.lang && route.path === prev.path) return;
+    // A filter, a league or a pair to compare changes the address but not the page (preventScrollReset): stay too.
+    if (navType !== "POP" && keepsScroll(state)) return;
     const target = hash && document.getElementById(safeDecode(hash.slice(1)));
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [route, hash, key, navType]);
+  }, [route, hash, key, navType, state]);
 
   return (
     <RouteContext.Provider value={route}>

@@ -1,8 +1,14 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { Router, UNSAFE_createBrowserHistory as createBrowserHistory, type Location, type NavigationType } from "react-router";
+import {
+  Router,
+  UNSAFE_createBrowserHistory as createBrowserHistory,
+  type Location,
+  type NavigationType,
+  type Navigator,
+} from "react-router";
 import { splitLang } from "./routes";
-import { keyLandingEntry } from "./scrollMemory";
+import { keyLandingEntry, withKeptScroll } from "./scrollMemory";
 
 type HistoryState = { action: NavigationType; location: Location };
 
@@ -53,6 +59,15 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
     keyLandingEntry();
     return createBrowserHistory({ v5Compat: true });
   });
+  // The history as the router's navigator, except that a move asking to keep the scroll says so in its entry (App).
+  const [navigator] = useState<Navigator>(() => ({
+    createHref: history.createHref,
+    createURL: history.createURL,
+    encodeLocation: history.encodeLocation,
+    go: history.go,
+    push: (to, state, opts) => history.push(to, withKeptScroll(state, opts?.preventScrollReset)),
+    replace: (to, state, opts) => history.replace(to, withKeptScroll(state, opts?.preventScrollReset)),
+  }));
   const [state, setState] = useState<HistoryState>({ action: history.action, location: history.location });
   const shown = useRef(state.location);
 
@@ -84,7 +99,7 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
   );
 
   return (
-    <Router location={state.location} navigationType={state.action} navigator={history}>
+    <Router location={state.location} navigationType={state.action} navigator={navigator}>
       {children}
     </Router>
   );

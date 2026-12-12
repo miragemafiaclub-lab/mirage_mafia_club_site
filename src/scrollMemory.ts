@@ -63,3 +63,16 @@ export function restoreScroll(y: number) {
   };
   requestAnimationFrame(again);
 }
+
+/**
+ * A move made with `preventScrollReset` (a filter, a league, a ready-made pair) keeps the reader where they are: the
+ * router's navigator writes it into the new entry's state (TransitionRouter), and App reads it before scrolling up.
+ */
+export function withKeptScroll(state: unknown, keep: boolean | undefined): unknown {
+  if (!keep || (state != null && typeof state !== "object")) return state;
+  return { ...(state as object | null | undefined), keepScroll: true };
+}
+
+export function keepsScroll(state: unknown): boolean {
+  return !!state && typeof state === "object" && "keepScroll" in state && state.keepScroll === true;
+}
