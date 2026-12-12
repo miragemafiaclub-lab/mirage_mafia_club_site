@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { playerByImafiaId, thumbFor } from "../data/playerDirectory";
+import { photoProps } from "../data/playerPhoto";
 import type { RatingRow, Season } from "../data/rating";
 import { formatNumber, podiumRows, winRate, type RankMetric } from "../data/ratingView";
 import { useLang, useT } from "../i18n/lang";
@@ -14,7 +15,7 @@ function PlayerPhoto({ id, size }: { id: string; size: number }) {
   const src = playerByImafiaId(id)?.photo ?? thumbFor(id);
   return (
     <span className="top3__photo" aria-hidden="true">
-      {src ? <img src={src} alt="" width={size} height={size} decoding="async" /> : <NoPhoto />}
+      {src ? <img {...photoProps(src, `${size}px`)} alt="" width={size} height={size} decoding="async" /> : <NoPhoto />}
     </span>
   );
 }

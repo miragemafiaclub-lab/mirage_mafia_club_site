@@ -110,6 +110,14 @@ describe("prerender", () => {
     expect(render("/tournaments").html).not.toContain('id="winners"');
   });
 
+  // A club photo is a 60–80 KB JPEG; its WebP copies are a tenth of that. A small avatar drawn from the JPEG
+  // made /tournaments download over a megabyte of photos for 28–44 px circles.
+  it.each(["/rating", "/tournaments"])("%s gives every club photo its light WebP copies", (path) => {
+    const imgs = render(path).html.match(/<img [^>]*src="[^"]*\/assets\/players\/[^"]*"[^>]*>/g) ?? [];
+    expect(imgs.length).toBeGreaterThan(0);
+    for (const img of imgs) expect(img).toMatch(/srcSet="[^"]*\.webp 320w/);
+  });
+
   it("renders a player's profile with their nick", () => {
     expect(render("/players/walle").html).toContain(">Walle<");
   });

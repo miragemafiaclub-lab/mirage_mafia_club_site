@@ -15,6 +15,7 @@ import {
   type TournamentFilter,
   type TournamentPlayer,
 } from "../data/tournaments";
+import { photoProps } from "../data/playerPhoto";
 import { useHydrated } from "../hooks/useHydrated";
 import { useLang, useT } from "../i18n/lang";
 import { tournaments as dict } from "../i18n/tournaments";
@@ -45,7 +46,7 @@ function Player({ player }: { player: TournamentPlayer }) {
   );
   const body = (
     <>
-      <img className="tournament__avatar" src={page?.photo ?? logo} alt="" width={28} height={28} loading="lazy" decoding="async" />
+      <img className="tournament__avatar" {...photoProps(page?.photo ?? logo, "28px")} alt="" width={28} height={28} loading="lazy" decoding="async" />
       <span lang={textLang(player.nick)}>{player.nick}</span>
       {applied}
     </>

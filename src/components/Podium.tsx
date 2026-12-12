@@ -11,6 +11,7 @@ import {
   type PodiumRow,
 } from "../data/podium";
 import { playerByImafiaId, thumbFor } from "../data/playerDirectory";
+import { photoProps } from "../data/playerPhoto";
 import { useLang, useT, type Lang } from "../i18n/lang";
 import AwardIcon from "./AwardIcon";
 import { podiumText, type Forms } from "../i18n/podium";
@@ -59,7 +60,7 @@ function Avatar({ row }: { row: PodiumRow }) {
   const src = playerPhoto(row.nick, row.profileUrl) ?? (id ? (playerByImafiaId(id)?.photo ?? thumbFor(id)) : undefined);
   return (
     <span className={`podium-row__photo${row.group === "ЧК" ? " is-member" : ""}`} aria-hidden="true">
-      {src ? <img src={src} alt="" width={44} height={44} loading="lazy" decoding="async" /> : <NoPhoto />}
+      {src ? <img {...photoProps(src, "44px")} alt="" width={44} height={44} loading="lazy" decoding="async" /> : <NoPhoto />}
     </span>
   );
 }
