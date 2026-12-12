@@ -683,3 +683,51 @@
     transform: none;
   }
 }
+
+.header__menu-home {
+  display: none;
+}
+
+/* ---------- Phones (≤640px): the burger menu ---------- */
+@media (max-width: 640px) {
+  .header__menu-home {
+    display: list-item;
+  }
+
+  /* The open page: orange, with a bar at the left edge, not only a colour. */
+  .header__menu-links a[aria-current="page"] {
+    box-shadow: inset 4px 0 0 var(--color-orange);
+    padding-left: 14px;
+  }
+
+  /* The panel is solid from the first frame; only what is on it fades in, so the page never shows through. */
+  .header__menu {
+    opacity: 1;
+    transform: none;
+    transition: visibility 0s linear 0.2s;
+  }
+
+  .is-menu-open .header__menu {
+    transition: visibility 0s;
+  }
+
+  .header__menu > * {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--ease),
+      transform var(--ease);
+  }
+
+  .is-menu-open .header__menu > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .header__menu > * {
+    transform: none;
+    transition: none;
+  }
+}
