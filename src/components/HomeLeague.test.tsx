@@ -9,7 +9,10 @@ import HomeLeague from "./HomeLeague";
 
 /** The block is always on screen here, so the nominations take turns. */
 class OnScreen {
-  constructor(private callback: IntersectionObserverCallback) {}
+  callback: IntersectionObserverCallback;
+  constructor(callback: IntersectionObserverCallback) {
+    this.callback = callback;
+  }
   observe(target: Element) {
     this.callback([{ target, isIntersecting: true }] as unknown as IntersectionObserverEntry[], this as unknown as IntersectionObserver);
   }
