@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { tournamentPath, type ProfileRecord } from "../data/playerStats";
 import { formatDate } from "../data/ratingView";
 import { awardName } from "../i18n/awards";
@@ -22,6 +22,7 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
   // on wider screens, where the path scrolls sideways instead).
   const [more, setMore] = useRemembered("path-more", false);
   const id = useId();
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const events = tournamentPath(profile);
   if (events.length === 0) return null;
   const prizeCount = events.filter((e) => e.kind !== "award").length;
@@ -116,11 +117,19 @@ export default function TournamentPath({ profile }: { profile: ProfileRecord }) 
       <div id={id} className="tpath__panel" hidden={!open}>
         <p className="tpath__hint">{t.path.scrollHint}</p>
         {/* Scrolls sideways on desktop: focusable so the keyboard can scroll it too. */}
-        <div className="tpath__scroller" role="region" aria-label={t.path.title} tabIndex={0}>
+        <div className="tpath__scroller" ref={scrollerRef} role="region" aria-label={t.path.title} tabIndex={0}>
           <ol className="tpath__track">{items}</ol>
         </div>
         {!more && events.length > PHONE_FIRST && (
-          <button type="button" className="page__btn tpath__more" onClick={() => setMore(true)}>
+          <button
+            type="button"
+            className="page__btn tpath__more"
+            onClick={() => {
+              // The button goes away: the keyboard stays in the path (not thrown back to the page's start).
+              scrollerRef.current?.focus({ preventScroll: true });
+              setMore(true);
+            }}
+          >
             {t.path.more}
           </button>
         )}
