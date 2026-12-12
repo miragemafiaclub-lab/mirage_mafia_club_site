@@ -41,7 +41,7 @@ import { useRemembered } from "../pageMemory";
  * Everything is also in a row's details.
  */
 const COLUMNS: { id: ColumnId; value: (row: RatingRow) => string; show: "phone" | "tablet" | "desktop"; main?: boolean }[] = [
-  { id: "avg", value: (r) => formatNumber(r.avg), show: "phone", main: true },
+  { id: "avg", value: (r) => r.avg.toFixed(2), show: "phone", main: true },
   { id: "games", value: (r) => String(r.games), show: "tablet" },
   { id: "wins", value: (r) => String(r.wins), show: "tablet" },
   { id: "base", value: (r) => formatNumber(basePoints(r)), show: "desktop" },
@@ -415,7 +415,16 @@ function RatingTables({ leagues: LEAGUES, updatedAt }: { leagues: League[]; upda
                   </th>
                   {COLUMNS.map((c) => (
                     <th key={c.id} scope="col" className={`rating-table__num${columnClass(c.show)}`}>
-                      <abbr title={t.columns[c.id].full}>{t.columns[c.id].short}</abbr>
+                      <abbr title={t.columns[c.id].full}>
+                        {t.columns[c.id].phone ? (
+                          <>
+                            <span className="rating-table__label-short">{t.columns[c.id].short}</span>
+                            <span className="rating-table__label-phone">{t.columns[c.id].phone}</span>
+                          </>
+                        ) : (
+                          t.columns[c.id].short
+                        )}
+                      </abbr>
                     </th>
                   ))}
                   <th scope="col" className="rating-table__toggle">

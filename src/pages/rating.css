@@ -292,6 +292,11 @@
 .rating-table__num {
   text-align: right !important;
   color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-table__label-phone {
+  display: none;
 }
 
 .rating-table__num:last-child {
@@ -1442,8 +1447,82 @@ a.top-name:hover {
 }
 
 /* Narrow phones: one size down, so a long one-word nick ("Бесконечность") still fits on one line. */
-@media (max-width: 374px) {
+@media (max-width: 400px) {
   .rating-table .rating-table__nick {
     font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- Phones (≤640px) ---------- */
+@media (max-width: 640px) {
+  /* The phone table has only two number columns, so they get words instead of "Ср." / "Доп/и". */
+  .rating-table__label-short {
+    display: none;
+  }
+
+  /* Two short lines ("Ср. / балл"), so the nick column keeps its room. */
+  .rating-table__label-phone {
+    display: inline-block;
+    max-width: 7ch;
+    white-space: normal;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+  }
+
+  /* The podium nick's link covers its whole column (photo and numbers too): a 44px+ target for a 13px name. */
+  .top3__item {
+    position: relative;
+  }
+
+  a.top-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .top-stats__item dt {
+    font-size: 12px;
+  }
+
+  .rating__meta {
+    font-size: 14px;
+  }
+}
+
+/* Club records on phones: two to a row, the number and what it is first; who and when below, small. */
+@media (max-width: 640px) {
+  .records__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .records__card {
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .records__value {
+    order: -1;
+    font-size: 32px;
+  }
+
+  .records__label {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Half a screen is narrow: the nick takes the whole line, the photo and the lion step aside. */
+  .records__holders .rating-avatar,
+  .records__holders .member-badge {
+    display: none;
+  }
+
+  .records__holders li {
+    font-size: 14px;
+  }
+
+  .records__when {
+    font-size: 13px;
   }
 }

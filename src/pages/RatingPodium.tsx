@@ -23,7 +23,7 @@ function PlayerPhoto({ id, size }: { id: string; size: number }) {
 function TopStats({ row, metric }: { row: RatingRow; metric: RankMetric | null }) {
   const t = useT(dict).podium.stats;
   const items: [string, string][] = [
-    [t.avg, formatNumber(row.avg)],
+    [t.avg, row.avg.toFixed(2)],
     [t.points, formatNumber(row.points)],
     [t.games, String(row.games)],
     [t.wins, String(row.wins)],
