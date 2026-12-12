@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router";
 import type { ClubPlayer } from "../data/playerDirectory";
 import type { PlayerStats } from "../data/playerStats";
 import { useLang, useT } from "../i18n/lang";
@@ -16,6 +17,16 @@ export default function StoryCardButton({ player, stats }: { player: ClubPlayer;
     status: "idle",
   });
   const fileName = `mirage-${player.slug}.png`;
+  // Each opening's number: a drawing that finishes after the dialog closed (or reopened) is dropped.
+  const run = useRef(0);
+
+  // Back/Forward between two entries of the same player reuses this component: close the dialog, so it never
+  // shows a card from the page that was left (its language, for one).
+  const { key } = useLocation();
+  useEffect(() => {
+    run.current++;
+    if (dialogRef.current?.open) dialogRef.current.close();
+  }, [key]);
 
   // Free the picture's memory when it is replaced or the page closes.
   useEffect(() => {
@@ -26,6 +37,7 @@ export default function StoryCardButton({ player, stats }: { player: ClubPlayer;
   }, [state]);
 
   async function open() {
+    const mine = ++run.current;
     dialogRef.current?.showModal();
     setState({ status: "drawing" });
     try {
@@ -33,9 +45,9 @@ export default function StoryCardButton({ player, stats }: { player: ClubPlayer;
       await drawStoryCard(canvas, storyCardData(player, stats, lang));
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("empty");
-      setState({ status: "ready", url: URL.createObjectURL(blob), blob });
+      if (mine === run.current) setState({ status: "ready", url: URL.createObjectURL(blob), blob });
     } catch {
-      setState({ status: "failed" });
+      if (mine === run.current) setState({ status: "failed" });
     }
   }
 
@@ -47,7 +59,10 @@ export default function StoryCardButton({ player, stats }: { player: ClubPlayer;
       <button type="button" className="page__btn story__open" onClick={open}>
         {t.button}
       </button>
-      <dialog className="story" ref={dialogRef} aria-labelledby="story-title" onClose={() => setState({ status: "idle" })}>
+      <dialog className="story" ref={dialogRef} aria-labelledby="story-title" onClose={() => {
+          run.current++;
+          setState({ status: "idle" });
+        }}>
         <div className="story__inner">
           <h2 className="story__title" id="story-title">
             {t.title}
