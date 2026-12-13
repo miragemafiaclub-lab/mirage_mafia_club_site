@@ -15,6 +15,8 @@ import { useRemembered } from "../pageMemory";
 
 /** Shown width of the photo, for picking the WebP copy. */
 const PHOTO_SIZES = "(max-width: 700px) 45vw, 260px";
+/** Cards in the first row on a wide screen (two rows on a phone): their photos are not lazy. */
+const EAGER_PHOTOS = 4;
 
 /** Where the search field is shown (Players.css). */
 const PHONE_QUERY = "(max-width: 640px)";
@@ -112,7 +114,20 @@ export default function Players() {
               to={profileHref(player)}
             >
               <div className="players-card__photo" aria-hidden="true">
-                {player.photo ? <img {...photoProps(player.photo, PHOTO_SIZES)} alt="" width={300} height={400} loading="lazy" decoding="async" /> : <NoPhoto />}
+                {player.photo ? (
+                  <img
+                    {...photoProps(player.photo, PHOTO_SIZES)}
+                    alt=""
+                    width={300}
+                    height={400}
+                    // The first row is on screen at once (the page's largest picture): load it straight away.
+                    loading={index < EAGER_PHOTOS ? "eager" : "lazy"}
+                    fetchPriority={index < 2 ? "high" : undefined}
+                    decoding="async"
+                  />
+                ) : (
+                  <NoPhoto />
+                )}
               </div>
 
               <div className="players-card__body">
