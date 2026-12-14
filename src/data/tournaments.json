@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "tournaments": [
-    {
-      "id": "mafgame-671",
-      "source": "MafGame",
-      "title": "Four Seasons. Cyprus Open 26: Winter",
-      "url": "https://mafgame.org/tournaments/671/view",
-      "start": "2026-12-12",
-      "end": "2026-12-13",
-      "city": "Limassol",
-      "country": "Cyprus",
-      "kind": "europe",
-      "players": [
-        {
-          "nick": "Сью⚡️",
-          "imafiaId": "3620",
-          "status": "confirmed"
-        },
-        {
-          "nick": "aptah",
-          "imafiaId": "3265",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "imafia-1907",
       "source": "iMafia",

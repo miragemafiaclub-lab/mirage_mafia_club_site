@@ -1,9 +1,40 @@
 {
   "period": {
-    "start": "2026-11-29",
-    "end": "2026-12-12"
+    "start": "2026-11-30",
+    "end": "2026-12-13"
   },
   "tournaments": [
+    {
+      "source": "MafGame",
+      "title": "Four Seasons. Cyprus Open 26: Winter",
+      "url": "https://mafgame.org/tournaments/671/view",
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "location": "Limassol",
+      "format": "single",
+      "players": 30,
+      "results": [
+        {
+          "nick": "aptah",
+          "group": "ЧК",
+          "place": 2,
+          "team": null,
+          "profileUrl": null,
+          "awards": [
+            "mvp",
+            "mafia"
+          ]
+        },
+        {
+          "nick": "Сью⚡️",
+          "group": "ЧК",
+          "place": 6,
+          "team": null,
+          "profileUrl": null,
+          "awards": []
+        }
+      ]
+    },
     {
       "source": "iMafia",
       "title": "Last Chance Online 2026",
@@ -186,199 +217,6 @@
           "place": 9,
           "team": null,
           "profileUrl": "https://imafia.org/u/3702",
-          "awards": []
-        }
-      ]
-    },
-    {
-      "source": "MafGame",
-      "title": "Four Seasons: Dutch Open 2026",
-      "url": "https://mafgame.org/tournaments/801/view",
-      "start": "2026-11-28",
-      "end": "2026-11-29",
-      "location": "Amsterdam",
-      "format": "single",
-      "players": 33,
-      "results": [
-        {
-          "nick": "Сью⚡️",
-          "group": "ЧК",
-          "place": 1,
-          "team": null,
-          "profileUrl": null,
-          "awards": []
-        },
-        {
-          "nick": "aptah",
-          "group": "ЧК",
-          "place": 9,
-          "team": null,
-          "profileUrl": null,
-          "awards": []
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "IMafia Pro League EU 2026",
-      "url": "https://imafia.org/tournament/1457",
-      "start": "2026-11-28",
-      "end": "2026-11-29",
-      "location": "Краков",
-      "format": "series",
-      "players": 30,
-      "results": [
-        {
-          "nick": "Мёд",
-          "group": "ЧК",
-          "place": 1,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/911",
-          "awards": []
-        },
-        {
-          "nick": "Кукла",
-          "group": "ЧК",
-          "place": 4,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/1407",
-          "awards": [
-            "mvp",
-            "citizen"
-          ]
-        },
-        {
-          "nick": "Sashko",
-          "group": "ЧК",
-          "place": 6,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/124",
-          "awards": []
-        },
-        {
-          "nick": "Mixxx",
-          "group": "ЧК",
-          "place": 12,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/2500",
-          "awards": []
-        },
-        {
-          "nick": "Космічна",
-          "group": "ЧК",
-          "place": 14,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/1233",
-          "awards": []
-        },
-        {
-          "nick": "Комар",
-          "group": "ЧК",
-          "place": 27,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/90",
-          "awards": []
-        }
-      ]
-    },
-    {
-      "source": "iMafia",
-      "title": "Закрытый стол Метро в честь 500го дня КЧК",
-      "url": "https://imafia.org/tournament/2017",
-      "start": "2026-11-29",
-      "end": "2026-11-29",
-      "location": "Mirage Mafia Club, Ludna 2",
-      "format": "single",
-      "players": 10,
-      "results": [
-        {
-          "nick": "Metro",
-          "group": "ЧК",
-          "place": 1,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/2768",
-          "awards": [
-            "don"
-          ]
-        },
-        {
-          "nick": "Calypso",
-          "group": "ЧК",
-          "place": 2,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/3273",
-          "awards": [
-            "mvp"
-          ]
-        },
-        {
-          "nick": "Kanen",
-          "group": "КЧК",
-          "place": 3,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/4987",
-          "awards": []
-        },
-        {
-          "nick": "Milkins",
-          "group": "КЧК",
-          "place": 4,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/1413",
-          "awards": [
-            "sheriff"
-          ]
-        },
-        {
-          "nick": "Immortal",
-          "group": "КЧК",
-          "place": 5,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/5068",
-          "awards": [
-            "mafia"
-          ]
-        },
-        {
-          "nick": "Снафкін",
-          "group": "КЧК",
-          "place": 6,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/1426",
-          "awards": []
-        },
-        {
-          "nick": "Прозевал",
-          "group": "КЧК",
-          "place": 7,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/4756",
-          "awards": [
-            "citizen"
-          ]
-        },
-        {
-          "nick": "Musk💫",
-          "group": "КЧК",
-          "place": 8,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/5010",
-          "awards": []
-        },
-        {
-          "nick": "Scooby",
-          "group": "КЧК",
-          "place": 9,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/4757",
-          "awards": []
-        },
-        {
-          "nick": "Светлый",
-          "group": "КЧК",
-          "place": 10,
-          "team": null,
-          "profileUrl": "https://imafia.org/u/2907",
           "awards": []
         }
       ]
