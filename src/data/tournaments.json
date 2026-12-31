@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "tournaments": [
     {
       "id": "imafia-2051",
@@ -20,6 +20,24 @@
         {
           "nick": "Кукла",
           "imafiaId": "1407",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "imafia-2058",
+      "source": "iMafia",
+      "title": "Winter Cup",
+      "url": "https://imafia.org/tournament/2058",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "city": "Georgenstraße 35",
+      "country": null,
+      "kind": "other",
+      "players": [
+        {
+          "nick": "Комар",
+          "imafiaId": "90",
           "status": "confirmed"
         }
       ]
