@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "tournaments": [
+    {
+      "id": "mafgame-1110",
+      "source": "MafGame",
+      "title": "Magnat mini cup",
+      "url": "https://mafgame.org/tournaments/1110/view",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "city": "Chisinau",
+      "country": "Republic of Moldova",
+      "kind": "europe",
+      "players": [
+        {
+          "nick": "Лоску",
+          "imafiaId": "183",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "imafia-2055",
+      "source": "iMafia",
+      "title": "iMafia American League Final 2026",
+      "url": "https://imafia.org/tournament/2055",
+      "start": "2027-01-08",
+      "end": "2027-01-10",
+      "city": "Chicago",
+      "country": null,
+      "kind": "other",
+      "players": [
+        {
+          "nick": "filister",
+          "imafiaId": "2330",
+          "status": "confirmed"
+        }
+      ]
+    },
     {
       "id": "imafia-2051",
       "source": "iMafia",
